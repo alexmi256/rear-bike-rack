@@ -1,0 +1,470 @@
+{
+ "ok": true,
+ "path": "/home/alex/Downloads/Pannier/FEA/modular_structural_frame.xbf",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "334347 degrees of freedom: expect a slow solve; small features (thin walls, fillets, chamfers) set the mesh here (elements down to 0.11 mm), so a larger mesh.size_mm won't help much",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved modular_asa_structural_frame of modular_structural_frame.xbf: weakest part 'modular_foot_left', peak 5.7705 MPa, safety factor 6.931",
+ "measurements": {
+  "max_von_mises_MPa": 5.7705,
+  "max_von_mises_gauss_MPa": 5.2908,
+  "max_von_mises_at_mm": [
+   -117.78,
+   105.0,
+   28.306
+  ],
+  "yield_MPa": 40.0,
+  "max_displacement_mm": 1.291448,
+  "max_displacement_at_mm": [
+   18.011,
+   59.529,
+   323.185
+  ],
+  "applied_force_N": [
+   -51.9744,
+   31.1846,
+   -103.9487
+  ],
+  "reaction_force_N": [
+   51.9744,
+   -31.1846,
+   103.9487
+  ],
+  "deformation_scale": 27.0,
+  "safety_factor": 6.931,
+  "weakest_part": "modular_foot_left",
+  "weakest_part_peak_MPa": 5.7705,
+  "weakest_part_peak_at_mm": [
+   -117.78,
+   105.0,
+   28.306
+  ],
+  "parts": [
+   {
+    "ref": "modular_upper_arch",
+    "name": "modular_upper_arch",
+    "material": "Asa_GENERIC",
+    "yield_MPa": 40.0,
+    "peak_MPa": 4.1862,
+    "peak_gauss_MPa": 3.4851,
+    "peak_at_mm": [
+     -55.739,
+     74.916,
+     198.812
+    ],
+    "safety_factor": 9.555,
+    "max_displacement_mm": 1.291448
+   },
+   {
+    "ref": "modular_foot_left",
+    "name": "modular_foot_left",
+    "material": "Asa_GENERIC",
+    "yield_MPa": 40.0,
+    "peak_MPa": 5.7705,
+    "peak_gauss_MPa": 5.2908,
+    "peak_at_mm": [
+     -117.78,
+     105.0,
+     28.306
+    ],
+    "safety_factor": 6.931,
+    "max_displacement_mm": 0.922449
+   },
+   {
+    "ref": "modular_foot_right",
+    "name": "modular_foot_right",
+    "material": "Asa_GENERIC",
+    "yield_MPa": 40.0,
+    "peak_MPa": 2.7564,
+    "peak_gauss_MPa": 2.5112,
+    "peak_at_mm": [
+     -117.78,
+     -105.0,
+     28.306
+    ],
+    "safety_factor": 14.511,
+    "max_displacement_mm": 0.725985
+   },
+   {
+    "ref": "carbon_top_stay_asa_strong",
+    "name": "carbon_top_stay_asa_strong",
+    "material": "Asa_GENERIC",
+    "yield_MPa": 40.0,
+    "peak_MPa": 2.7613,
+    "peak_gauss_MPa": 2.5581,
+    "peak_at_mm": [
+     -348.463,
+     4.0,
+     398.158
+    ],
+    "safety_factor": 14.485,
+    "max_displacement_mm": 1.051464
+   }
+  ],
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 5.7705,
+    "limit": 40.0,
+    "unit": "MPa",
+    "ratio": 0.144279,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "modular_foot_left/face 136",
+     "at": [
+      -117.78,
+      105.0,
+      28.306
+     ]
+    },
+    "part": "modular_foot_left"
+   }
+  ],
+  "mesh": {
+   "elements": 61125,
+   "straightened": 27,
+   "nodes": 111449,
+   "dofs": 334347,
+   "size_mm": 15.1293,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 14.284,
+   "solve_s": 25.509,
+   "stress_s": 0.057
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+      "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.135",
+      "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.136",
+      "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.137",
+      "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.140",
+      "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.141",
+      "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.142",
+      "modular_foot_left/face 135",
+      "modular_foot_left/face 136",
+      "modular_foot_left/face 137",
+      "modular_foot_left/face 140",
+      "modular_foot_left/face 141",
+      "modular_foot_left/face 142"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "modular_upper_arch/f:build_modular_upper_arch_in_frame.fixer.12",
+      "modular_upper_arch/f:build_modular_upper_arch_in_frame.fixer.8"
+     ],
+     "type": "force",
+     "vector_N": [
+      -49.05,
+      29.43,
+      -98.1
+     ]
+    },
+    {
+     "type": "gravity",
+     "vector_g": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "type": "acceleration",
+     "vector_g": [
+      0.5,
+      -0.3,
+      0.0
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 15.1293
+   },
+   "margin": 2.0
+  },
+  "material": null,
+  "fixtures": [
+   {
+    "faces": [
+     "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+     "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.135",
+     "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.136",
+     "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.137",
+     "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.140",
+     "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.141",
+     "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.142",
+     "modular_foot_left/face 135",
+     "modular_foot_left/face 136",
+     "modular_foot_left/face 137",
+     "modular_foot_left/face 140",
+     "modular_foot_left/face 141",
+     "modular_foot_left/face 142"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     51.9744,
+     -31.1846,
+     103.9487
+    ]
+   }
+  ],
+  "connections": [
+   {
+    "between": [
+     "modular_foot_left",
+     "modular_upper_arch"
+    ],
+    "refs": [
+     "modular_foot_left",
+     "modular_upper_arch"
+    ],
+    "type": "bonded",
+    "area_mm2": 397.5446,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "modular_upper_arch/face 236",
+     "modular_upper_arch/face 272",
+     "modular_foot_left/face 2",
+     "modular_foot_left/face 7"
+    ]
+   },
+   {
+    "between": [
+     "modular_foot_right",
+     "modular_upper_arch"
+    ],
+    "refs": [
+     "modular_foot_right",
+     "modular_upper_arch"
+    ],
+    "type": "bonded",
+    "area_mm2": 397.5446,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "modular_upper_arch/face 219",
+     "modular_upper_arch/face 253",
+     "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.2",
+     "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.7"
+    ]
+   },
+   {
+    "between": [
+     "carbon_top_stay_asa_strong",
+     "modular_upper_arch"
+    ],
+    "refs": [
+     "carbon_top_stay_asa_strong",
+     "modular_upper_arch"
+    ],
+    "type": "bonded",
+    "area_mm2": 253.338,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "modular_upper_arch/face 181",
+     "modular_upper_arch/face 223",
+     "modular_upper_arch/face 226",
+     "modular_upper_arch/face 267",
+     "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif6~708d10ff8f52",
+     "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif6~5450404a7bcf"
+    ]
+   }
+  ],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af": {
+    "ref": "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+    "ordinal": 9,
+    "area": 135.71680263507912,
+    "center": [
+     -351.00000000000006,
+     -2.552296966606525e-16,
+     399.081312174229
+    ]
+   },
+   "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.135": {
+    "ref": "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.135",
+    "ordinal": 135,
+    "area": 110.26990214100171,
+    "center": [
+     -123.90629676227621,
+     -98.5,
+     11.816875195601085
+    ]
+   },
+   "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.136": {
+    "ref": "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.136",
+    "ordinal": 136,
+    "area": 110.26990214100171,
+    "center": [
+     -119.39570976971211,
+     -98.5,
+     26.122629456824484
+    ]
+   },
+   "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.137": {
+    "ref": "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.137",
+    "ordinal": 137,
+    "area": 230.74998040617035,
+    "center": [
+     -131.29104875905605,
+     -98.5,
+     6.602366141819914
+    ]
+   },
+   "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.140": {
+    "ref": "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.140",
+    "ordinal": 140,
+    "area": 110.26990214100174,
+    "center": [
+     -116.11707240203452,
+     -98.50000000000001,
+     25.088879065622336
+    ]
+   },
+   "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.141": {
+    "ref": "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.141",
+    "ordinal": 141,
+    "area": 110.26990214100174,
+    "center": [
+     -120.62765939459864,
+     -98.50000000000001,
+     10.783124804398938
+    ]
+   },
+   "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.142": {
+    "ref": "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.142",
+    "ordinal": 142,
+    "area": 230.74998040617035,
+    "center": [
+     -117.56934422025729,
+     -98.5,
+     2.275929319381362
+    ]
+   },
+   "modular_foot_left/face 135": {
+    "ref": "modular_foot_left/face 135",
+    "ordinal": 135,
+    "area": 110.26990214100172,
+    "center": [
+     -123.90629676227623,
+     98.5,
+     11.816875195601085
+    ]
+   },
+   "modular_foot_left/face 136": {
+    "ref": "modular_foot_left/face 136",
+    "ordinal": 136,
+    "area": 110.26990214100172,
+    "center": [
+     -119.39570976971211,
+     98.5,
+     26.122629456824484
+    ]
+   },
+   "modular_foot_left/face 137": {
+    "ref": "modular_foot_left/face 137",
+    "ordinal": 137,
+    "area": 230.74998040617035,
+    "center": [
+     -131.29104875905605,
+     98.5,
+     6.602366141819914
+    ]
+   },
+   "modular_foot_left/face 140": {
+    "ref": "modular_foot_left/face 140",
+    "ordinal": 140,
+    "area": 110.26990214100178,
+    "center": [
+     -116.11707240203454,
+     98.5,
+     25.088879065622336
+    ]
+   },
+   "modular_foot_left/face 141": {
+    "ref": "modular_foot_left/face 141",
+    "ordinal": 141,
+    "area": 110.26990214100178,
+    "center": [
+     -120.62765939459864,
+     98.5,
+     10.783124804398938
+    ]
+   },
+   "modular_foot_left/face 142": {
+    "ref": "modular_foot_left/face 142",
+    "ordinal": 142,
+    "area": 230.74998040617035,
+    "center": [
+     -117.56934422025729,
+     98.5,
+     2.275929319381362
+    ]
+   },
+   "modular_upper_arch/f:build_modular_upper_arch_in_frame.fixer.12": {
+    "ref": "modular_upper_arch/f:build_modular_upper_arch_in_frame.fixer.12",
+    "ordinal": 245,
+    "area": 664.3997491760025,
+    "center": [
+     12.739624528493326,
+     55.5,
+     331.1042473560328
+    ]
+   },
+   "modular_upper_arch/f:build_modular_upper_arch_in_frame.fixer.8": {
+    "ref": "modular_upper_arch/f:build_modular_upper_arch_in_frame.fixer.8",
+    "ordinal": 184,
+    "area": 664.3997491760031,
+    "center": [
+     -49.425732068014625,
+     55.5,
+     350.70490900114186
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "modular_asa_structural_frame",
+ "written": [
+  "/home/alex/Downloads/Pannier/FEA/modular_asymmetric_sway/result.json",
+  "/home/alex/Downloads/Pannier/FEA/modular_asymmetric_sway/result.glb",
+  "/home/alex/Downloads/Pannier/FEA/modular_asymmetric_sway/result.vtu",
+  "/home/alex/Downloads/Pannier/FEA/modular_asymmetric_sway/stress.png",
+  "/home/alex/Downloads/Pannier/FEA/modular_asymmetric_sway/displacement.png"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

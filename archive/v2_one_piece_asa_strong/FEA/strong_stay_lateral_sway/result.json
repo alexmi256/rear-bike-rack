@@ -1,0 +1,226 @@
+{
+ "ok": false,
+ "path": "3e68f6f5-f6d9-51fc-a16b-0766aa600ace",
+ "findings": [
+  {
+   "severity": "error",
+   "code": "yields",
+   "message": "The 3e68f6f5-f6d9-51fc-a16b-0766aa600ace yields: peak stress 95.6 MPa is above the 40 MPa yield strength of Asa_GENERIC",
+   "location": "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+   "hint": "safety factor 0.4",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "large_displacement",
+   "message": "It moves 48.8 mm, about 13% of its size: check the fit if it mates with another part",
+   "location": "(363, -45, 12.86)",
+   "hint": "maximum displacement 48.81 mm, bounding-box diagonal 383.6 mm",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved carbon_top_stay_asa_strong/carbon_top_stay_asa_strong of 3e68f6f5-f6d9-51fc-a16b-0766aa600ace: peak 95.6094 MPa, safety factor 0.418",
+ "measurements": {
+  "max_von_mises_MPa": 95.6094,
+  "max_von_mises_gauss_MPa": 87.5539,
+  "max_von_mises_at_mm": [
+   2.7,
+   -4.0,
+   8.0
+  ],
+  "yield_MPa": 40.0,
+  "max_displacement_mm": 48.808098,
+  "max_displacement_at_mm": [
+   363.0,
+   -45.0,
+   12.86
+  ],
+  "applied_force_N": [
+   52.6,
+   25.5,
+   -1.2163
+  ],
+  "reaction_force_N": [
+   -52.6,
+   -25.5,
+   1.2163
+  ],
+  "deformation_scale": 1.0,
+  "safety_factor": 0.418,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 95.6094,
+    "limit": 40.0,
+    "unit": "MPa",
+    "ratio": 2.392344,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "fails",
+    "where": {
+     "ref": "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+     "at": [
+      2.7,
+      -4.0,
+      8.0
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 23967,
+   "straightened": 0,
+   "nodes": 42427,
+   "dofs": 127281,
+   "size_mm": 3.0489,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 1.538,
+   "solve_s": 4.339,
+   "stress_s": 0.016
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif6~7d4cd02f4c17",
+      "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif6~e7054ac11767"
+     ],
+     "type": "force",
+     "vector_N": [
+      52.6,
+      25.5,
+      0.0
+     ]
+    },
+    {
+     "type": "gravity",
+     "vector_g": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 4.7641
+   },
+   "margin": 2.0
+  },
+  "material": {
+   "name": "Asa_GENERIC",
+   "E_MPa": 2250.0,
+   "nu": 0.375,
+   "yield_MPa": 40.0,
+   "density_t_per_mm3": 1.07e-09,
+   "source": "document",
+   "ranges": {
+    "E_MPa": [
+     1900.0,
+     2600.0
+    ],
+    "nu": [
+     0.35,
+     0.4
+    ],
+    "yield_MPa": [
+     40.0,
+     50.0
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -52.6,
+     -25.5,
+     1.2163
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": {
+   "from_size_mm": 4.7641,
+   "from_max_von_mises_MPa": 86.9283,
+   "size_mm": 3.0489,
+   "max_von_mises_MPa": 95.6094
+  },
+  "named_faces": {
+   "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af": {
+    "ref": "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+    "ordinal": 9,
+    "area": 135.71680263507906,
+    "center": [
+     0.0,
+     -3.3048973541956294e-16,
+     8.0
+    ]
+   },
+   "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif6~7d4cd02f4c17": {
+    "ref": "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif6~7d4cd02f4c17",
+    "ordinal": 56,
+    "area": 71.25132138341655,
+    "center": [
+     351.0,
+     39.10000000000001,
+     8.0
+    ]
+   },
+   "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif6~e7054ac11767": {
+    "ref": "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif6~e7054ac11767",
+    "ordinal": 58,
+    "area": 71.25132138341655,
+    "center": [
+     351.0,
+     -39.1,
+     8.0
+    ]
+   }
+  }
+ },
+ "status": "failed",
+ "reason": null,
+ "occurrence": "carbon_top_stay_asa_strong/carbon_top_stay_asa_strong",
+ "written": [
+  "/home/alex/Downloads/Pannier/FEA/strong_stay_lateral_sway/result.json",
+  "/home/alex/Downloads/Pannier/FEA/strong_stay_lateral_sway/result.glb",
+  "/home/alex/Downloads/Pannier/FEA/strong_stay_lateral_sway/result.vtu",
+  "/home/alex/Downloads/Pannier/FEA/strong_stay_lateral_sway/stress.png",
+  "/home/alex/Downloads/Pannier/FEA/strong_stay_lateral_sway/displacement.png"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

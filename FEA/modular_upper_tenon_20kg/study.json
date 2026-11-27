@@ -1,0 +1,66 @@
+{
+  "fixtures": [
+    {
+      "faces": [
+        "carbon_arch_asa_modular_upper/face 299",
+        "carbon_arch_asa_modular_upper/face 300",
+        "carbon_arch_asa_modular_upper/face 326",
+        "carbon_arch_asa_modular_upper/face 327",
+        "carbon_arch_asa_modular_upper/face 339",
+        "carbon_arch_asa_modular_upper/face 340",
+        "carbon_arch_asa_modular_upper/face 357",
+        "carbon_arch_asa_modular_upper/face 358"
+      ],
+      "type": "fixed"
+    },
+    {
+      "faces": [
+        "carbon_arch_asa_modular_upper/face 81",
+        "carbon_arch_asa_modular_upper/face 133",
+        "carbon_arch_asa_modular_upper/face 136",
+        "carbon_arch_asa_modular_upper/face 182",
+        "carbon_arch_asa_modular_upper/face 266",
+        "carbon_arch_asa_modular_upper/face 311",
+        "carbon_arch_asa_modular_upper/face 314",
+        "carbon_arch_asa_modular_upper/face 354",
+        "carbon_arch_asa_modular_upper/face 181",
+        "carbon_arch_asa_modular_upper/face 223",
+        "carbon_arch_asa_modular_upper/face 226",
+        "carbon_arch_asa_modular_upper/face 267"
+      ],
+      "type": "roller"
+    }
+  ],
+  "loads": [
+    {
+      "faces": [
+        "carbon_arch_asa_modular_upper/face 7",
+        "carbon_arch_asa_modular_upper/face 29",
+        "carbon_arch_asa_modular_upper/face 46",
+        "carbon_arch_asa_modular_upper/face 89",
+        "carbon_arch_asa_modular_upper/f:build_modular_upper_arch_in_frame.fixer.4",
+        "carbon_arch_asa_modular_upper/f:build_modular_upper_arch_in_frame.fixer.8",
+        "carbon_arch_asa_modular_upper/f:build_modular_upper_arch_in_frame.fixer.10",
+        "carbon_arch_asa_modular_upper/f:build_modular_upper_arch_in_frame.fixer.12"
+      ],
+      "type": "force",
+      "vector_N": [
+        -187.12,
+        0.0,
+        -59.0
+      ]
+    },
+    {
+      "type": "gravity",
+      "vector_g": [
+        -0.953717,
+        0.0,
+        -0.300706
+      ]
+    }
+  ],
+  "mesh": {
+    "size_mm": 10.5
+  },
+  "margin": 2.0
+}

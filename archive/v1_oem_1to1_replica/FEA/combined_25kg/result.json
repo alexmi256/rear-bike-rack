@@ -1,0 +1,310 @@
+{
+ "ok": true,
+ "path": "1e7a44b9-1874-5bd1-bd01-fdeb3a9a0d5b",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "184464 degrees of freedom: expect a slow solve; small features (thin walls, fillets, chamfers) set the mesh here (elements down to 0.002 mm), so a larger mesh.size_mm won't help much",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved carbon_rack_assembly of 1e7a44b9-1874-5bd1-bd01-fdeb3a9a0d5b: weakest part 'carbon_top_stay', peak 12.0994 MPa, safety factor 3.305",
+ "measurements": {
+  "max_von_mises_MPa": 12.0994,
+  "max_von_mises_gauss_MPa": 12.1807,
+  "max_von_mises_at_mm": [
+   -349.601,
+   -2.34,
+   399.09
+  ],
+  "yield_MPa": 40.0,
+  "max_displacement_mm": 1.652022,
+  "max_displacement_at_mm": [
+   -173.411,
+   26.785,
+   404.781
+  ],
+  "applied_force_N": [
+   0.0,
+   0.0,
+   -249.9515
+  ],
+  "reaction_force_N": [
+   0.0,
+   0.0,
+   249.9515
+  ],
+  "deformation_scale": 18.0,
+  "safety_factor": 3.305,
+  "weakest_part": "carbon_top_stay",
+  "weakest_part_peak_MPa": 12.0994,
+  "weakest_part_peak_at_mm": [
+   -349.601,
+   -2.34,
+   399.09
+  ],
+  "parts": [
+   {
+    "ref": "carbon_arch",
+    "name": "carbon_arch",
+    "material": "Asa_GENERIC",
+    "yield_MPa": 40.0,
+    "peak_MPa": 7.8499,
+    "peak_gauss_MPa": 7.0377,
+    "peak_at_mm": [
+     -120.001,
+     -99.5,
+     10.468
+    ],
+    "safety_factor": 5.095,
+    "max_displacement_mm": 0.586422
+   },
+   {
+    "ref": "carbon_top_stay",
+    "name": "carbon_top_stay",
+    "material": "Asa_GENERIC",
+    "yield_MPa": 40.0,
+    "peak_MPa": 12.0994,
+    "peak_gauss_MPa": 12.1807,
+    "peak_at_mm": [
+     -349.601,
+     -2.34,
+     399.09
+    ],
+    "safety_factor": 3.305,
+    "max_displacement_mm": 1.652022
+   }
+  ],
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 12.0994,
+    "limit": 40.0,
+    "unit": "MPa",
+    "ratio": 0.302572,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "carbon_top_stay/f:build_carbon_top_stay.stay_imciif5~206140ab7f04",
+     "at": [
+      -349.601,
+      -2.34,
+      399.09
+     ]
+    },
+    "part": "carbon_top_stay"
+   }
+  ],
+  "mesh": {
+   "elements": 34682,
+   "straightened": 4,
+   "nodes": 61488,
+   "dofs": 184464,
+   "size_mm": 15.1293,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 6.475,
+   "solve_s": 6.22,
+   "stress_s": 0.032
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "carbon_top_stay/f:build_carbon_top_stay.stay_imciif5~206140ab7f04",
+      "carbon_arch/f:carbon_arch.body.24",
+      "carbon_arch/f:carbon_arch.body.139"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "carbon_arch/f:carbon_arch.body.97",
+      "carbon_arch/f:carbon_arch.body.98",
+      "carbon_arch/f:carbon_arch.body.91",
+      "carbon_arch/f:carbon_arch.body.92"
+     ],
+     "type": "force",
+     "vector_N": [
+      0.0,
+      0.0,
+      -156.96
+     ]
+    },
+    {
+     "faces": [
+      "carbon_top_stay/f:build_carbon_top_stay.stay_imciif4~bfea5ca6c92c"
+     ],
+     "type": "force",
+     "vector_N": [
+      0.0,
+      0.0,
+      -88.29
+     ]
+    },
+    {
+     "type": "gravity",
+     "vector_g": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ],
+   "margin": 2.0
+  },
+  "material": null,
+  "fixtures": [
+   {
+    "faces": [
+     "carbon_top_stay/f:build_carbon_top_stay.stay_imciif5~206140ab7f04",
+     "carbon_arch/f:carbon_arch.body.24",
+     "carbon_arch/f:carbon_arch.body.139"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     0.0,
+     0.0,
+     249.9515
+    ]
+   }
+  ],
+  "connections": [
+   {
+    "between": [
+     "carbon_top_stay",
+     "carbon_arch"
+    ],
+    "refs": [
+     "carbon_top_stay",
+     "carbon_arch"
+    ],
+    "type": "bonded",
+    "area_mm2": 217.1469,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "carbon_arch/f:carbon_arch.body.100",
+     "carbon_arch/f:carbon_arch.body.111",
+     "carbon_top_stay/f:build_carbon_top_stay.stay_imciif6~9b8a90384c8b",
+     "carbon_top_stay/f:build_carbon_top_stay.stay_imciif6~130e6c31bc96"
+    ]
+   }
+  ],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "carbon_top_stay/f:build_carbon_top_stay.stay_imciif5~206140ab7f04": {
+    "ref": "carbon_top_stay/f:build_carbon_top_stay.stay_imciif5~206140ab7f04",
+    "ordinal": 9,
+    "area": 135.71680263507912,
+    "center": [
+     -351.00000000000006,
+     -2.552296966606525e-16,
+     396.78131227422904
+    ]
+   },
+   "carbon_arch/f:carbon_arch.body.24": {
+    "ref": "carbon_arch/f:carbon_arch.body.24",
+    "ordinal": 24,
+    "area": 127.23450247038662,
+    "center": [
+     -122.26697807843742,
+     -95.75,
+     9.000000100000022
+    ]
+   },
+   "carbon_arch/f:carbon_arch.body.139": {
+    "ref": "carbon_arch/f:carbon_arch.body.139",
+    "ordinal": 139,
+    "area": 127.23450247038662,
+    "center": [
+     -122.26697807843742,
+     95.75,
+     9.000000100000022
+    ]
+   },
+   "carbon_arch/f:carbon_arch.body.97": {
+    "ref": "carbon_arch/f:carbon_arch.body.97",
+    "ordinal": 97,
+    "area": 698.6902061583702,
+    "center": [
+     12.414317891869672,
+     55.5,
+     328.90681624457454
+    ]
+   },
+   "carbon_arch/f:carbon_arch.body.98": {
+    "ref": "carbon_arch/f:carbon_arch.body.98",
+    "ordinal": 98,
+    "area": 698.6902061583702,
+    "center": [
+     -49.100425431390974,
+     55.5,
+     348.3023403126001
+    ]
+   },
+   "carbon_arch/f:carbon_arch.body.91": {
+    "ref": "carbon_arch/f:carbon_arch.body.91",
+    "ordinal": 91,
+    "area": 698.6902061583702,
+    "center": [
+     12.414317891869672,
+     -55.5,
+     328.90681624457454
+    ]
+   },
+   "carbon_arch/f:carbon_arch.body.92": {
+    "ref": "carbon_arch/f:carbon_arch.body.92",
+    "ordinal": 92,
+    "area": 698.6902061583702,
+    "center": [
+     -49.100425431390974,
+     -55.5,
+     348.3023403126001
+    ]
+   },
+   "carbon_top_stay/f:build_carbon_top_stay.stay_imciif4~bfea5ca6c92c": {
+    "ref": "carbon_top_stay/f:build_carbon_top_stay.stay_imciif4~bfea5ca6c92c",
+    "ordinal": 8,
+    "area": 4760.690115476509,
+    "center": [
+     -166.61921790985318,
+     -6.067897985800113e-14,
+     404.7813122742291
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "carbon_rack_assembly",
+ "written": [
+  "/home/alex/Downloads/Pannier/FEA/combined_25kg/result.json",
+  "/home/alex/Downloads/Pannier/FEA/combined_25kg/result.glb",
+  "/home/alex/Downloads/Pannier/FEA/combined_25kg/result.vtu",
+  "/home/alex/Downloads/Pannier/FEA/combined_25kg/stress.png",
+  "/home/alex/Downloads/Pannier/FEA/combined_25kg/displacement.png"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

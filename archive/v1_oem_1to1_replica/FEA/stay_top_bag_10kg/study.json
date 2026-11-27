@@ -1,0 +1,33 @@
+{
+  "fixtures": [
+    {
+      "faces": [
+        "carbon_top_stay/f:build_carbon_top_stay.stay_imciif5~206140ab7f04"
+      ],
+      "type": "fixed"
+    },
+    {
+      "faces": [
+        "carbon_top_stay/f:build_carbon_top_stay.stay_imciif6~6a9eb1ba6321",
+        "carbon_top_stay/f:build_carbon_top_stay.stay_imciif6~b6789cd3af31",
+        "carbon_top_stay/f:build_carbon_top_stay.stay_imciif6~9b8a90384c8b",
+        "carbon_top_stay/f:build_carbon_top_stay.stay_imciif6~130e6c31bc96"
+      ],
+      "type": "roller"
+    }
+  ],
+  "loads": [
+    {
+      "faces": [
+        "carbon_top_stay/f:build_carbon_top_stay.stay_imciif4~bfea5ca6c92c"
+      ],
+      "type": "force",
+      "vector_N": [0.0, 0.0, -98.1]
+    },
+    {
+      "type": "gravity",
+      "vector_g": [0.0, 0.0, -1.0]
+    }
+  ],
+  "margin": 2.0
+}

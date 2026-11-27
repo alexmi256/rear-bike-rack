@@ -1,0 +1,51 @@
+{
+  "fixtures": [
+    {
+      "faces": [
+        "carbon_arch/f:carbon_arch.body.24",
+        "carbon_arch/f:carbon_arch.body.139"
+      ],
+      "type": "fixed"
+    },
+    {
+      "faces": [
+        "carbon_arch/f:carbon_arch.body.135",
+        "carbon_arch/f:carbon_arch.body.123",
+        "carbon_arch/f:carbon_arch.body.111",
+        "carbon_arch/f:carbon_arch.body.100"
+      ],
+      "type": "roller"
+    }
+  ],
+  "loads": [
+    {
+      "faces": [
+        "carbon_arch/f:carbon_arch.body.97",
+        "carbon_arch/f:carbon_arch.body.98"
+      ],
+      "type": "force",
+      "vector_N": [
+        -108.31,
+        29.43,
+        17.28
+      ]
+    },
+    {
+      "type": "gravity",
+      "vector_g": [
+        -0.953717,
+        0.0,
+        -0.300706
+      ]
+    },
+    {
+      "type": "acceleration",
+      "vector_g": [
+        0.15035,
+        -0.3,
+        -0.47686
+      ]
+    }
+  ],
+  "margin": 2.0
+}

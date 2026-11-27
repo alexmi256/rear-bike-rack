@@ -2,11 +2,14 @@
 
 Modelled in its horizontal FDM printing orientation (+Z = fore-aft W axis, resting at Z = 0,
 X = leg-plane longitudinal axis, Y = lateral left/right):
-- Low-degree smooth cubic lofts (5-section crown arch + 4-section single-span cubic legs)
-  eliminate spline oscillation while keeping monocoque curvature continuous.
-- Sculpted 45-deg cheek reliefs around the Ø15.2 mm top pivot bosses (74 mm span) give the
-  wishbone top stay full +/-25 deg pivot clearance with zero interference.
-- Ø16 x 80 mm hollow pannier cross-tubes (111 mm span) print vertically along Z.
+- Single-piece continuous U-arch loft (25 uniform arc-length stations along one C2 spline
+  from left dropout neck up over the narrow OEM crown and down to right dropout neck) with
+  G1-tangent vertical end conditions into the dropout feet -> zero join seams or ledges!
+- True OEM narrow crown profile (|Y_outer| <= 34.5 mm above u = -20 mm) clears the Top
+  Wishbone Stay naturally across its pivot travel without any shoulder gouge cuts.
+- Ø16 x 80 mm pannier cross-tubes (111 mm span) print vertically along Z with a solid
+  structural core through the leg and coaxial Ø6.4 x 9.0 mm M5 heatset insert bores in
+  both ends (cut after unioning so bores are 100% clean and unobstructed).
 - Bottom direct-mount dropout feet (184 mm inner span) have M5 clearance holes & recesses.
 
 Check: cad model dfm "$ID"
@@ -17,6 +20,7 @@ import build123d as bd
 from bd_materials import plastics
 from bd_materials.processes import fdm
 from cad import model
+from cad.build123d import memo
 
 import rack_spec as spec
 
@@ -33,13 +37,41 @@ def _aero_section_face(plane: bd.Plane, radial_thick: float, chord_w: float) -> 
     return (plane * s2d).faces()[0]
 
 
-def _make_arch_plane(u: float, y: float, du: float, dy: float) -> bd.Plane:
-    """Construct twist-free normal plane along U-arch tangent (du, dy) moving -Y -> 0 -> +Y."""
-    mag = math.hypot(du, dy)
-    tx, ty = du / mag, dy / mag
-    return bd.Plane(origin=(u, y, 0.0), x_dir=(ty, -tx, 0.0), z_dir=(tx, ty, 0.0))
+def _arch_half_profile(half_dropout_inner: float):
+    """True OEM monotonic half-arch profile (u, y_mid, radial_thick, chord_w) from crown to foot neck.
+
+    Matches carbon-no-pannier-front.png & carbon-with-pannier-front.png (4.8923 px/mm):
+    - Narrow crown (|Y_outer| < 34.5 mm above u = -20 mm) clears the Top Stay (|Y_inner| = 37 mm)
+      naturally with zero gouge cuts in the upper shoulder!
+    - Smooth continuous flare down to (u = -384.0 mm, y_mid = 97.25 mm, 10.5 x 18.0 mm), meeting
+      the vertical direct-mount dropout foot tangentially.
+    """
+    sy_end = half_dropout_inner / 92.0
+    base = [
+        (-1.1,   0.0,   25.0, 34.0),
+        (-6.5,   13.5,  21.0, 35.0),
+        (-16.5,  24.5,  18.4, 36.4),
+        (-31.0,  34.8,  17.2, 37.5),
+        (-61.0,  48.2,  16.2, 38.0),
+        (-105.0, 61.5,  14.6, 35.5),
+        (-160.0, 73.2,  13.5, 32.2),
+        (-220.0, 82.5,  12.4, 28.6),
+        (-280.0, 89.2,  11.5, 25.0),
+        (-335.0, 94.0,  10.9, 21.4),
+        (-384.0, 97.25, 10.5, 18.0),
+    ]
+    out = []
+    for u, ym, th, ch in base:
+        if abs(half_dropout_inner - 92.0) < 1e-6:
+            sy = 1.0
+        else:
+            t = min(1.0, max(0.0, (-u - 20.0) / 364.0))
+            sy = 1.0 + (sy_end - 1.0) * t
+        out.append((u, ym * sy, th, ch))
+    return out
 
 
+@memo
 def build_carbon_arch_in_frame(
     with_pannier_mounts: bool = True,
     insert_bore_dia: float = 6.4,
@@ -48,67 +80,66 @@ def build_carbon_arch_in_frame(
     dropout_inner_span: float = 184.0,
     pannier_tube_dia: float = 16.0,
 ) -> bd.Part:
-    """Build the Carbon Arch in arch-plane coordinates:
+    """Build the Carbon Arch as a single continuous U-arch loft in arch-plane coordinates:
     X = u (0 at top pivot axis, +11.4 at crown top, -406.6 at lower M5 dropout hole),
     Y = lateral (+/-37.0 at top bosses, +/-55.5 at pannier tubes, +/-92.0 inner dropout faces),
     Z = w (fore-aft perpendicular to arch plane, +/-40.0 across pannier tubes).
     """
     half_drop = dropout_inner_span / 2.0
-    sy_end = half_drop / 92.0
-
-    def _sy(u_val: float) -> float:
-        if abs(dropout_inner_span - 184.0) < 1e-6:
-            return 1.0
-        t = min(1.0, max(0.0, (-u_val - 20.0) / 360.0))
-        return 1.0 + (sy_end - 1.0) * t
-
-    # 1a. Smooth 5-section Crown Arch spanning Y = -45.5 -> 0 -> +45.5 (u = -38 -> -1.1 -> -38)
-    # Tangent at (u=-38.0, y=45.5) matches exact upper slope of leg (-2.25, +1.0)
-    crown_half = [
-        # (u, y, du, dy, radial_thick, chord_w)
-        (-1.1,  0.0,   0.0,   1.0,  25.0, 34.0),
-        (-10.5, 24.0, -0.82,  1.0,  20.0, 36.0),
-        (-38.0, 45.5 * _sy(-38.0), -2.05, 1.0, 16.8, 37.8),
-    ]
-    crown_pts = [
-        (u, -y, -du, dy, th, ch) for u, y, du, dy, th, ch in reversed(crown_half[1:])
-    ] + crown_half
-    crown_faces = [_aero_section_face(_make_arch_plane(u, y, du, dy), th, ch) for u, y, du, dy, th, ch in crown_pts]
-    crown_arch = bd.loft(crown_faces, ruled=False)
-
-    # 1b. Single-span 4-section cubic Bezier Leg (+Y side), overlapping crown from u=-28 to -38
-    # Only 4 evenly spaced sections => pure cubic span, 0 interior knots, 0 Runge overshoot!
-    leg_stations = [
-        # (u, y_base, du, dy, radial_thick, chord_w)
-        (-28.0,  39.8,  -1.80, 1.0,  17.6, 37.4),
-        (-145.0, 72.6,  -5.80, 1.0,  13.5, 33.0),
-        (-262.0, 87.2,  -9.50, 1.0,  11.8, 26.2),
-        (-380.0, 97.25, -13.5, 1.0,  10.5, 19.0),
-    ]
-    leg_faces_pos = [
-        _aero_section_face(_make_arch_plane(u, y * _sy(u), du, dy), th, ch)
-        for u, y, du, dy, th, ch in leg_stations
-    ]
-    leg_pos = bd.loft(leg_faces_pos, ruled=False)
-
-    # 2. Bottom Direct-Mount Dropout Foot (+Y side) blending from u = -374 to -415.6 mm
-    foot_thick = spec.DROPOUT_FOOT_THICK     # 10.5 mm (Y = +92.0 to +102.5 mm)
+    pts_half = _arch_half_profile(half_drop)
+    foot_thick = spec.DROPOUT_FOOT_THICK     # 10.5 mm
     foot_chord = spec.DROPOUT_FOOT_CHORD     # 18.0 mm
-    u_foot_blend_top = -374.0
-    u_foot_neck = -384.0
-    u_hole_low = spec.DROPOUT_LOWER_HOLE_U   # -406.6 mm (418.0 mm from crown top +11.4 mm)
+
+    # 1. Build ONE continuous C2 spline from -Y foot neck (-384, -97.25) over crown (-1.1, 0)
+    #    to +Y foot neck (-384, +97.25), clamped to vertical foot tangents at both ends!
+    full_pts = [(u, -y, th, ch) for u, y, th, ch in reversed(pts_half[1:])] + pts_half
+    spine_edge = bd.Spline(
+        [(u, y, 0.0) for u, y, _, _ in full_pts],
+        tangents=[(1.0, 0.0, 0.0), (-1.0, 0.0, 0.0)],
+    )
+
+    def _interp_th_ch(u_val: float):
+        if u_val >= pts_half[0][0]:
+            return pts_half[0][2], pts_half[0][3]
+        if u_val <= pts_half[-1][0]:
+            return pts_half[-1][2], pts_half[-1][3]
+        for k in range(len(pts_half) - 1):
+            u0, _, t0, c0 = pts_half[k]
+            u1, _, t1, c1 = pts_half[k + 1]
+            if u1 <= u_val <= u0:
+                w = (u0 - u_val) / (u0 - u1)
+                return t0 + w * (t1 - t0), c0 + w * (c1 - c0)
+        return pts_half[-1][2], pts_half[-1][3]
+
+    # Sample 25 uniform arc-length stations along the single unbroken U-arch spine
+    n_stations = 25
+    u_arch_faces = []
+    for i in range(n_stations):
+        frac = i / (n_stations - 1)
+        pos = spine_edge.position_at(frac)
+        tan = spine_edge.tangent_at(frac)
+        th, ch = _interp_th_ch(pos.X)
+        tx, ty = tan.X, tan.Y
+        mag = math.hypot(tx, ty)
+        tx, ty = tx / mag, ty / mag
+        pl = bd.Plane(origin=(pos.X, pos.Y, 0.0), x_dir=(ty, -tx, 0.0), z_dir=(tx, ty, 0.0))
+        u_arch_faces.append(_aero_section_face(pl, th, ch))
+
+    u_arch = bd.loft(u_arch_faces, ruled=False)
+
+    # 2. Tangent-matched Direct-Mount Dropout Feet extending from u = -382 (2 mm inside tangent
+    #    neck at -384) to semicircular tip around u = -406.6 mm
+    u_foot_join = -382.0
+    u_hole_low = spec.DROPOUT_LOWER_HOLE_U   # -406.6 mm
     u_hole_high = spec.DROPOUT_UPPER_HOLE_U  # -391.6 mm
     r_tip = spec.DROPOUT_TIP_RADIUS          # 9.0 mm
 
-    pl_b0 = bd.Plane(origin=(u_foot_blend_top, (96.8 * _sy(u_foot_blend_top)), 0.0), x_dir=(0, 1, 0), z_dir=(-1, 0, 0))
-    pl_b1 = bd.Plane(origin=(u_foot_neck, half_drop + foot_thick / 2.0, 0.0), x_dir=(0, 1, 0), z_dir=(-1, 0, 0))
-    foot_collar = bd.loft(
-        [_aero_section_face(pl_b0, 10.6, 19.3), _aero_section_face(pl_b1, foot_thick, foot_chord)],
-        ruled=True,
-    )
-    rect_len = u_foot_neck - u_hole_low
+    pl_f0 = bd.Plane(origin=(u_foot_join, half_drop + foot_thick / 2.0, 0.0), x_dir=(0, 1, 0), z_dir=(-1, 0, 0))
+    pl_f1 = bd.Plane(origin=(u_hole_low, half_drop + foot_thick / 2.0, 0.0), x_dir=(0, 1, 0), z_dir=(-1, 0, 0))
+    # Use identical stadium profile transitions or exact box + rounded tip
+    rect_len = u_foot_join - u_hole_low
     foot_box = bd.Pos(
-        (u_foot_neck + u_hole_low) / 2.0,
+        (u_foot_join + u_hole_low) / 2.0,
         half_drop + foot_thick / 2.0,
         0.0,
     ) * bd.Box(rect_len, foot_thick, foot_chord)
@@ -117,96 +148,106 @@ def build_carbon_arch_in_frame(
         * bd.Rot(90.0, 0.0, 0.0)
         * bd.Cylinder(radius=r_tip, height=foot_thick)
     )
-    side_pos = leg_pos + foot_collar + foot_box + foot_tip
+    side_pos = foot_box + foot_tip
 
-    # 3. Pannier features (+Y side): Ø16x80 hollow cross-tube + lower leg protective bumper sleeve
+    # 3. Pannier features (+Y side): Solid-core Ø16x80 cross-tube + lower leg bumper sleeve
+    #    (M5 heatset insert bores are cut into all 4 ends in Step 5 AFTER unioning with u_arch
+    #    so u_arch never intrudes into any bore and the leg-to-pin root stays 100% solid!)
+    sy_pan = 1.0 if abs(dropout_inner_span - 184.0) < 1e-6 else (
+        1.0 + (half_drop / 92.0 - 1.0) * ((-spec.PANNIER_U - 20.0) / 364.0)
+    )
+    y_pan = (spec.PANNIER_SPAN / 2.0) * sy_pan  # exact 55.5 mm at 184 mm dropout
+    half_len_pan = spec.PANNIER_LEN / 2.0        # 40.0 mm
+
     if with_pannier_mounts:
-        y_pan = (spec.PANNIER_SPAN / 2.0) * _sy(spec.PANNIER_U)  # exact 55.5 mm at 184 mm dropout
         r_end = pannier_tube_dia / 2.0
         r_slv = max(r_end + 2.0, spec.PANNIER_SLEEVE_DIA / 2.0)
-        half_len = spec.PANNIER_LEN / 2.0          # 40.0 mm
         half_slv = spec.PANNIER_SLEEVE_LEN / 2.0   # 23.0 mm
         step_dz = r_slv - r_end                    # 2.3 mm (45-deg step)
         chamf_end = 0.8
-        bore_rad = min(spec.PANNIER_BORE_DIA / 2.0, r_end - 2.5)
-        chamf_bore = 0.5
 
         pts_tube = [
-            (bore_rad + chamf_bore, -half_len),
-            (r_end - chamf_end, -half_len),
-            (r_end, -half_len + chamf_end),
+            (0.0, -half_len_pan),
+            (r_end - chamf_end, -half_len_pan),
+            (r_end, -half_len_pan + chamf_end),
             (r_end, -half_slv - step_dz),
             (r_slv, -half_slv),
             (r_slv, half_slv),
             (r_end, half_slv + step_dz),
-            (r_end, half_len - chamf_end),
-            (r_end - chamf_end, half_len),
-            (bore_rad + chamf_bore, half_len),
-            (bore_rad, half_len - chamf_bore),
-            (bore_rad, -half_len + chamf_bore),
+            (r_end, half_len_pan - chamf_end),
+            (r_end - chamf_end, half_len_pan),
+            (0.0, half_len_pan),
         ]
         tube_face = bd.make_face(bd.Plane.XZ * bd.Polyline(pts_tube, close=True))
-        boss_hollow = bd.Pos(spec.PANNIER_U, y_pan, 0.0) * bd.revolve(tube_face, bd.Axis.Z)
-        side_pos = side_pos + boss_hollow
+        boss_solid = bd.Pos(spec.PANNIER_U, y_pan, 0.0) * bd.revolve(tube_face, bd.Axis.Z)
 
-        # Lower leg protective bumper sleeve (u = -228 to -288 mm) lofted with ruled=True
-        bumper_rows = [
-            (-228.0, 83.7, -8.5, 1.0, 12.2 - 0.8, 28.2 - 0.8),
-            (-235.0, 84.5, -8.8, 1.0, 12.1 + 2.0 * spec.BUMPER_OFFSET, 27.8 + 2.0 * spec.BUMPER_OFFSET),
-            (-281.0, 89.1, -10.2, 1.0, 11.5 + 2.0 * spec.BUMPER_OFFSET, 25.1 + 2.0 * spec.BUMPER_OFFSET),
-            (-288.0, 89.8, -10.5, 1.0, 11.4 - 0.8, 24.7 - 0.8),
+        # Smooth internal fairing bridging boss sleeve (Y = 55.5) into leg center (Y = 48.2)
+        fairing_plane_out = bd.Plane(origin=(spec.PANNIER_U, y_pan, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+        fairing_plane_in = bd.Plane(origin=(spec.PANNIER_U, pts_half[4][1], 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+        f_out = (fairing_plane_out * bd.SlotOverall(spec.PANNIER_SLEEVE_LEN, 2.0 * r_slv, rotation=90)).faces()[0]
+        f_in = (fairing_plane_in * bd.SlotOverall(spec.PANNIER_SLEEVE_LEN, 2.0 * r_slv + 2.0, rotation=90)).faces()[0]
+        boss_fairing = bd.loft([f_out, f_in], ruled=True)
+        side_pos = side_pos + boss_solid + boss_fairing
+
+        # Sample spine_edge on the +Y half (frac in [0.5..1.0]) to place the lower bumper sleeve
+        # 100% concentrically on the single-piece U-arch!
+        def _spine_at_u_pos(u_target: float):
+            # Binary search frac in [0.5, 1.0] where spine_edge.position_at(frac).X == u_target
+            lo, hi = 0.5, 1.0
+            for _ in range(32):
+                mid = 0.5 * (lo + hi)
+                if spine_edge.position_at(mid).X > u_target:
+                    lo = mid
+                else:
+                    hi = mid
+            frac_m = 0.5 * (lo + hi)
+            p = spine_edge.position_at(frac_m)
+            t = spine_edge.tangent_at(frac_m)
+            th_m, ch_m = _interp_th_ch(p.X)
+            mag = math.hypot(t.X, t.Y)
+            pl_m = bd.Plane(origin=(p.X, p.Y, 0.0), x_dir=(t.Y / mag, -t.X / mag, 0.0), z_dir=(t.X / mag, t.Y / mag, 0.0))
+            return pl_m, th_m, ch_m
+
+        bumper_specs = [
+            (-228.0, -0.6),
+            (-235.0, spec.BUMPER_OFFSET),
+            (-281.0, spec.BUMPER_OFFSET),
+            (-288.0, -0.6),
         ]
-        bumper_faces = [
-            _aero_section_face(_make_arch_plane(ub, yb * _sy(ub), dub, dyb), tb, cb)
-            for ub, yb, dub, dyb, tb, cb in bumper_rows
-        ]
+        bumper_faces = []
+        for ub, off in bumper_specs:
+            pl_b, tb, cb = _spine_at_u_pos(ub)
+            bumper_faces.append(_aero_section_face(pl_b, tb + 2.0 * off, cb + 2.0 * off))
         side_pos = side_pos + bd.loft(bumper_faces, ruled=True)
 
-    arch_raw = crown_arch + side_pos + bd.mirror(side_pos, about=bd.Plane.XZ)
-
-    # 4. Concentric revolved circular pivot-seat relief around Axis.Y at (u = 0, w = 0)
-    #    Clears the 16 mm x 22 mm Top Stay rear lug (corner radius ~13.6 mm) with a smooth
-    #    conical pocket (R = 14.8 mm at |Y| = 33.8 mm, 45-deg flare outward) so there is
-    #    no boxy step across the leg shoulder, matching the molded OEM pivot recess!
-    r_seat_in = 24.5
-    r_seat_out = 28.0
-    y_seat = 34.2
-    seat_pts = [
-        (0.0, y_seat),
-        (r_seat_in, y_seat),
-        (r_seat_out, y_seat + (r_seat_out - r_seat_in)),
-        (r_seat_out, 55.0),
-        (0.0, 55.0),
-    ]
-    seat_cut_pos = bd.revolve(bd.make_face(bd.Plane.XY * bd.Polyline(seat_pts, close=True)), bd.Axis.Y)
-    arch_relieved = arch_raw - seat_cut_pos - bd.mirror(seat_cut_pos, about=bd.Plane.XZ)
-
-    # Fuse the horizontal 74.0 mm (Y = +/-37.0 mm) stepped top pivot bosses onto the relieved crown
+    # 4. Sleek horizontal 74.0 mm (Y = +/-37.0 mm) top pivot bosses emerging from the narrow crown
+    #    (NO shoulder gouge cut needed because the true OEM crown is |Y| <= 33.7 mm at u = -16.5!)
     half_boss = spec.ARCH_BOSS_SPAN / 2.0  # 37.0 mm
     r_boss_outer = 7.6                     # Ø15.2 mm mating cylinder
-    r_boss_root = 9.4                      # Ø18.8 mm root shoulder at |Y| <= 34.2 mm
-    y_step = 34.2
-    step_dy = r_boss_root - r_boss_outer   # 1.8 mm 45-deg shoulder step (ends at |Y| = 35.6 < 37.0)
+    r_boss_root = 10.2                     # Ø20.4 mm tapered root collar blending into crown at |Y|=22
+    y_step_out = 33.5
+    y_root_in = 20.0
     c_tip = 0.6
 
     boss_pts = [
         (0.0, -half_boss),
         (r_boss_outer - c_tip, -half_boss),
         (r_boss_outer, -half_boss + c_tip),
-        (r_boss_outer, -y_step - step_dy),
-        (r_boss_root, -y_step),
-        (r_boss_root, y_step),
-        (r_boss_outer, y_step + step_dy),
+        (r_boss_outer, -y_step_out),
+        (r_boss_root, -y_root_in),
+        (r_boss_root, y_root_in),
+        (r_boss_outer, y_step_out),
         (r_boss_outer, half_boss - c_tip),
         (r_boss_outer - c_tip, half_boss),
         (0.0, half_boss),
     ]
     boss_prof = bd.make_face(bd.Plane.XY * bd.Polyline(boss_pts, close=True))
     pivot_bar = bd.revolve(boss_prof, bd.Axis.Y)
-    arch = arch_relieved + pivot_bar
+
+    arch = u_arch + pivot_bar + side_pos + bd.mirror(side_pos, about=bd.Plane.XZ)
 
     # 5. Cut inner dropout trim, outer dropout counterbore slots & M5 holes, and top M5 heatset bores
-    arch = arch - (bd.Pos(-402.0, 0.0, 0.0) * bd.Box(38.0, dropout_inner_span, 30.0))
+    arch = arch - (bd.Pos(-402.0, 0.0, 0.0) * bd.Box(40.0, dropout_inner_span, 30.0))
 
     recess_depth = 3.0
     recess_w = 10.6
@@ -243,7 +284,20 @@ def build_carbon_arch_in_frame(
         rot_x = 90.0 if sign_y > 0 else -90.0
         arch = arch - (bd.Pos(0.0, sign_y * half_boss, 0.0) * bd.Rot(rot_x, 0.0, 0.0) * ins_cutter)
 
-    return arch
+        # Cut coaxial M5 heatset insert bores into BOTH ends (W = -40 and W = +40) of each
+        # Ø16x80 pannier cross-tube AFTER unioning so the center 55 mm core stays 100% solid!
+        if with_pannier_mounts:
+            # At W = -40 (bottom Z face), inward is +Z -> ins_cutter as-is!
+            arch = arch - (bd.Pos(spec.PANNIER_U, sign_y * y_pan, -half_len_pan) * ins_cutter)
+            # At W = +40 (top Z face), inward is -Z -> flip 180 deg about X!
+            arch = arch - (bd.Pos(spec.PANNIER_U, sign_y * y_pan, half_len_pan) * bd.Rot(180.0, 0.0, 0.0) * ins_cutter)
+
+    from OCP.BRepAlgoAPI import BRepAlgoAPI_Fuse
+    h_pos = bd.split(arch, bisect_by=bd.Plane.XZ, keep=bd.Keep.TOP)
+    h_neg = bd.split(arch, bisect_by=bd.Plane.XZ, keep=bd.Keep.BOTTOM)
+    fuser = BRepAlgoAPI_Fuse(h_pos.wrapped, h_neg.wrapped)
+    fuser.Build()
+    return bd.Part(fuser.Shape()).solids()[0]
 
 
 @model

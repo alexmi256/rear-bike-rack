@@ -1,0 +1,57 @@
+{
+  "fixtures": [
+    {
+      "faces": [
+        "carbon_arch_asa_modular_foot_left/face 135",
+        "carbon_arch_asa_modular_foot_left/face 136",
+        "carbon_arch_asa_modular_foot_left/face 140",
+        "carbon_arch_asa_modular_foot_left/face 141"
+      ],
+      "type": "fixed"
+    }
+  ],
+  "loads": [
+    {
+      "faces": [
+        "carbon_arch_asa_modular_foot_left/face 2",
+        "carbon_arch_asa_modular_foot_left/face 7",
+        "carbon_arch_asa_modular_foot_left/face 8",
+        "carbon_arch_asa_modular_foot_left/face 10",
+        "carbon_arch_asa_modular_foot_left/face 14",
+        "carbon_arch_asa_modular_foot_left/face 16",
+        "carbon_arch_asa_modular_foot_left/face 19",
+        "carbon_arch_asa_modular_foot_left/face 34",
+        "carbon_arch_asa_modular_foot_left/face 37",
+        "carbon_arch_asa_modular_foot_left/face 39",
+        "carbon_arch_asa_modular_foot_left/face 43",
+        "carbon_arch_asa_modular_foot_left/face 45",
+        "carbon_arch_asa_modular_foot_left/face 52",
+        "carbon_arch_asa_modular_foot_left/face 53",
+        "carbon_arch_asa_modular_foot_left/face 64",
+        "carbon_arch_asa_modular_foot_left/face 65",
+        "carbon_arch_asa_modular_foot_left/face 74",
+        "carbon_arch_asa_modular_foot_left/face 75",
+        "carbon_arch_asa_modular_foot_left/face 95",
+        "carbon_arch_asa_modular_foot_left/face 96"
+      ],
+      "type": "force",
+      "vector_N": [
+        -115.0,
+        31.0,
+        25.0
+      ]
+    },
+    {
+      "type": "gravity",
+      "vector_g": [
+        -0.95,
+        0.0,
+        -0.3
+      ]
+    }
+  ],
+  "mesh": {
+    "size_mm": 6.5
+  },
+  "margin": 2.0
+}

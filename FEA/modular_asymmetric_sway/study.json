@@ -1,0 +1,56 @@
+{
+  "fixtures": [
+    {
+      "faces": [
+        "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+        "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.135",
+        "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.136",
+        "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.137",
+        "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.140",
+        "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.141",
+        "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.142",
+        "modular_foot_left/face 135",
+        "modular_foot_left/face 136",
+        "modular_foot_left/face 137",
+        "modular_foot_left/face 140",
+        "modular_foot_left/face 141",
+        "modular_foot_left/face 142"
+      ],
+      "type": "fixed"
+    }
+  ],
+  "loads": [
+    {
+      "faces": [
+        "modular_upper_arch/f:build_modular_upper_arch_in_frame.fixer.12",
+        "modular_upper_arch/f:build_modular_upper_arch_in_frame.fixer.8"
+      ],
+      "type": "force",
+      "vector_N": [
+        -49.05,
+        29.43,
+        -98.1
+      ]
+    },
+    {
+      "type": "gravity",
+      "vector_g": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "type": "acceleration",
+      "vector_g": [
+        0.5,
+        -0.3,
+        0.0
+      ]
+    }
+  ],
+  "mesh": {
+    "size_mm": 15.1293
+  },
+  "margin": 2.0
+}

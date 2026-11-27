@@ -1,0 +1,43 @@
+{
+  "fixtures": [
+    {
+      "faces": [
+        "carbon_top_stay/f:build_carbon_top_stay.stay_imciif5~206140ab7f04",
+        "carbon_arch/f:carbon_arch.body.24",
+        "carbon_arch/f:carbon_arch.body.139"
+      ],
+      "type": "fixed"
+    }
+  ],
+  "loads": [
+    {
+      "faces": [
+        "carbon_arch/f:carbon_arch.body.97",
+        "carbon_arch/f:carbon_arch.body.98"
+      ],
+      "type": "force",
+      "vector_N": [
+        -49.05,
+        29.43,
+        -98.1
+      ]
+    },
+    {
+      "type": "gravity",
+      "vector_g": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "type": "acceleration",
+      "vector_g": [
+        0.5,
+        -0.3,
+        0.0
+      ]
+    }
+  ],
+  "margin": 2.0
+}
