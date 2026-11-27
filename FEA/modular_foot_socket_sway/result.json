@@ -4,25 +4,10 @@
  "findings": [
   {
    "severity": "warning",
-   "code": "mesh_not_converged",
-   "message": "The peak kept rising on a finer mesh (13.4 to 16.5 MPa), which usually means a sharp corner or the fixed edge: fillet it or judge the stress a little away from it",
-   "location": "carbon_arch_asa_modular_foot_left/face 136",
-   "hint": "half the mesh size moved the nodal peak 22.5%",
-   "items": [],
-   "rule": null,
-   "value": null,
-   "limit": null,
-   "unit": null,
-   "op": null,
-   "source": null,
-   "refs": []
-  },
-  {
-   "severity": "warning",
    "code": "large_displacement",
-   "message": "It moves 4.17 mm, about 2% of its size: check the fit if it mates with another part",
-   "location": "(97.047, 6.522, 25.702)",
-   "hint": "maximum displacement 4.167 mm, bounding-box diagonal 200.4 mm",
+   "message": "It moves 3.05 mm, about 2% of its size: check the fit if it mates with another part",
+   "location": "(97.047, 6.322, 25.702)",
+   "hint": "maximum displacement 3.053 mm, bounding-box diagonal 200.5 mm",
    "items": [],
    "rule": null,
    "value": null,
@@ -33,78 +18,78 @@
    "refs": []
   }
  ],
- "summary": "solved carbon_arch_asa_modular_foot_left/carbon_arch_asa_modular_foot_left of b4379da2-b1d7-5626-b6c2-c0723fc21252: peak 16.4763 MPa, safety factor 2.427",
+ "summary": "solved carbon_arch_asa_modular_foot_left/carbon_arch_asa_modular_foot_left of b4379da2-b1d7-5626-b6c2-c0723fc21252: peak 14.2466 MPa, safety factor 2.807",
  "measurements": {
-  "max_von_mises_MPa": 16.4763,
-  "max_von_mises_gauss_MPa": 14.7364,
+  "max_von_mises_MPa": 14.2466,
+  "max_von_mises_gauss_MPa": 12.4671,
   "max_von_mises_at_mm": [
-   -69.445,
-   18.097,
-   19.238
+   -68.593,
+   18.297,
+   18.462
   ],
   "yield_MPa": 40.0,
-  "max_displacement_mm": 4.16673,
+  "max_displacement_mm": 3.052939,
   "max_displacement_at_mm": [
    97.047,
-   6.522,
+   6.322,
    25.702
   ],
   "applied_force_N": [
-   -115.616,
+   -115.6485,
    31.0,
-   24.8055
+   24.7952
   ],
   "reaction_force_N": [
-   115.616,
+   115.6485,
    -31.0,
-   -24.8055
+   -24.7952
   ],
-  "deformation_scale": 2.4,
-  "safety_factor": 2.427,
+  "deformation_scale": 3.3,
+  "safety_factor": 2.807,
   "checks": [
    {
     "kind": "stress",
     "label": "Strength",
-    "value": 16.4763,
+    "value": 14.2466,
     "limit": 40.0,
     "unit": "MPa",
-    "ratio": 0.412031,
+    "ratio": 0.356252,
     "close_at": 0.5,
     "margin": 2.0,
     "status": "passes",
     "where": {
-     "ref": "carbon_arch_asa_modular_foot_left/face 136",
+     "ref": "carbon_arch_asa_modular_foot_left/face 140",
      "at": [
-      -69.445,
-      18.097,
-      19.238
+      -68.593,
+      18.297,
+      18.462
      ]
     }
    }
   ],
   "mesh": {
-   "elements": 19372,
-   "straightened": 4,
-   "nodes": 34817,
-   "dofs": 104451,
-   "size_mm": 5.0769,
+   "elements": 21638,
+   "straightened": 0,
+   "nodes": 38737,
+   "dofs": 116211,
+   "size_mm": 5.5001,
    "order": 2,
    "mesher": "netgen",
    "solver": "calculix 2.23 (C3D10)"
   },
   "timings": {
-   "mesh_s": 4.691,
-   "solve_s": 5.629,
-   "stress_s": 0.014
+   "mesh_s": 4.241,
+   "solve_s": 8.354,
+   "stress_s": 0.019
   },
   "study": {
    "fixtures": [
     {
      "faces": [
-      "carbon_arch_asa_modular_foot_left/face 135",
-      "carbon_arch_asa_modular_foot_left/face 136",
       "carbon_arch_asa_modular_foot_left/face 140",
-      "carbon_arch_asa_modular_foot_left/face 141"
+      "carbon_arch_asa_modular_foot_left/face 141",
+      "carbon_arch_asa_modular_foot_left/face 149",
+      "carbon_arch_asa_modular_foot_left/face 150"
      ],
      "type": "fixed"
     }
@@ -179,16 +164,16 @@
   "fixtures": [
    {
     "faces": [
-     "carbon_arch_asa_modular_foot_left/face 135",
-     "carbon_arch_asa_modular_foot_left/face 136",
      "carbon_arch_asa_modular_foot_left/face 140",
-     "carbon_arch_asa_modular_foot_left/face 141"
+     "carbon_arch_asa_modular_foot_left/face 141",
+     "carbon_arch_asa_modular_foot_left/face 149",
+     "carbon_arch_asa_modular_foot_left/face 150"
     ],
     "type": "fixed",
     "reaction_N": [
-     115.616,
+     115.6485,
      -31.0,
-     -24.8055
+     -24.7952
     ]
    }
   ],
@@ -196,49 +181,49 @@
   "overlaps": [],
   "refined": {
    "from_size_mm": 6.5,
-   "from_max_von_mises_MPa": 13.4479,
-   "size_mm": 5.0769,
-   "max_von_mises_MPa": 16.4763
+   "from_max_von_mises_MPa": 13.743,
+   "size_mm": 5.5001,
+   "max_von_mises_MPa": 14.2466
   },
   "named_faces": {
-   "carbon_arch_asa_modular_foot_left/face 135": {
-    "ref": "carbon_arch_asa_modular_foot_left/face 135",
-    "ordinal": 135,
-    "area": 110.26990214100172,
-    "center": [
-     -85.79527334323609,
-     11.596793567384708,
-     18.61887348539248
-    ]
-   },
-   "carbon_arch_asa_modular_foot_left/face 136": {
-    "ref": "carbon_arch_asa_modular_foot_left/face 136",
-    "ordinal": 136,
-    "area": 110.26990214100172,
-    "center": [
-     -70.79527334323609,
-     11.596793567384708,
-     18.61887348539248
-    ]
-   },
    "carbon_arch_asa_modular_foot_left/face 140": {
     "ref": "carbon_arch_asa_modular_foot_left/face 140",
     "ordinal": 140,
-    "area": 110.26990214100174,
+    "area": 113.66282220687874,
     "center": [
-     -70.79527334323609,
-     11.596793567384722,
-     15.18112671460754
+     -70.79527329323605,
+     11.596770276588941,
+     18.61887348539248
     ]
    },
    "carbon_arch_asa_modular_foot_left/face 141": {
     "ref": "carbon_arch_asa_modular_foot_left/face 141",
     "ordinal": 141,
-    "area": 110.26990214100174,
+    "area": 113.66282220687874,
     "center": [
-     -85.79527334323609,
-     11.596793567384722,
-     15.18112671460754
+     -85.79527329323611,
+     11.596770276588941,
+     18.61887348539248
+    ]
+   },
+   "carbon_arch_asa_modular_foot_left/face 149": {
+    "ref": "carbon_arch_asa_modular_foot_left/face 149",
+    "ordinal": 149,
+    "area": 113.66282220687876,
+    "center": [
+     -85.79527329323616,
+     11.596770276588941,
+     15.181126714607538
+    ]
+   },
+   "carbon_arch_asa_modular_foot_left/face 150": {
+    "ref": "carbon_arch_asa_modular_foot_left/face 150",
+    "ordinal": 150,
+    "area": 113.66282220687876,
+    "center": [
+     -70.79527329323611,
+     11.596770276588941,
+     15.181126714607538
     ]
    },
    "carbon_arch_asa_modular_foot_left/face 2": {
@@ -246,8 +231,8 @@
     "ordinal": 2,
     "area": 198.77229670082016,
     "center": [
-     95.20037846382863,
-     -7.3801706851647,
+     95.20037851382861,
+     -7.580193975960455,
      24.44440604367727
     ]
    },
@@ -256,8 +241,8 @@
     "ordinal": 7,
     "area": 198.77229670082014,
     "center": [
-     95.20037846382866,
-     -7.3801706851647,
+     95.20037851382864,
+     -7.580193975960455,
      9.35559415632276
     ]
    },
@@ -266,8 +251,8 @@
     "ordinal": 8,
     "area": 234.34431131692952,
     "center": [
-     74.77560658054722,
-     -6.29175798139147,
+     74.7756066305472,
+     -6.491781272187239,
      20.248635299953868
     ]
    },
@@ -276,8 +261,8 @@
     "ordinal": 10,
     "area": 236.6228341201786,
     "center": [
-     75.0840281078838,
-     -3.895887451486672,
+     75.08402815788375,
+     -4.095910742282442,
      26.562112835664813
     ]
    },
@@ -286,8 +271,8 @@
     "ordinal": 14,
     "area": 236.6228341201787,
     "center": [
-     76.0807459941897,
-     3.606955789411856,
+     76.08074604418968,
+     3.4069324986160865,
      26.5621128356648
     ]
    },
@@ -296,8 +281,8 @@
     "ordinal": 16,
     "area": 234.34431131692932,
     "center": [
-     76.40854307928046,
-     6.0002523664363,
+     76.40854312928045,
+     5.80022907564053,
      20.248635299953865
     ]
    },
@@ -306,8 +291,8 @@
     "ordinal": 19,
     "area": 439.63464481086334,
     "center": [
-     74.55434495300125,
-     4.266787085737491,
+     74.55434500300123,
+     4.066763794941721,
      29.50241035005212
     ]
    },
@@ -316,8 +301,8 @@
     "ordinal": 34,
     "area": 439.6346448108634,
     "center": [
-     74.55434495300122,
-     4.266787085737491,
+     74.55434500300123,
+     4.066763794941721,
      4.297589849947903
     ]
    },
@@ -326,8 +311,8 @@
     "ordinal": 37,
     "area": 234.34431131692963,
     "center": [
-     76.40854307928046,
-     6.0002523664363,
+     76.40854312928045,
+     5.80022907564053,
      13.551364900046154
     ]
    },
@@ -336,8 +321,8 @@
     "ordinal": 39,
     "area": 236.62283412017842,
     "center": [
-     76.0807459941897,
-     3.6069557894118702,
+     76.08074604418968,
+     3.4069324986161007,
      7.237887364335222
     ]
    },
@@ -346,8 +331,8 @@
     "ordinal": 43,
     "area": 236.62283412017848,
     "center": [
-     75.08402810788382,
-     -3.895887451486672,
+     75.08402815788378,
+     -4.095910742282442,
      7.237887364335215
     ]
    },
@@ -356,8 +341,8 @@
     "ordinal": 45,
     "area": 234.3443113169298,
     "center": [
-     74.77560658054719,
-     -6.29175798139147,
+     74.7756066305472,
+     -6.491781272187239,
      13.551364900046154
     ]
    },
@@ -366,8 +351,8 @@
     "ordinal": 52,
     "area": 24.1274315795699,
     "center": [
-     67.74683336743723,
-     9.97551927129497,
+     67.74683341743722,
+     9.775495980499201,
      19.9557750073644
     ]
    },
@@ -376,8 +361,8 @@
     "ordinal": 53,
     "area": 24.127431579569688,
     "center": [
-     85.5900741949292,
-     7.605127579585428,
+     85.59007424492918,
+     7.4051042887896585,
      19.9557750073644
     ]
    },
@@ -386,8 +371,8 @@
     "ordinal": 64,
     "area": 72.38229473870886,
     "center": [
-     82.92996796312175,
-     -12.418953793488825,
+     82.92996801312174,
+     -12.618977084284595,
      18.93718337157627
     ]
    },
@@ -396,8 +381,8 @@
     "ordinal": 65,
     "area": 72.38229473870886,
     "center": [
-     65.08672713562987,
-     -10.048562101779297,
+     65.08672718562985,
+     -10.248585392575066,
      18.93718337157627
     ]
    },
@@ -406,8 +391,8 @@
     "ordinal": 74,
     "area": 24.12743157956948,
     "center": [
-     85.59007419492914,
-     7.605127579585428,
+     85.59007424492916,
+     7.4051042887896585,
      13.844225192635621
     ]
    },
@@ -416,8 +401,8 @@
     "ordinal": 75,
     "area": 24.127431579569688,
     "center": [
-     67.74683336743723,
-     9.97551927129497,
+     67.74683341743722,
+     9.775495980499201,
      13.844225192635621
     ]
    },
@@ -426,8 +411,8 @@
     "ordinal": 95,
     "area": 72.38229473870891,
     "center": [
-     65.08672713562987,
-     -10.048562101779297,
+     65.08672718562985,
+     -10.248585392575066,
      14.86281682842375
     ]
    },
@@ -436,8 +421,8 @@
     "ordinal": 96,
     "area": 72.38229473870882,
     "center": [
-     82.92996796312178,
-     -12.418953793488825,
+     82.92996801312177,
+     -12.618977084284595,
      14.86281682842375
     ]
    }

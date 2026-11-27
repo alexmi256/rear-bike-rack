@@ -149,6 +149,7 @@ def plane_at_s(pl_split: bd.Plane, s_mm: float) -> bd.Plane:
 
 @memo
 def build_modular_upper_arch_in_frame(
+    with_pannier_mounts: bool = True,
     insert_bore_dia: float = 6.4,
     insert_bore_depth: float = 9.0,
     m5_clearance_dia: float = 5.4,
@@ -258,49 +259,51 @@ def build_modular_upper_arch_in_frame(
         ruled=True,
     )
 
-    # Reinforced Ø21.6 -> Ø16.0 mm Pannier Cross-Tubes with R2.8 root fillets
+    # Optional Reinforced Ø21.6 -> Ø16.0 mm Pannier Cross-Tubes with R2.8 root fillets
     sy_pan = 1.0 if abs(dropout_inner_span - 184.0) < 1e-6 else (
         1.0 + (half_drop / 92.0 - 1.0) * ((-spec.PANNIER_U - 20.0) / 364.0)
     )
     y_pan = (spec.PANNIER_SPAN / 2.0) * sy_pan
     half_len_pan = spec.PANNIER_LEN / 2.0
-    r_end = pannier_tube_dia / 2.0
-    r_slv = max(r_end + 2.8, 10.8)
-    half_slv = 21.5
-    step_dz = 1.25 * (r_slv - r_end)
-    chamf_end = 0.8
 
-    pts_tube = [
-        (0.0, -half_len_pan),
-        (r_end - chamf_end, -half_len_pan),
-        (r_end, -half_len_pan + chamf_end),
-        (r_end, -half_slv - step_dz),
-        (r_slv, -half_slv),
-        (r_slv, half_slv),
-        (r_end, half_slv + step_dz),
-        (r_end, half_len_pan - chamf_end),
-        (r_end - chamf_end, half_len_pan),
-        (0.0, half_len_pan),
-    ]
-    tube_face = bd.make_face(bd.Plane.XZ * bd.Polyline(pts_tube, close=True))
-    for fx, fz, fr in [
-        (r_end, -half_slv - step_dz, 2.8),
-        (r_slv, -half_slv, 2.0),
-        (r_slv, half_slv, 2.0),
-        (r_end, half_slv + step_dz, 2.8),
-    ]:
-        vm = min(tube_face.vertices(), key=lambda v: (v.X - fx) ** 2 + (v.Z - fz) ** 2)
-        if (vm.X - fx) ** 2 + (vm.Z - fz) ** 2 < 0.5:
-            tube_face = bd.fillet(vm, radius=fr)
+    side_pos = upper_collar_pos + tenon_pos
+    if with_pannier_mounts:
+        r_end = pannier_tube_dia / 2.0
+        r_slv = max(r_end + 2.8, 10.8)
+        half_slv = 21.5
+        step_dz = 1.25 * (r_slv - r_end)
+        chamf_end = 0.8
 
-    boss_solid = bd.Pos(spec.PANNIER_U, y_pan, 0.0) * bd.revolve(tube_face, bd.Axis.Z)
-    fairing_plane_out = bd.Plane(origin=(spec.PANNIER_U, y_pan, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
-    fairing_plane_in = bd.Plane(origin=(spec.PANNIER_U, pts_half[4][1] - 1.0, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
-    f_out = (fairing_plane_out * bd.SlotOverall(39.0, 2.0 * r_slv - 1.2, rotation=90)).faces()[0]
-    f_in = (fairing_plane_in * bd.SlotOverall(48.0, 2.0 * r_slv + 3.2, rotation=90)).faces()[0]
-    boss_fairing = bd.loft([f_out, f_in], ruled=True)
+        pts_tube = [
+            (0.0, -half_len_pan),
+            (r_end - chamf_end, -half_len_pan),
+            (r_end, -half_len_pan + chamf_end),
+            (r_end, -half_slv - step_dz),
+            (r_slv, -half_slv),
+            (r_slv, half_slv),
+            (r_end, half_slv + step_dz),
+            (r_end, half_len_pan - chamf_end),
+            (r_end - chamf_end, half_len_pan),
+            (0.0, half_len_pan),
+        ]
+        tube_face = bd.make_face(bd.Plane.XZ * bd.Polyline(pts_tube, close=True))
+        for fx, fz, fr in [
+            (r_end, -half_slv - step_dz, 2.8),
+            (r_slv, -half_slv, 2.0),
+            (r_slv, half_slv, 2.0),
+            (r_end, half_slv + step_dz, 2.8),
+        ]:
+            vm = min(tube_face.vertices(), key=lambda v: (v.X - fx) ** 2 + (v.Z - fz) ** 2)
+            if (vm.X - fx) ** 2 + (vm.Z - fz) ** 2 < 0.5:
+                tube_face = bd.fillet(vm, radius=fr)
 
-    side_pos = upper_collar_pos + tenon_pos + boss_solid + boss_fairing
+        boss_solid = bd.Pos(spec.PANNIER_U, y_pan, 0.0) * bd.revolve(tube_face, bd.Axis.Z)
+        fairing_plane_out = bd.Plane(origin=(spec.PANNIER_U, y_pan, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+        fairing_plane_in = bd.Plane(origin=(spec.PANNIER_U, pts_half[4][1] - 1.0, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+        f_out = (fairing_plane_out * bd.SlotOverall(39.0, 2.0 * r_slv - 1.2, rotation=90)).faces()[0]
+        f_in = (fairing_plane_in * bd.SlotOverall(48.0, 2.0 * r_slv + 3.2, rotation=90)).faces()[0]
+        boss_fairing = bd.loft([f_out, f_in], ruled=True)
+        side_pos = side_pos + boss_solid + boss_fairing
 
     # Reinforced Ø16.0 mm Top Pivot Bosses with R2.5 root fillets
     half_boss = spec.ARCH_BOSS_SPAN / 2.0
@@ -358,8 +361,9 @@ def build_modular_upper_arch_in_frame(
     for sign_y in (-1.0, 1.0):
         rot_x = 90.0 if sign_y > 0 else -90.0
         arch = arch - (bd.Pos(0.0, sign_y * half_boss, 0.0) * bd.Rot(rot_x, 0.0, 0.0) * ins_cutter)
-        arch = arch - (bd.Pos(spec.PANNIER_U, sign_y * y_pan, -half_len_pan) * ins_cutter)
-        arch = arch - (bd.Pos(spec.PANNIER_U, sign_y * y_pan, half_len_pan) * bd.Rot(180.0, 0.0, 0.0) * ins_cutter)
+        if with_pannier_mounts:
+            arch = arch - (bd.Pos(spec.PANNIER_U, sign_y * y_pan, -half_len_pan) * ins_cutter)
+            arch = arch - (bd.Pos(spec.PANNIER_U, sign_y * y_pan, half_len_pan) * bd.Rot(180.0, 0.0, 0.0) * ins_cutter)
 
     # Bisect along symmetry planes (Y=0, Z=0) and mid-span (X=-105) so every B-spline patch matches
     # Netgen OCCGeometry surface quadrature to < 1e-5 relative area!
@@ -382,10 +386,9 @@ def build_modular_upper_arch_in_frame(
     return bd.Part(fixer.Shape()).solids()[0]
 
 
-@model
-def carbon_arch_asa_modular_upper():
-    """Printable Upper Arch (`276 x 194 x 80 mm` — fits 354x370 mm printer bed flat!)."""
+def _make_printable_upper_arch(with_pannier_mounts: bool, label: str) -> bd.Part:
     body = build_modular_upper_arch_in_frame(
+        with_pannier_mounts=with_pannier_mounts,
         insert_bore_dia=MOD_INSERT_DIA,
         insert_bore_depth=9.0,
         m5_clearance_dia=MOD_M5_DIA,
@@ -399,12 +402,25 @@ def carbon_arch_asa_modular_upper():
     bb = body.bounding_box()
     assert bb.size.X < 350.0 and bb.size.Y < 350.0, f"Exceeds 354x370 bed: {bb.size}"
 
-    body.label = "carbon_arch_asa_modular_upper"
+    body.label = label
     body.material = plastics.asa(process=fdm(layer_height_mm=0.2))
     body.material.pbr = body.material.pbr.override(roughness=0.38)
     body.color = "#1E2A38"
     return body
 
 
+@model
+def carbon_arch_asa_modular_upper():
+    """Printable Upper Arch WITH Pannier Mounts (`276.7 x 190.2 x 80.0 mm`)."""
+    return _make_printable_upper_arch(True, "carbon_arch_asa_modular_upper")
+
+
+@model
+def carbon_arch_asa_modular_upper_no_mounts():
+    """Printable Upper Arch WITHOUT Pannier Mounts (`276.7 x 190.2 x 38.0 mm` — low-profile print!)."""
+    return _make_printable_upper_arch(False, "carbon_arch_asa_modular_upper_no_mounts")
+
+
 if __name__ == "__main__":
     carbon_arch_asa_modular_upper()
+    carbon_arch_asa_modular_upper_no_mounts()

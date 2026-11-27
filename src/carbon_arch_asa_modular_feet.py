@@ -76,19 +76,26 @@ def build_modular_foot_pos_y_in_frame(
         + bd.loft([belt_section_face(plane_at_s(pl_split, 45.8), LIP_DELTA), belt_section_face(plane_at_s(pl_split, 48.0), LIP_DELTA)], ruled=True)
     )
 
-    # 2. Smooth C1/C2 lower leg starting buried inside solid cuff (`s = 43.0 mm`, 2.2 mm below the
-    #    40.8 mm socket floor!) down to `u_neck` (`-384 - offset`), with matching-topology collar taper
+    # 2. Single Continuous C2 Sculpted Lower Leg & Edge-Filleted Dropout Shoe (`184.0 mm` inner
+    #    spacing, 13.4 x 22.6 mm shoe with R2.6 mm rounded perimeter — morphs smoothly from R6.4
+    #    oval aero shaft into the flat-sided shoe with zero step, zero crease, and >=17.4 mm flat
+    #    seating width for Ø15 mm DIN 9021 stainless fender washers!)
+    shoe_thick = foot_thick + 0.4              # 13.4 mm (Y = 92.00 .. 105.40 mm)
+    shoe_chord = foot_chord + 0.6              # 22.6 mm (Z = -11.30 .. +11.30 mm)
+    r_edge = 2.6                               # Smooth R2.6 mm 3D perimeter fillet around shoe & tip
+    ym_shoe = half_drop + shoe_thick / 2.0     # 98.70 mm -> exact Y_inner = 92.00 mm!
+    u_shoe_flat = -383.6 - foot_length_offset_mm
+
     pl_leg_start = plane_at_s(pl_split, 43.0)
     pl_cuff_end = plane_at_s(pl_split, 48.0)
     p_start = pl_leg_start.origin
     t_start = pl_leg_start.z_dir
-    y_end = half_drop + foot_thick / 2.0
-    p_end = bd.Vector(u_neck, y_end, 0.0)
+    p_end = bd.Vector(u_shoe_flat, ym_shoe, 0.0)
     t_end = bd.Vector(-1.0, 0.0, 0.0)
 
     p_mid = bd.Vector(
         0.52 * p_start.X + 0.48 * p_end.X,
-        p_start.Y + 0.60 * (p_end.Y - p_start.Y),
+        p_start.Y + 0.62 * (p_end.Y - p_start.Y),
         0.0,
     )
     leg_spine = bd.Spline([p_start, p_mid, p_end], tangents=[t_start, t_end])
@@ -106,7 +113,7 @@ def build_modular_foot_pos_y_in_frame(
         ruled=True,
     )
 
-    n_leg = 11
+    n_leg = 13
     leg_faces = []
     for i in range(n_leg):
         frac = i / (n_leg - 1)
@@ -115,34 +122,30 @@ def build_modular_foot_pos_y_in_frame(
         mag = math.hypot(tan.X, tan.Y)
         tx, ty = tan.X / mag, tan.Y / mag
         pl = bd.Plane(origin=(pos.X, pos.Y, 0.0), x_dir=(ty, -tx, 0.0), z_dir=(tx, ty, 0.0))
-        th_i = 13.5 + frac * ((foot_thick - 1.0) - 13.5)
-        ch_i = 26.8 + frac * ((foot_chord - 1.0) - 26.8)
-        leg_faces.append(_aero_section_face(pl, th_i, ch_i))
+        th_i = 13.5 + frac * (shoe_thick - 13.5)
+        ch_i = 26.8 + (frac ** 0.85) * (shoe_chord - 26.8)
+        # Keep round aero nose (r ~ 6.4 mm) down the upper 65% of the leg, then blend smoothly into R2.6 shoe
+        blend = max(0.0, (frac - 0.60) / 0.40)
+        s_smooth = blend * blend * (3.0 - 2.0 * blend)
+        r_aero = 0.475 * th_i
+        r_i = r_aero + s_smooth * (r_edge - r_aero)
+        leg_faces.append((pl * bd.RectangleRounded(th_i, ch_i, radius=r_i)).faces()[0])
 
     lower_leg = bd.loft(leg_faces, ruled=False)
 
-    # 3. Solid 13.0 x 22.6 mm Direct-Mount Dropout Shoe (`184.0 mm` inner spacing; cleanly envelopes
-    #    the 12.0 x 21.0 mm tucked lower_leg end with zero Y-coincident grazing slivers!)
-    u_foot_join = -380.0 - foot_length_offset_mm
-    shoe_chord = foot_chord + 0.6
-    r_shoe = shoe_chord / 2.0
-    rect_len = u_foot_join - u_hole_low
-    foot_box = bd.Pos(
-        (u_foot_join + u_hole_low) / 2.0,
-        half_drop + foot_thick / 2.0,
-        0.0,
-    ) * bd.Box(rect_len, foot_thick, shoe_chord)
-    foot_tip = (
-        bd.Pos(u_hole_low, half_drop + foot_thick / 2.0, 0.0)
-        * bd.Rot(90.0, 0.0, 0.0)
-        * bd.Cylinder(radius=r_shoe, height=foot_thick)
+    # 3. Extrude exact matching shoe face `leg_faces[-1]` (`u_shoe_flat` -> `u_hole_low`) + 180-deg toroidal tip
+    f_shoe_top = leg_faces[-1]
+    shoe_len = u_shoe_flat - u_hole_low
+    shoe_rect = bd.extrude(f_shoe_top, amount=shoe_len)
+    f_shoe_low = f_shoe_top.moved(bd.Location((-shoe_len, 0.0, 0.0)))
+    f_shoe_low_half = bd.split(f_shoe_low, bisect_by=bd.Plane.XY, keep=bd.Keep.TOP)
+    shoe_tip = bd.revolve(
+        f_shoe_low_half,
+        axis=bd.Axis((u_hole_low, 0.0, 0.0), (0.0, -1.0, 0.0)),
+        revolution_arc=180.0,
     )
 
-    foot = cuff_solid + cuff_taper + lower_leg + foot_box + foot_tip
-    foot = foot - (
-        bd.Pos(u_hole_low + 2.6, 0.0, 0.0)
-        * bd.Box(rect_len + 2.0 * r_tip + 10.0, dropout_inner_span, 34.0)
-    )
+    foot = cuff_solid + cuff_taper + lower_leg + shoe_rect + shoe_tip
 
     # 4. Subtract 40.8 mm Female Gothic-Stadium Socket (`12.4 x 24.8 mm` pure prismatic extrusion —
     #    100% analytical planes & cylinders; male tenon's 1.6 mm tip taper provides self-guiding entry!)
@@ -191,9 +194,9 @@ def build_modular_foot_pos_y_in_frame(
     # 6. Cut 2x Ø5.4 mm M5 Direct-Mount Dropout Clearance Holes
     for uh in (u_hole_low, u_hole_high):
         foot = foot - (
-            bd.Pos(uh, half_drop + foot_thick / 2.0, 0.0)
+            bd.Pos(uh, ym_shoe, 0.0)
             * bd.Rot(90.0, 0.0, 0.0)
-            * bd.Cylinder(radius=r_m5, height=foot_thick + 8.0)
+            * bd.Cylinder(radius=r_m5, height=shoe_thick + 8.0)
         )
 
     # Bisect along Z=0 fore-aft symmetry plane so every B-spline patch < 90 deg for Netgen FEA

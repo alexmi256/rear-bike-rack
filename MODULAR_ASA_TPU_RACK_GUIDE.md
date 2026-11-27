@@ -16,20 +16,25 @@ By splitting the reinforced ASA arch at the **authentic OEM lower pannier rub-gu
 2. **True Shock-Absorbing Elastomer Rub Protection + Captive Bolt Lock:** Two identical `95A TPU` sleeves slide up from the dropout feet and snap between `+1.1 mm` ASA retention collars across the `u = -225.0 mm` seam—cushioning lower pannier hooks, sealing out road grit, and physically trapping the `M5` cross-bolts so they can never back out.
 3. **Frame-Size Modularity (`-20 / 0 / +20 mm` Swappable Feet):** Swapping between `650b` / compact road frames (`398 mm` arch), standard `700c` road/gravel (`418 mm` arch), and `29er` / high-clearance frames (`438 mm` arch) only requires printing a `~66 g` pair of lower feet rather than reprinting the `340 g` upper arch.
 
-![Assembled Isometric CAD Preview](docs/modular_images/modular_assy_preview.png)
+````carousel
+![Assembled Modular Rack — With Pannier Mounts](docs/modular_images/modular_assy_preview.png)
+<!-- slide -->
+![Assembled Modular Rack — No-Mounts Variant (Top-Deck / Trunk-Bag Setup)](docs/modular_images/modular_assy_no_mounts_preview.png)
+````
 
 ### Active Printable Deliverables (`./3MF/`, `./STL/`, `./STEP/`, `./GLB/`)
 
 | Component | File Base Name | Material | Qty | Print Bounds (`X × Y × Z`) | Volume / Est. Solid Mass |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **1. Modular Upper Arch** | `carbon_arch_asa_modular_upper` | **ASA** | `1×` | `276.70 × 190.15 × 80.00 mm` | `317,936 mm³` (`~340 g` solid / `~235 g` @ 55% gyroid) |
-| **2. Standard Left Foot (`0 mm`)** | `carbon_arch_asa_modular_foot_left` | **ASA** | `1×` | `194.19 × 36.19 × 33.80 mm` | `61,796 mm³` (`~66 g` solid / `~48 g` printed) |
-| **3. Standard Right Foot (`0 mm`)** | `carbon_arch_asa_modular_foot_right` | **ASA** | `1×` | `194.19 × 36.19 × 33.80 mm` | `61,796 mm³` (`~66 g` solid / `~48 g` printed) |
+| **1A. Modular Upper Arch (With Mounts)** | `carbon_arch_asa_modular_upper` | **ASA** | `1×` | `276.70 × 190.15 × 80.00 mm` | `317,936 mm³` (`~340 g` solid / `~235 g` @ 55% gyroid) |
+| **1B. Modular Upper Arch (No Mounts)** | `carbon_arch_asa_modular_upper_no_mounts` | **ASA** | Alt `1×` | `276.70 × 190.15 × 37.87 mm` | `286,912 mm³` (`~307 g` solid / `~210 g` @ 55% gyroid; `-52.7%` Z-height!) |
+| **2. Standard Left Foot (`0 mm`)** | `carbon_arch_asa_modular_foot_left` | **ASA** | `1×` | `194.19 × 36.59 × 33.80 mm` | `65,060 mm³` (`~70 g` solid / `~50 g` printed; sculpted C2 shoe) |
+| **3. Standard Right Foot (`0 mm`)** | `carbon_arch_asa_modular_foot_right` | **ASA** | `1×` | `194.19 × 36.59 × 33.80 mm` | `65,060 mm³` (`~70 g` solid / `~50 g` printed; sculpted C2 shoe) |
 | **4. Universal Bumper Sleeve** | `carbon_arch_tpu_bumper` | **`95A TPU`** | `2×` | `32.00 × 38.40 × 58.00 mm` | `18,431 mm³` (`~22 g` each × 2 = `~44 g` TPU) |
 | **5. A-Truss Top Wishbone Stay** | `carbon_top_stay_asa_strong` | **ASA** | `1×` | `372.50 × 90.00 × 16.00 mm` | `115,913 mm³` (`~124 g` solid / `~92 g` printed) |
-| *Alt: Short Feet (`-20 mm`)* | `carbon_arch_asa_modular_foot_{left,right}_short_m20` | **ASA** | Opt. | `174.19 × 36.19 × 33.80 mm` | `~57,100 mm³` (`~61 g` solid each; `398.0 mm` arch) |
-| *Alt: Tall Feet (`+20 mm`)* | `carbon_arch_asa_modular_foot_{left,right}_tall_p20` | **ASA** | Opt. | `214.19 × 36.19 × 33.80 mm` | `~66,500 mm³` (`~71 g` solid each; `438.0 mm` arch) |
-| *Reference Assembly* | `carbon_rack_assembly_asa_modular` | Multi | Ref | `402.1 × 210.0 × 426.5 mm` | Complete 6-part posed assembly (do not slice directly) |
+| *Alt: Short Feet (`-20 mm`)* | `carbon_arch_asa_modular_foot_{left,right}_short_m20` | **ASA** | Opt. | `174.19 × 36.59 × 33.80 mm` | `~60,300 mm³` (`~64 g` solid each; `398.0 mm` arch) |
+| *Alt: Tall Feet (`+20 mm`)* | `carbon_arch_asa_modular_foot_{left,right}_tall_p20` | **ASA** | Opt. | `214.19 × 36.59 × 33.80 mm` | `~69,800 mm³` (`~75 g` solid each; `438.0 mm` arch) |
+| *Reference Assemblies* | `carbon_rack_assembly_asa_modular[_no_mounts]` | Multi | Ref | `402.1 × 210.8 × 426.5 mm` (`382 × 210.8 × 420.2`) | Complete 6-part posed assemblies (do not slice directly) |
 
 ---
 
@@ -41,7 +46,7 @@ By splitting the reinforced ASA arch at the **authentic OEM lower pannier rub-gu
 All mounting interfaces preserve `100%` drop-in compatibility with Tailfin direct-mount hardware and standard pannier hooks:
 - **Arch Rake Angle (`ARCH_RAKE_DEG`):** `17.5°` tilted forward from vertical (`cos 17.5° = 0.9537`, `sin 17.5° = 0.3007`).
 - **Crown-to-Dropout Span (Standard `0 mm` Feet):** `418.0 mm` along the raked arch plane (`u = +11.4 mm` crown apex down to `u = -406.6 mm` lower M5 dropout eyelet; `398.5 mm` vertical height above lower dropout center).
-- **Direct-Mount Inner Dropout Spacing (`DROPOUT_INNER_SPAN`):** `184.0 mm` (`Y = ±92.00 mm` flat inner faces; `210.0 mm` outer span across the `13.0 mm` reinforced shoes).
+- **Direct-Mount Inner Dropout Spacing (`DROPOUT_INNER_SPAN`):** `184.0 mm` (`Y = ±92.00 mm` flat inner faces; `210.8 mm` outer span across the `13.4 × 22.6 mm` sculpted `R2.6 mm` perimeter-filleted dropout shoes—providing a smooth C2 transition from the aero leg shaft with `17.4 mm`-wide flat clamping faces for `Ø15 mm` DIN 9021 stainless fender washers).
 - **Direct-Mount Frame Dropout Holes:** `2× Ø5.4 mm` M5 clearance bores per foot at `u = -406.6 mm` (lower) and `u = -391.6 mm` (upper, `15.0 mm` center-to-center spacing along the leg).
 - **Pannier Cross-Tube Datum (`PANNIER_U`):** `u = -61.0 mm` below the top wishbone pivot axis; `111.0 mm` lateral center-to-center spacing (`Y = ±55.50 mm`); `80.0 mm` fore-aft bar length (`w = ±40.0 mm`); `Ø16.0 mm` outer clamping stubs (`15.0 mm` long per end) stepping via `51.3°` self-supporting tapers (`R2.8 mm` concave root fillets) into a `Ø21.6 mm` reinforced central collar.
 - **Top Wishbone Stay Datum (`STAY_PIVOT_SPAN`):** `351.0 mm` center-to-center from front seatpost M5 clevis (`8.0 mm` tongue width) to rear arch pivot axis (`74.0 mm` inner / `90.0 mm` outer lug span; `RevoluteJoint` articulation range `-10°` to `+45°`).
@@ -71,7 +76,15 @@ All mounting interfaces preserve `100%` drop-in compatibility with Tailfin direc
 
 ![Sheet 2 — Modular Upper Arch Orthographic Blueprint](docs/modular_images/mod_blueprint_2_upper_arch.png)
 
-![Modular Upper Arch Shaded CAD View](docs/modular_images/modular_upper_arch_iso.png)
+````carousel
+![Modular Upper Arch — With Pannier Mounts (`80.0 mm` Z)](docs/modular_images/modular_upper_arch_iso.png)
+<!-- slide -->
+![Modular Upper Arch — No-Mounts Variant (`37.87 mm` Z, `-52.7%` Print Height)](docs/modular_images/modular_upper_arch_no_mounts_iso.png)
+````
+
+> [!TIP]
+> **Choosing Between `carbon_arch_asa_modular_upper` vs. `carbon_arch_asa_modular_upper_no_mounts`:**
+> Both upper arches share **100% identical** `40.0 mm` male tenons, `+1.1 mm` TPU collar lips, and `Ø16.0 mm` top wishbone pivot bosses—so they interchange freely on the same lower feet, `95A TPU` sleeves, and top stay. If you only run a top trunk/AeroPack bag (or strap drybags directly to the arch legs), `carbon_arch_asa_modular_upper_no_mounts` cuts print Z-height from **`80.0 mm` down to `37.87 mm`**, reduces external build-plate-only support volume by **`~84%`** (`~22.5 cm³` shallow `1–5 mm` bed cradle vs. suspending the arch `21 mm` up on the pannier bars), and requires `4` fewer `M5` brass heatset inserts (`6×` total for the whole rack instead of `10×`).
 
 - **C2 Horseshoe Loft Spine (`u = -1.1 mm` to `u = -218.5 mm`, trimmed internally at `s = -7.2 mm`):**
 
@@ -141,10 +154,10 @@ All mounting interfaces preserve `100%` drop-in compatibility with Tailfin direc
 
 | Study Folder | Load Case & Boundary Conditions | Mesh (`C3D10` Tets / DOF) | Applied vs. Reaction Force (`N`) | Peak von Mises (Gauss) | Safety Factor (vs. `40 MPa`) | Max Deflection (Plot Scale) | Peak Stress Location |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`modular_vertical_20kg`** | **4-Part ASA Frame:** `20 kg` (`196.2 N`) symmetric panniers + `1g` self-weight; clevis & `4×` dropout M5 bores fixed | `61,125` tets / `334,347` DOF | `[0, 0, -202.05]` / `[0, 0, +202.05]` | **`2.92 MPa`** (`2.48 MPa`) | **`13.7`** (`PASS`) | **`0.222 mm`** (`×160`) | Lower dropout M5 bore edge (`foot_right`); joint cuff `< 1.0 MPa` |
-| **`modular_asymmetric_sway`** | **4-Part ASA Frame:** `10 kg` left bag + `0.3g` lateral sway + `0.5g` hard braking + `1g` gravity | `61,125` tets / `334,347` DOF | `[-51.97, 31.18, -103.95]` / `[+51.97, -31.18, +103.95]` | **`5.77 MPa`** (`5.29 MPa`) | **`6.93`** (`PASS`) | **`1.291 mm`** (`×27`) | Left upper M5 dropout bore (`foot_left`); upper arch peak `4.19 MPa` |
-| **`modular_combined_25kg`** | **4-Part ASA Frame:** `16 kg` panniers (`157.0 N`) + `9 kg` top trunk bag (`88.3 N`) + `1g` gravity (`25 kg` total) | `61,125` tets / `334,347` DOF | `[0, 0, -251.10]` / `[0, 0, +251.10]` | **`13.37 MPa`** (`13.23 MPa`) | **`2.99`** (`PASS`) | **`1.272 mm`** (`×28`) | Top stay front seatpost M5 clevis (`top_stay`); arch crown `6.96 MPa` |
-| **`modular_foot_socket_sway`** | **Isolated Left Foot:** `2×` dropout M5 bores fixed; `-115.6 N` axial + `31.0 N` sway + `24.8 N` braking on socket & `2× M5` bolt bores | `19,372` tets / `104,451` DOF | `[-115.62, 31.00, 24.81]` / `[+115.62, -31.00, -24.81]` | **`16.48 MPa`** (`14.74 MPa`) | **`2.43`** (`PASS`) | **`4.167 mm`** (`×2.4`, unbraced) | Upper M5 frame dropout hole edge (`< 3.5 MPa` everywhere in socket cuff!) |
+| **`modular_vertical_20kg`** | **4-Part ASA Frame:** `20 kg` (`196.2 N`) symmetric panniers + `1g` self-weight; clevis & `4×` dropout M5 bores fixed | `68,073` tets / `370,776` DOF | `[0, 0, -202.12]` / `[0, 0, +202.12]` | **`4.33 MPa`** (`3.80 MPa`) | **`9.24`** (`PASS`) | **`0.194 mm`** (`×180`) | Right M5 dropout bore edge; upper arch `2.68 MPa`; joint cuff `< 1.0 MPa` |
+| **`modular_asymmetric_sway`** | **4-Part ASA Frame:** `10 kg` left bag + `0.3g` lateral sway + `0.5g` hard braking + `1g` gravity | `68,073` tets / `370,776` DOF | `[-52.01, 31.21, -104.02]` / `[+52.01, -31.21, +104.02]` | **`7.41 MPa`** (`7.02 MPa`) | **`5.40`** (`PASS`) | **`1.080 mm`** (`×33`) | Left M5 dropout bore edge; upper arch peak `3.09 MPa` (`SF = 12.9`) |
+| **`modular_combined_25kg`** | **4-Part ASA Frame:** `16 kg` panniers (`157.0 N`) + `9 kg` top trunk bag (`88.3 N`) + `1g` gravity (`25 kg` total) | `68,073` tets / `370,776` DOF | `[0, 0, -251.17]` / `[0, 0, +251.17]` | **`13.73 MPa`** (`12.70 MPa`) | **`2.91`** (`PASS`) | **`1.260 mm`** (`×28`) | Top stay front seatpost M5 clevis (`top_stay`); arch crown `6.94 MPa` |
+| **`modular_foot_socket_sway`** | **Isolated Left Foot:** `2×` dropout M5 bores fixed; `-115.6 N` axial + `31.0 N` sway + `24.8 N` braking on socket & `2× M5` bolt bores | `21,638` tets / `116,211` DOF | `[-115.65, 31.00, 24.80]` / `[+115.65, -31.00, -24.80]` | **`14.25 MPa`** (`12.47 MPa`) | **`2.81`** (`PASS`) | **`3.053 mm`** (`×3.3`, unbraced) | Upper M5 frame dropout hole edge (`0` straightened tets; socket cuff `< 3.5 MPa`!) |
 | **`modular_upper_tenon_20kg`** | **Isolated Upper Arch (Zero-Shoulder Worst Case):** `20 kg` (`196.2 N`) hung *100% on the `4× Ø5.4 mm` tenon M5 bolt bores* + top pivot roller | `30,922` tets / `169,137` DOF | `[-190.30, 0, -60.00]` / `[+190.30, 0, +60.00]` | **`1.97 MPa`** (`2.18 MPa`) | **`20.3`** (`PASS`) | **`0.094 mm`** (`×180`) | Upper `Ø5.4 mm` cross-bolt bore inside `12.0 × 24.4 mm` male tenon |
 
 *(Modeling note: In the 3 assembly studies, the 4 load-bearing ASA parts meet with `0.000 mm` gap and `0.000 mm³` overlap across `2× 397.5 mm²` tenon shoulders and `253.3 mm²` wishbone pivot bosses, modeled as bonded interfaces; the `2×` non-structural `95A TPU` rub-guard sleeves float at `0.15 mm` slip clearance and are omitted from the structural mesh. In `modular_foot_socket_sway`, halving mesh size from `6.5` to `5.08 mm` shifted the nodal peak `22.5%` [`13.45 → 16.48 MPa`] right on the sharp fixed edge of the M5 dropout hole—an expected Dirichlet fixture singularity mitigated in service by wide `Ø15 mm` DIN 9021 stainless fender washers.)*
@@ -183,7 +196,7 @@ All mounting interfaces preserve `100%` drop-in compatibility with Tailfin direc
 | **Infill** | **`55%` Gyroid** (`100%` modifier around dropout shoes & wishbone clevis optional) | **`20–25%` Gyroid** (preserves elastomeric cushion compliance) |
 | **Temperatures** | Nozzle **`255–265 °C`**, Bed **`100–105 °C`**, Enclosed Chamber **`45–55 °C`** | Nozzle **`220–230 °C`**, Bed **`40–50 °C`** |
 | **Part Cooling Fan** | **`0–15%`** (`25%` max on steep overhangs) for maximum Z-interlayer fusion | **`30–50%`** |
-| **Supports** | **None (`0` internal supports!)** — optional `5 mm` outer brim on ASA to prevent warp | **None (`0` supports!)** — print standing upright on `Z = 0` |
+| **Supports** | **Build-plate-only Snug/Organic** under the rounded upper-arch underside (`~22.5 cm³` shallow `1–5 mm` cradle on `no_mounts`; `21 mm` bed standoffs on `with_mounts`); **`0` internal supports** inside tenon bores, sockets, or top stay (`5 mm` outer brim recommended) | **None (`0` supports!)** — print standing upright on `Z = 0` |
 
 ### 5.2 Complete Fastener & Heatset Insert Hardware BOM
 

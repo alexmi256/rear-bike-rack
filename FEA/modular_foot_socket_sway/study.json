@@ -2,10 +2,10 @@
   "fixtures": [
     {
       "faces": [
-        "carbon_arch_asa_modular_foot_left/face 135",
-        "carbon_arch_asa_modular_foot_left/face 136",
         "carbon_arch_asa_modular_foot_left/face 140",
-        "carbon_arch_asa_modular_foot_left/face 141"
+        "carbon_arch_asa_modular_foot_left/face 141",
+        "carbon_arch_asa_modular_foot_left/face 149",
+        "carbon_arch_asa_modular_foot_left/face 150"
       ],
       "type": "fixed"
     }

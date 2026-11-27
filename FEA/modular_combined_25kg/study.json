@@ -3,18 +3,26 @@
     {
       "faces": [
         "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
-        "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.135",
-        "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.136",
-        "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.137",
-        "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.140",
-        "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.141",
-        "modular_foot_right/f:carbon_rack_assembly_asa_modular.foot_r_raw.142",
-        "modular_foot_left/face 135",
-        "modular_foot_left/face 136",
-        "modular_foot_left/face 137",
+        "modular_foot_right/f:_build_modular_assembly.foot_r_raw~1bca3ae74746",
+        "modular_foot_right/f:_build_modular_assembly.foot_r_raw~f3e652e4761b",
+        "modular_foot_right/f:_build_modular_assembly.foot_r_raw.137",
+        "modular_foot_right/f:_build_modular_assembly.foot_r_raw.138",
+        "modular_foot_right/f:_build_modular_assembly.foot_r_raw.139",
+        "modular_foot_right/f:_build_modular_assembly.foot_r_raw~af88f3c45cb4",
+        "modular_foot_right/f:_build_modular_assembly.foot_r_raw~b7eecc761045",
+        "modular_foot_right/f:_build_modular_assembly.foot_r_raw.143",
+        "modular_foot_right/f:_build_modular_assembly.foot_r_raw.144",
+        "modular_foot_right/f:_build_modular_assembly.foot_r_raw.145",
+        "modular_foot_left/f:build_modular_foot_pos_y_in_frame.fixer.1",
+        "modular_foot_left/f:build_modular_foot_pos_y_in_frame.fixer.3",
         "modular_foot_left/face 140",
         "modular_foot_left/face 141",
-        "modular_foot_left/face 142"
+        "modular_foot_left/face 142",
+        "modular_foot_left/f:build_modular_foot_pos_y_in_frame.fixer.4",
+        "modular_foot_left/f:build_modular_foot_pos_y_in_frame.fixer.6",
+        "modular_foot_left/face 149",
+        "modular_foot_left/face 150",
+        "modular_foot_left/face 151"
       ],
       "type": "fixed"
     }

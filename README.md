@@ -28,10 +28,11 @@ This workspace is organized around the **latest active build**: the **6-Piece Mo
 
 | Part File Base Name | Material | Qty | Print Envelope (`X × Y × Z`) | Role |
 | :--- | :---: | :---: | :---: | :--- |
-| `carbon_arch_asa_modular_upper` | **ASA** | `1×` | `276.7 × 190.2 × 80.0 mm` | Reinforced upper arch with `40.0 mm` Gothic-Stadium male tenons, `Ø21.6 → Ø16.0 mm` pannier cross-tubes (`4× M5` inserts), and `Ø16.0 mm` top pivot bosses (`2× M5` inserts) |
-| `carbon_arch_asa_modular_foot_left` | **ASA** | `1×` | `194.2 × 36.2 × 33.8 mm` | Standard (`0 mm` offset → `418.0 mm` arch height) Left (`+Y`) lower leg & `40.8 mm` female socket (`2× M5` captive-shoulder inserts) |
-| `carbon_arch_asa_modular_foot_right` | **ASA** | `1×` | `194.2 × 36.2 × 33.8 mm` | Standard (`0 mm` offset → `418.0 mm` arch height) Right (`-Y`) lower leg & `40.8 mm` female socket (`2× M5` captive-shoulder inserts) |
-| `carbon_arch_tpu_bumper` | **`95A TPU`** | `2×` | `31.4 × 37.8 × 58.0 mm` | Universal top/bottom & fore/aft symmetric snap-fit elastomer rub-guard sleeve (fits both Left and Right legs; `0` supports) |
-| `carbon_top_stay_asa_strong` | **ASA** | `1×` | `372.5 × 90.0 × 16.0 mm` | Reinforced A-truss wishbone top stay (`8.5 × 16.0 mm` blades + `10 × 16 mm` mid-span bridge; place diagonally at `35°` on `354 × 370 mm` bed) |
-| `carbon_arch_asa_modular_foot_*_short_m20` | **ASA** | Opt. | `174.2 × 36.2 × 33.8 mm` | Optional `-20.0 mm` Short (`398.0 mm` arch height) Left/Right feet for compact / 650b frames |
-| `carbon_arch_asa_modular_foot_*_tall_p20` | **ASA** | Opt. | `214.2 × 36.2 × 33.8 mm` | Optional `+20.0 mm` Tall (`438.0 mm` arch height) Left/Right feet for high-clearance 29er / gravel frames |
+| `carbon_arch_asa_modular_upper` | **ASA** | `1×` | `276.7 × 190.2 × 80.0 mm` | Reinforced upper arch **WITH** `Ø21.6 → Ø16.0 mm` pannier cross-tubes (`4× M5` inserts), `40.0 mm` male tenons, & `Ø16.0 mm` top pivot bosses (`2× M5` inserts) |
+| `carbon_arch_asa_modular_upper_no_mounts` | **ASA** | Alt `1×` | `276.7 × 190.2 × 37.9 mm` | Sleek low-profile upper arch **WITHOUT** pannier cross-tubes (`-52.7%` Z-height, `~84%` less external bed support; for top-deck / trunk-bag setups; uses `100%` identical feet, TPU sleeves & top stay!) |
+| `carbon_arch_asa_modular_foot_left` | **ASA** | `1×` | `194.2 × 36.6 × 33.8 mm` | Standard (`0 mm` offset → `418.0 mm` arch height) Left (`+Y`) sculpted lower leg & `R2.6 mm` filleted dropout shoe (`2× M5` captive-shoulder inserts) |
+| `carbon_arch_asa_modular_foot_right` | **ASA** | `1×` | `194.2 × 36.6 × 33.8 mm` | Standard (`0 mm` offset → `418.0 mm` arch height) Right (`-Y`) sculpted lower leg & `R2.6 mm` filleted dropout shoe (`2× M5` captive-shoulder inserts) |
+| `carbon_arch_tpu_bumper` | **`95A TPU`** | `2×` | `32.0 × 38.4 × 58.0 mm` | Universal top/bottom & fore/aft symmetric snap-fit elastomer rub-guard sleeve (fits both Left and Right legs; `0` supports) |
+| `carbon_top_stay_asa_strong` | **ASA** | `1×` | `372.5 × 90.0 × 16.0 mm` | Reinforced A-Truss wishbone top stay (`8.5 × 16.0 mm` blades + `10 × 16 mm` mid-span bridge; place diagonally at `35°` on `354 × 370 mm` bed) |
+| `carbon_arch_asa_modular_foot_*_short_m20` | **ASA** | Opt. | `174.2 × 36.6 × 33.8 mm` | Optional `-20.0 mm` Short (`398.0 mm` arch height) Left/Right sculpted feet for compact / 650b frames |
+| `carbon_arch_asa_modular_foot_*_tall_p20` | **ASA** | Opt. | `214.2 × 36.6 × 33.8 mm` | Optional `+20.0 mm` Tall (`438.0 mm` arch height) Left/Right sculpted feet for high-clearance 29er / gravel frames |

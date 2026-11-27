@@ -1,35 +1,36 @@
-# Carbon Bike Pannier Rack — Complete Reverse-Engineered CAD Blueprint & ASA Redesign Guide
+# Carbon Bike Pannier Rack — Archived Design Evolution History (`v1` → `v2` → `v3`)
+
+> [!NOTE]
+> **Historical Reference Document:** For the **active latest Modular Split-at-Bumper ASA + `95A TPU` Bumper Sleeve** specification, blueprints, CalculiX FEA studies, and build guide, see [`../MODULAR_ASA_TPU_RACK_GUIDE.md`](../MODULAR_ASA_TPU_RACK_GUIDE.md).
 
 The original schematics only call out **8 high-level envelope dimensions** (`90 mm`, `111 mm`, `184 mm`, `195 mm`, `362 mm`, `418 mm`, `424 mm`, and `80 × Ø16 mm`). Every other curve, angle, cross-section, boss step, wall thickness, and hole offset needed to build the two pieces from scratch in SolidWorks, Fusion 360, Onshape, or FreeCAD was extracted directly from the vector-rendered orthographic views at their shared **`4.8923 px/mm`** scale and verified in 3D B-rep CAD.
 
-![Rendered 3D CAD Assembly Preview](docs/images/assy_preview.png)
+![Rendered 3D CAD Assembly Preview](legacy_docs_images/images/assy_preview.png)
 
 ---
 
-## Project File Index (in `/home/alex/Downloads/Pannier/`)
+## Archived File Index (relative to `archive/`)
 
-- **3D-Printable Fine Meshes (`0.02 mm` chord tolerance, `5°` angular resolution, ASA metadata)**:
-  - `STL/carbon_arch.stl`, `STL/carbon_top_stay.stl`, `STL/carbon_rack_assembly.stl`
-  - `3MF/carbon_arch.3mf`, `3MF/carbon_top_stay.3mf`, `3MF/carbon_rack_assembly.3mf`
-- **Exact B-Rep CAD & Web Preview Models**:
-  - `STEP/carbon_arch.step`, `STEP/carbon_top_stay.step`, `STEP/carbon_rack_assembly.step`
-  - `GLB/carbon_arch.glb`, `GLB/carbon_top_stay.glb`, `GLB/carbon_rack_assembly.glb`
-- **Engineering Drawing & Visual Blueprints**:
-  - `PDF/carbon_top_stay_drawing.pdf` — 1-page ISO A3 orthographic sheet
-  - `docs/images/diagram_1_assembled_datums.png` — Assembled side & rear master datums & rake angles
-  - `docs/images/diagram_2_bottom_arch_blueprint.png` — Bottom arch loft table & cross-section details
-  - `docs/images/diagram_3_top_stay_blueprint.png` — Top wishbone stay polygon vertices, fillets & counterbores
-  - `docs/images/diagram_4_asa_structural_redesign.png` — Locked bike/bag datums vs. ASA reinforcement zones
-  - `docs/images/arch_iso.png`, `docs/images/stay_iso.png`, `docs/images/assy_side.png`, `docs/images/assy_back.png`, `docs/images/assy_top.png` — Orthographic & isometric CAD renders
-- **Parametric `build123d` Source & Verification Scripts**:
-  - `src/rack_spec.py`, `src/carbon_arch.py`, `src/carbon_top_stay.py`, `src/carbon_rack_assembly.py`, `src/exports.py`, `src/carbon_top_stay_drawing.py`
-  - `checks/verify_rack.py`
+- **v1 (`1:1` OEM Carbon-Geometry Replica — in `v1_oem_1to1_replica/`)**:
+  - `v1_oem_1to1_replica/STL/carbon_arch.stl`, `v1_oem_1to1_replica/STL/carbon_top_stay.stl`, `v1_oem_1to1_replica/STL/carbon_rack_assembly.stl` (plus matching `3MF/`, `STEP/`, `GLB/`, and `FEA/`)
+  - [`v1_oem_1to1_replica/PDF/carbon_top_stay_drawing.pdf`](v1_oem_1to1_replica/PDF/carbon_top_stay_drawing.pdf) — 1-page ISO A3 orthographic sheet
+- **v2 (1-Piece Reinforced ASA Variant — in `v2_one_piece_asa_strong/`)**:
+  - `v2_one_piece_asa_strong/STL/carbon_arch_asa_strong.stl`, `v2_one_piece_asa_strong/STL/carbon_rack_assembly_asa_strong.stl` (plus matching `3MF/`, `STEP/`, `GLB/`, and `FEA/`)
+- **Visual Blueprints & Renders (`legacy_docs_images/images/`)**:
+  - `legacy_docs_images/images/diagram_1_assembled_datums.png` — Assembled side & rear master datums & rake angles
+  - `legacy_docs_images/images/diagram_2_bottom_arch_blueprint.png` — Bottom arch loft table & cross-section details
+  - `legacy_docs_images/images/diagram_3_top_stay_blueprint.png` — Top wishbone stay polygon vertices, fillets & counterbores
+  - `legacy_docs_images/images/diagram_4_asa_structural_redesign.png` — Locked bike/bag datums vs. ASA reinforcement zones
+  - `legacy_docs_images/images/arch_iso.png`, `legacy_docs_images/images/stay_iso.png`, `legacy_docs_images/images/assy_side.png`, `legacy_docs_images/images/assy_back.png`, `legacy_docs_images/images/assy_top.png` — Orthographic & isometric CAD renders
+- **Parametric `build123d` Source & Verification Scripts (`../src/` & `../checks/`)**:
+  - `../src/rack_spec.py`, `../src/carbon_arch.py`, `../src/carbon_top_stay.py`, `../src/carbon_rack_assembly.py`, `../src/exports.py`, `../src/carbon_top_stay_drawing.py`
+  - `../checks/verify_rack.py`
 
 ---
 
 ## 1. Global Assembly Coordinate System & Unlabeled Master Datums
 
-![Assembled Master Datums & Derived Angles](docs/images/diagram_1_assembled_datums.png)
+![Assembled Master Datums & Derived Angles](legacy_docs_images/images/diagram_1_assembled_datums.png)
 
 > [!IMPORTANT]
 > **Critical Hidden Datum — `351.0 mm` vs. `362.0 mm`:** On the OEM side and top schematics, the `362 mm` witness line runs from the **front seatpost pivot pin** to the **rear-most outer edge** of the top stay lug (`+11.0 mm` behind the arch pivot axis), NOT center-to-center between the two pivot pins. The true center-to-center pivot span of the Top Wishbone Stay is **`351.0 mm`**.
@@ -51,9 +52,9 @@ The original schematics only call out **8 high-level envelope dimensions** (`90 
 
 ## 2. Piece 1: Bottom Arch (`carbon_arch`) — Scratch CAD Construction Spec
 
-![Piece 1: Bottom Arch Loft Stations & Feature Details](docs/images/diagram_2_bottom_arch_blueprint.png)
+![Piece 1: Bottom Arch Loft Stations & Feature Details](legacy_docs_images/images/diagram_2_bottom_arch_blueprint.png)
 
-![Bottom Arch Isometric Render](docs/images/arch_iso.png)
+![Bottom Arch Isometric Render](legacy_docs_images/images/arch_iso.png)
 
 ### 2.1 Recommended CAD Modeling Strategy
 Model the Bottom Arch in its **natural inclined Arch Plane `(U, Y, W)`** first (where `U = 0` is the horizontal top pivot axis, `Y = 0` is the bike's symmetry plane, and `W = 0` is the arch mid-plane), then tilt the finished part by `17.5°` in the assembly:
@@ -102,12 +103,12 @@ Fit one symmetric spline through the control stations below (mirrored across `Y 
 
 ## 3. Piece 2: Top Wishbone Stay (`carbon_top_stay`) — Scratch CAD Construction Spec
 
-![Piece 2: Top Wishbone Stay Vertices, Fillets & Counterbores](docs/images/diagram_3_top_stay_blueprint.png)
+![Piece 2: Top Wishbone Stay Vertices, Fillets & Counterbores](legacy_docs_images/images/diagram_3_top_stay_blueprint.png)
 
-![Top Wishbone Stay Isometric Render](docs/images/stay_iso.png)
+![Top Wishbone Stay Isometric Render](legacy_docs_images/images/stay_iso.png)
 
 > [!TIP]
-> A printable 1-page ISO A3 orthographic drawing with hole callouts is also saved at [`PDF/carbon_top_stay_drawing.pdf`](PDF/carbon_top_stay_drawing.pdf).
+> A printable 1-page ISO A3 orthographic drawing with hole callouts is also saved at [`v1_oem_1to1_replica/PDF/carbon_top_stay_drawing.pdf`](v1_oem_1to1_replica/PDF/carbon_top_stay_drawing.pdf).
 
 ### 3.1 Exact 2D Planform Polygon & Circular Fillet Table (`Z = 0..16.0 mm`)
 To recreate the exact wishbone in any sketcher with 100% analytic lines and arcs (no splines needed), sketch the symmetric polygon below on `X–Y` (`X = 0` at front seatpost M5 hole) and apply 2D sketch fillets at the interior vertices, then extrude **`16.0 mm`** in `+Z`:
@@ -137,7 +138,7 @@ To recreate the exact wishbone in any sketcher with 100% analytic lines and arcs
 
 ## 4. Engineering Changes for Printing in **ASA** vs. Carbon Fiber
 
-![ASA Structural Reinforcement Zones vs. Locked Datums](docs/images/diagram_4_asa_structural_redesign.png)
+![ASA Structural Reinforcement Zones vs. Locked Datums](legacy_docs_images/images/diagram_4_asa_structural_redesign.png)
 
 ### 4.1 Why Geometry Changes Are Needed for ASA
 Molded carbon-fiber tubing (`E ≈ 55–70 GPa`, tensile strength `~600+ MPa`) achieves high stiffness with thin `1.2–1.5 mm` hollow walls. By contrast, **FDM-printed ASA** has:
@@ -199,15 +200,15 @@ Growing the non-mating outer dimensions by just **`1.4×` to `1.6×`** boosts be
 | `FEA/stay_top_bag_10kg` | Pinned `carbon_top_stay` alone + `10 kg` (`98.1 N`) top deck load | `[0, 0, -98.9]` | `[0, 0, +98.9]` | **`7.74`** at Y-crotch (`55.98` at roller edge) | `5.17` (`0.71` edge) | **`2.91`** (`x6.6` plot) | Mid-span wishbone sag (`X = 196 mm`) & front Y-crotch |
 | `FEA/stay_lateral_sway` | Unbraced `carbon_top_stay` alone + `25.5 N` (`2.6 kg`) side push at rear lugs | `[+52.6, +25.5, -0.8]` | `[-52.6, -25.5, +0.8]` | **`134.10`** (Gauss `98.70`) — **YIELDS** | **`0.30`** | **`336.2`** (`x1.0` plot) | Front `8 mm` seatpost tongue-to-Y-crotch outer fillet (`X = 37.6 mm`) |
 
-![Symmetric 20 kg Pannier Stress (x62 Exaggerated Deformation)](docs/images/fea_vertical_20kg_stress.png)
+![Symmetric 20 kg Pannier Stress (x62 Exaggerated Deformation)](legacy_docs_images/images/fea_vertical_20kg_stress.png)
 
-![Asymmetric 10 kg Pannier + 0.3g Sway + 0.5g Braking Stress (x11 Exaggerated Deformation)](docs/images/fea_asymmetric_sway_stress.png)
+![Asymmetric 10 kg Pannier + 0.3g Sway + 0.5g Braking Stress (x11 Exaggerated Deformation)](legacy_docs_images/images/fea_asymmetric_sway_stress.png)
 
-![Asymmetric 10 kg Sway Displacement (x11 Exaggerated Deformation)](docs/images/fea_asymmetric_sway_disp.png)
+![Asymmetric 10 kg Sway Displacement (x11 Exaggerated Deformation)](legacy_docs_images/images/fea_asymmetric_sway_disp.png)
 
-![Combined 25 kg (16 kg Panniers + 9 kg Top Bag) Stress (x18 Exaggerated Deformation)](docs/images/fea_combined_25kg_stress.png)
+![Combined 25 kg (16 kg Panniers + 9 kg Top Bag) Stress (x18 Exaggerated Deformation)](legacy_docs_images/images/fea_combined_25kg_stress.png)
 
-![Unbraced Top Wishbone 25.5 N Lateral Sway Stress (True x1.0 Scale)](docs/images/fea_stay_unbraced_sway_stress.png)
+![Unbraced Top Wishbone 25.5 N Lateral Sway Stress (True x1.0 Scale)](legacy_docs_images/images/fea_stay_unbraced_sway_stress.png)
 
 ### 5.3 Realistic Weight Ratings (Static Bench vs. Real-World Riding)
 
@@ -246,11 +247,11 @@ All **6 structural upgrades** have been built as a standalone drop-in variant al
 - **3D-Printable Meshes**: `STL/carbon_arch_asa_strong.stl`, `3MF/carbon_arch_asa_strong.3mf`, `STL/carbon_top_stay_asa_strong.stl`, `3MF/carbon_top_stay_asa_strong.3mf` (+ full-assembly `.stl` / `.3mf`).
 - **CAD Exchange & Previews**: `STEP/carbon_arch_asa_strong.step`, `STEP/carbon_top_stay_asa_strong.step`, `STEP/carbon_rack_assembly_asa_strong.step`, and matching `GLB/*.glb` files.
 
-![Reinforced ASA Rack Assembly Preview](docs/images/strong_assy_preview.png)
+![Reinforced ASA Rack Assembly Preview](legacy_docs_images/images/strong_assy_preview.png)
 
-![Reinforced ASA Top Wishbone Stay (A-Truss Crossbar + Deep Y-Gusset)](docs/images/strong_stay_top.png)
+![Reinforced ASA Top Wishbone Stay (A-Truss Crossbar + Deep Y-Gusset)](legacy_docs_images/images/strong_stay_top.png)
 
-![Reinforced ASA Bottom Arch (Solid 13x22 Dropout Feet + R2.8 Filleted Cross-Tubes)](docs/images/strong_arch_iso.png)
+![Reinforced ASA Bottom Arch (Solid 13x22 Dropout Feet + R2.8 Filleted Cross-Tubes)](legacy_docs_images/images/strong_arch_iso.png)
 
 ### 6.2 Summary of the 6 Applied Upgrades
 1. **Flush Solid `13.0 × 22.0 mm` Dropout Feet**: Removed the `3.0 mm` outer rectangular pocket and its `90°` stress-riser ledge (`Z_lat` increased **`3.67×`**, from `168.8 mm³` to `619.7 mm³`); use `3 mm` longer M5 frame bolts with wide `Ø15 mm` DIN 9021 stainless fender washers.
@@ -280,9 +281,9 @@ To ensure differences reflect **only** geometry and not mesh discretization, `me
 | **4. Unbraced Top Stay `25.5 N` Side Push** (`FEA/strong_stay_lateral_sway`) | Y-Crotch Stress (`MPa`)<br>Fixed Bore Edge (`MPa`)<br>Lateral Tip Deflection (`mm`) | `134.10 MPa` *(Y-crotch snaps!)*<br>`—`<br>`336.19 mm` | **`< 12 MPa` in Y-crotch!**<br>`95.61 MPa` *(at fixed hole edge)*<br>**`48.81 mm`** | **Y-crotch bottleneck eliminated**<br>**`-28.7%` peak**<br>**`-85.5%` (`6.9×` stiffer!)** |
 | **Safe Real-World Paved-Road Payload** | **Working Cargo Limit** | **`8–10 kg` total** (`4–5 kg`/side) | **`15–18 kg` total** (`7.5–9 kg`/side; up to `5 kg` top bag) | **`~1.8×` real-world payload** for `+92 g` filament |
 
-![Reinforced Asymmetric 10 kg + Sway + Braking Stress (x20 Exaggerated Scale)](docs/images/fea_strong_asymmetric_sway_stress.png)
+![Reinforced Asymmetric 10 kg + Sway + Braking Stress (x20 Exaggerated Scale)](legacy_docs_images/images/fea_strong_asymmetric_sway_stress.png)
 
-![Reinforced Unbraced Top Stay 25.5 N Side Load Stress (True x1.0 Scale)](docs/images/fea_strong_stay_sway_stress.png)
+![Reinforced Unbraced Top Stay 25.5 N Side Load Stress (True x1.0 Scale)](legacy_docs_images/images/fea_strong_stay_sway_stress.png)
 
 
 ---
@@ -302,23 +303,23 @@ Optimized for a **`354 × 370 mm` printer bed** and modelled after the real OEM 
 | **Captive-Shoulder Double-Shear `2× M5` Joint** | `2× M5 × 22–25 mm` button/low-head screws (`18.0 mm` c-c) + `2× M5 × 8 mm` brass inserts (`Ø6.4 × 7.8 mm` bore + **`1.4 mm` solid internal stop wall**) | Tightening the screws pulls the brass inserts **inward against the `1.4 mm` solid ASA stop wall** (impossible to pull out!) while clamping the tenon in **true double shear** |
 | **Universal Snap-Fit `95A TPU` Bumper Jacket** | `58.0 mm` tall (`3.1 mm` elastomer cushion over belt), locked between `+1.1 mm` upper (`s = -8..-5.8`) & lower (`s = +45.8..+48`) retention collars | Damps pannier lower-hook rattle, seals out water/mud, **physically traps both M5 bolts inside** so a screw can never fall out on the road, and **1 universal file fits both Left & Right legs** (`det = +1` flip symmetry)! |
 
-![Diagram 5: Recessed Gothic Joint + Removable 95A TPU Bumper Sleeve](docs/images/diagram_5_modular_joint_anatomy.png)
+![Diagram 5: Recessed Gothic Joint + Removable 95A TPU Bumper Sleeve](legacy_docs_images/images/diagram_5_modular_joint_anatomy.png)
 
-![Diagram 6: Single-Plate 354 x 370 mm Bed Layout & Swappable Feet](docs/images/diagram_6_bed_fit_and_foot_sizing.png)
+![Diagram 6: Single-Plate 354 x 370 mm Bed Layout & Swappable Feet](legacy_docs_images/images/diagram_6_bed_fit_and_foot_sizing.png)
 
 ### 7.2 6-Piece CAD Renders & Internal Cutaways
 
-![Modular 6-Piece Assembled Rack Preview (ASA Strong + Matte-Black 95A TPU Bumpers)](docs/images/modular_assy_preview.png)
+![Modular 6-Piece Assembled Rack Preview (ASA Strong + Matte-Black 95A TPU Bumpers)](legacy_docs_images/images/modular_assy_preview.png)
 
-![Modular 6-Piece Exploded Assembly View](docs/images/modular_assy_exploded.png)
+![Modular 6-Piece Exploded Assembly View](legacy_docs_images/images/modular_assy_exploded.png)
 
-![Modular Upper Arch (`276.7 x 190.2 x 80.0 mm`) Showing Retention Lip, Recessed Belt & 40 mm Tenons](docs/images/modular_upper_arch_iso.png)
+![Modular Upper Arch (`276.7 x 190.2 x 80.0 mm`) Showing Retention Lip, Recessed Belt & 40 mm Tenons](legacy_docs_images/images/modular_upper_arch_iso.png)
 
-![Replaceable Left Lower Foot (`193.9 x 36.2 x 33.8 mm`) Showing Recessed Belt & Gothic Socket](docs/images/modular_foot_left_iso.png)
+![Replaceable Left Lower Foot (`193.9 x 36.2 x 33.8 mm`) Showing Recessed Belt & Gothic Socket](legacy_docs_images/images/modular_foot_left_iso.png)
 
-![3D CAD Section Cut of Lower Foot Socket & Captive-Shoulder M5 Insert Bores](docs/images/modular_foot_section_cut.png)
+![3D CAD Section Cut of Lower Foot Socket & Captive-Shoulder M5 Insert Bores](legacy_docs_images/images/modular_foot_section_cut.png)
 
-![3D CAD Section Cut of Universal `95A TPU` Bumper Sleeve Showing Internal Snap Groove & Screw Flute](docs/images/modular_tpu_sleeve_section.png)
+![3D CAD Section Cut of Universal `95A TPU` Bumper Sleeve Showing Internal Snap Groove & Screw Flute](legacy_docs_images/images/modular_tpu_sleeve_section.png)
 
 ### 7.3 Modular Deliverables & Hardware Bill of Materials (`BOM`)
 

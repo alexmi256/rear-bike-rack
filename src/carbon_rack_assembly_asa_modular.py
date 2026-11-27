@@ -1,7 +1,7 @@
-"""Full 6-Piece Modular Reinforced ASA + `95A TPU` Bumper Pannier Rack Assembly.
+"""Full 6-Piece Modular Reinforced ASA + `95A TPU` Bumper Rack Assemblies (With & Without Pannier Mounts).
 
 Assembles:
-1. `modular_upper_arch` (ASA Strong, `276 x 194 x 80 mm` — fits `354 x 370 mm` bed flat!)
+1. `modular_upper_arch` (`carbon_arch_asa_modular_upper` OR `carbon_arch_asa_modular_upper_no_mounts`)
 2. `modular_foot_left` (ASA Strong, Replaceable Lower Foot)
 3. `modular_foot_right` (ASA Strong, Replaceable Lower Foot)
 4. `tpu_bumper_left` (`95A TPU` Universal Snap-On Bumper Sleeve over Left Joint)
@@ -28,10 +28,8 @@ from carbon_arch_tpu_bumper import TPU_SLEEVE_LEN, build_tpu_bumper_sleeve
 from carbon_top_stay_asa_strong import STRONG_STAY_SPAN, carbon_top_stay_asa_strong
 
 
-@model
-def carbon_rack_assembly_asa_modular():
-    """Full 6-piece Modular ASA + Removable TPU Bumper Rack in bike-mounted coordinates."""
-    upper_in_frame = build_modular_upper_arch_in_frame()
+def _build_modular_assembly(with_pannier_mounts: bool, assy_label: str) -> bd.Compound:
+    upper_in_frame = build_modular_upper_arch_in_frame(with_pannier_mounts=with_pannier_mounts)
     foot_l_in_frame = build_modular_foot_pos_y_in_frame(foot_length_offset_mm=FOOT_LENGTH_OFFSET)
     foot_r_raw = bd.mirror(foot_l_in_frame, about=bd.Plane.XZ)
     fixer = ShapeFix_Shape(foot_r_raw.wrapped)
@@ -39,14 +37,11 @@ def carbon_rack_assembly_asa_modular():
     foot_r_in_frame = bd.Part(fixer.Shape()).solids()[0]
 
     # Place the EXACT SAME universal 95A TPU sleeve onto BOTH +Y and -Y joints using pure rigid motion!
-    # Sleeve local `z = 0 .. 58.0` maps to `s = -9.0 .. +49.0` (centered at `s = +20.0 mm`).
     tpu_raw = build_tpu_bumper_sleeve()
     pl_split_l, _, _ = get_split_plane_pos_y(MOD_DROPOUT_SPAN)
     pl_tpu_l = plane_at_s(pl_split_l, -9.0)
     tpu_l_in_frame = pl_tpu_l * tpu_raw
 
-    # On -Y (Right) leg: outward `x_dir` is `(x_L.X, -x_L.Y, 0)` and upward `-z_dir` (`s = +49 -> -9`)
-    # gives a right-handed basis (`det = +1`) because `tpu_raw` is top-to-bottom symmetric!
     pl_end_l = plane_at_s(pl_split_l, -9.0 + TPU_SLEEVE_LEN)
     pl_tpu_r = bd.Plane(
         origin=(pl_end_l.origin.X, -pl_end_l.origin.Y, 0.0),
@@ -76,8 +71,9 @@ def carbon_rack_assembly_asa_modular():
     tpu_r_placed = lift * tpu_r_c
     stay_placed = bd.Pos(-STRONG_STAY_SPAN, 0.0, z_lift - spec.STAY_HEIGHT / 2.0) * stay_raw
 
+    upper_lbl = "modular_upper_arch" if with_pannier_mounts else "modular_upper_arch_no_mounts"
     for part, lbl, col in [
-        (upper_placed, "modular_upper_arch", "#1E2A38"),
+        (upper_placed, upper_lbl, "#1E2A38"),
         (foot_l_placed, "modular_foot_left", "#2C3E50"),
         (foot_r_placed, "modular_foot_right", "#2C3E50"),
     ]:
@@ -112,7 +108,7 @@ def carbon_rack_assembly_asa_modular():
             tpu_r_placed,
             stay_placed,
         ],
-        label="carbon_rack_assembly_asa_modular",
+        label=assy_label,
     )
     mechanism_state(assy, "level", arch_pivot=0.0)
     mechanism_state(assy, "seat_low", arch_pivot=-10.0)
@@ -120,5 +116,18 @@ def carbon_rack_assembly_asa_modular():
     return assy
 
 
+@model
+def carbon_rack_assembly_asa_modular():
+    """Full 6-piece Modular ASA + Removable TPU Bumper Rack (WITH Pannier Mounts)."""
+    return _build_modular_assembly(True, "carbon_rack_assembly_asa_modular")
+
+
+@model
+def carbon_rack_assembly_asa_modular_no_mounts():
+    """Full 6-piece Modular ASA + Removable TPU Bumper Rack (NO Pannier Mounts — AeroPack / Top-Bag setup)."""
+    return _build_modular_assembly(False, "carbon_rack_assembly_asa_modular_no_mounts")
+
+
 if __name__ == "__main__":
     carbon_rack_assembly_asa_modular()
+    carbon_rack_assembly_asa_modular_no_mounts()

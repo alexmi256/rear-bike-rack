@@ -14,6 +14,7 @@ from cad.build123d import closest_points, is_sound, leaves, overlap_volume, pose
 from carbon_arch_asa_modular import (
     build_modular_upper_arch_in_frame,
     carbon_arch_asa_modular_upper,
+    carbon_arch_asa_modular_upper_no_mounts,
 )
 from carbon_arch_asa_modular_feet import (
     build_modular_foot_pos_y_in_frame,
@@ -21,7 +22,10 @@ from carbon_arch_asa_modular_feet import (
     carbon_arch_asa_modular_foot_right,
 )
 from carbon_arch_tpu_bumper import carbon_arch_tpu_bumper
-from carbon_rack_assembly_asa_modular import carbon_rack_assembly_asa_modular
+from carbon_rack_assembly_asa_modular import (
+    carbon_rack_assembly_asa_modular,
+    carbon_rack_assembly_asa_modular_no_mounts,
+)
 
 
 def find_part(tree, label: str):
@@ -33,12 +37,14 @@ def find_part(tree, label: str):
 def main():
     print("=== 1. Verifying Printable ASA & 95A TPU Parts + 354x370 mm Bed Fit ===")
     up = carbon_arch_asa_modular_upper().shape.solids()[0]
+    up_nm = carbon_arch_asa_modular_upper_no_mounts().shape.solids()[0]
     fl = carbon_arch_asa_modular_foot_left().shape.solids()[0]
     fr = carbon_arch_asa_modular_foot_right().shape.solids()[0]
     tpu = carbon_arch_tpu_bumper().shape.solids()[0]
 
     for name, s in [
         ("modular_upper_arch (ASA)", up),
+        ("modular_upper_no_mounts (ASA)", up_nm),
         ("modular_foot_left (ASA)", fl),
         ("modular_foot_right (ASA)", fr),
         ("tpu_bumper_sleeve (95A TPU)", tpu),
@@ -49,31 +55,35 @@ def main():
         assert is_sound(s), f"{name} failed BOPAlgo is_sound"
         assert bb.size.X < 350.0 and bb.size.Y < 366.0, f"{name} exceeds 354x370 mm bed: {bb.size}"
 
-    print("\n=== 2. Verifying 6-Piece Assembly Clearances (Tenon + Shoulder + Universal TPU Sleeves) ===")
-    assy_h = carbon_rack_assembly_asa_modular()
-    for pose_name in ("level", "seat_low", "seat_high"):
-        tree = posed(assy_h, pose_name)
-        p_up = find_part(tree, "modular_upper_arch")
-        p_fl = find_part(tree, "modular_foot_left")
-        p_fr = find_part(tree, "modular_foot_right")
-        p_tl = find_part(tree, "tpu_bumper_left")
-        p_tr = find_part(tree, "tpu_bumper_right")
-        p_st = find_part(tree, "carbon_top_stay_asa_strong")
+    print("\n=== 2. Verifying 6-Piece Assembly Clearances (With & Without Pannier Mounts) ===")
+    for assy_name, assy_fn, up_lbl in [
+        ("with_mounts", carbon_rack_assembly_asa_modular, "modular_upper_arch"),
+        ("no_mounts", carbon_rack_assembly_asa_modular_no_mounts, "modular_upper_arch_no_mounts"),
+    ]:
+        assy_h = assy_fn()
+        for pose_name in ("level", "seat_low", "seat_high"):
+            tree = posed(assy_h, pose_name)
+            p_up = find_part(tree, up_lbl)
+            p_fl = find_part(tree, "modular_foot_left")
+            p_fr = find_part(tree, "modular_foot_right")
+            p_tl = find_part(tree, "tpu_bumper_left")
+            p_tr = find_part(tree, "tpu_bumper_right")
+            p_st = find_part(tree, "carbon_top_stay_asa_strong")
 
-        ov_up_fl = overlap_volume(p_up, p_fl)
-        ov_up_fr = overlap_volume(p_up, p_fr)
-        ov_tl = overlap_volume(p_tl, p_up) + overlap_volume(p_tl, p_fl)
-        ov_tr = overlap_volume(p_tr, p_up) + overlap_volume(p_tr, p_fr)
-        ov_st = overlap_volume(p_up, p_st)
-        cp_sh_l = closest_points(p_up, p_fl).distance
-        cp_sh_r = closest_points(p_up, p_fr).distance
-        print(
-            f"  pose={pose_name:9s}: overlap(L,R,TPU_L,TPU_R,Stay)="
-            f"({ov_up_fl:.5f}, {ov_up_fr:.5f}, {ov_tl:.5f}, {ov_tr:.5f}, {ov_st:.5f}) mm^3 | "
-            f"shoulder_gap=({cp_sh_l:.5f}, {cp_sh_r:.5f}) mm"
-        )
-        assert max(ov_up_fl, ov_up_fr, ov_tl, ov_tr, ov_st) < 0.01, "Overlap detected!"
-        assert max(cp_sh_l, cp_sh_r) < 0.02, "Shoulder not seated flush!"
+            ov_up_fl = overlap_volume(p_up, p_fl)
+            ov_up_fr = overlap_volume(p_up, p_fr)
+            ov_tl = overlap_volume(p_tl, p_up) + overlap_volume(p_tl, p_fl)
+            ov_tr = overlap_volume(p_tr, p_up) + overlap_volume(p_tr, p_fr)
+            ov_st = overlap_volume(p_up, p_st)
+            cp_sh_l = closest_points(p_up, p_fl).distance
+            cp_sh_r = closest_points(p_up, p_fr).distance
+            print(
+                f"  [{assy_name:11s}] pose={pose_name:9s}: overlap(L,R,TPU_L,TPU_R,Stay)="
+                f"({ov_up_fl:.5f}, {ov_up_fr:.5f}, {ov_tl:.5f}, {ov_tr:.5f}, {ov_st:.5f}) mm^3 | "
+                f"shoulder_gap=({cp_sh_l:.5f}, {cp_sh_r:.5f}) mm"
+            )
+            assert max(ov_up_fl, ov_up_fr, ov_tl, ov_tr, ov_st) < 0.01, "Overlap detected!"
+            assert max(cp_sh_l, cp_sh_r) < 0.02, "Shoulder not seated flush!"
 
     print("\n=== 3. Verifying Swappable Foot Length Offsets (-20 mm Short, 0 mm Std, +20 mm Tall) ===")
     up_frame = build_modular_upper_arch_in_frame()
