@@ -1,0 +1,580 @@
+{
+ "ok": true,
+ "path": "/home/alex/Downloads/Pannier/option_b_v_step_lap/FEA/optb_structural_frame.xbf",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "250122 degrees of freedom: expect a slow solve; small features (thin walls, fillets, chamfers) set the mesh here (elements down to 0.079 mm), so a larger mesh.size_mm won't help much",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved optb_asa_structural_frame of optb_structural_frame.xbf: weakest part 'optb_foot_right', peak 5.9093 MPa, safety factor 6.769",
+ "measurements": {
+  "max_von_mises_MPa": 5.9093,
+  "max_von_mises_gauss_MPa": 4.8473,
+  "max_von_mises_at_mm": [
+   -104.574,
+   -102.8,
+   29.838
+  ],
+  "yield_MPa": 40.0,
+  "max_displacement_mm": 0.212465,
+  "max_displacement_at_mm": [
+   -68.068,
+   -84.176,
+   226.875
+  ],
+  "applied_force_N": [
+   0.0,
+   0.0,
+   -201.8146
+  ],
+  "reaction_force_N": [
+   -0.0,
+   0.0,
+   201.8146
+  ],
+  "deformation_scale": 160.0,
+  "safety_factor": 6.769,
+  "weakest_part": "optb_foot_right",
+  "weakest_part_peak_MPa": 5.9093,
+  "weakest_part_peak_at_mm": [
+   -104.574,
+   -102.8,
+   29.838
+  ],
+  "parts": [
+   {
+    "ref": "optb_upper_arch",
+    "name": "optb_upper_arch",
+    "material": "Asa_GENERIC",
+    "yield_MPa": 40.0,
+    "peak_MPa": 2.4391,
+    "peak_gauss_MPa": 2.3054,
+    "peak_at_mm": [
+     -81.936,
+     84.369,
+     189.033
+    ],
+    "safety_factor": 16.399,
+    "max_displacement_mm": 0.212465
+   },
+   {
+    "ref": "optb_foot_left",
+    "name": "optb_foot_left",
+    "material": "Asa_GENERIC",
+    "yield_MPa": 40.0,
+    "peak_MPa": 5.2488,
+    "peak_gauss_MPa": 4.767,
+    "peak_at_mm": [
+     -104.574,
+     102.8,
+     29.838
+    ],
+    "safety_factor": 7.62,
+    "max_displacement_mm": 0.188735
+   },
+   {
+    "ref": "optb_foot_right",
+    "name": "optb_foot_right",
+    "material": "Asa_GENERIC",
+    "yield_MPa": 40.0,
+    "peak_MPa": 5.9093,
+    "peak_gauss_MPa": 4.8473,
+    "peak_at_mm": [
+     -104.574,
+     -102.8,
+     29.838
+    ],
+    "safety_factor": 6.769,
+    "max_displacement_mm": 0.193228
+   },
+   {
+    "ref": "carbon_top_stay_asa_strong",
+    "name": "carbon_top_stay_asa_strong",
+    "material": "Asa_GENERIC",
+    "yield_MPa": 40.0,
+    "peak_MPa": 1.3842,
+    "peak_gauss_MPa": 1.3113,
+    "peak_at_mm": [
+     -348.932,
+     -4.0,
+     400.817
+    ],
+    "safety_factor": 28.897,
+    "max_displacement_mm": 0.135382
+   }
+  ],
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 5.9093,
+    "limit": 40.0,
+    "unit": "MPa",
+    "ratio": 0.147732,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "optb_foot_right/f:build_optb_foot_in_frame.fixer.6",
+     "at": [
+      -104.574,
+      -102.8,
+      29.838
+     ]
+    },
+    "part": "optb_foot_right"
+   }
+  ],
+  "mesh": {
+   "elements": 44778,
+   "straightened": 9,
+   "nodes": 83374,
+   "dofs": 250122,
+   "size_mm": 15.1293,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 10.081,
+   "solve_s": 7.992,
+   "stress_s": 0.036
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+      "optb_foot_right/f:build_optb_foot_in_frame.fixer.1",
+      "optb_foot_right/face 22",
+      "optb_foot_right/face 23",
+      "optb_foot_right/f:build_optb_foot_in_frame.fixer.2",
+      "optb_foot_right/face 35",
+      "optb_foot_right/face 36",
+      "optb_foot_right/face 45",
+      "optb_foot_right/face 53",
+      "optb_foot_right/f:build_optb_foot_in_frame.fixer.5",
+      "optb_foot_right/f:build_optb_foot_in_frame.fixer.6",
+      "optb_foot_left/face 15",
+      "optb_foot_left/face 16",
+      "optb_foot_left/f:build_optb_foot_in_frame.fixer.1",
+      "optb_foot_left/f:build_optb_foot_in_frame.fixer.2",
+      "optb_foot_left/face 28",
+      "optb_foot_left/face 29",
+      "optb_foot_left/face 40",
+      "optb_foot_left/face 49",
+      "optb_foot_left/f:build_optb_foot_in_frame.fixer.5",
+      "optb_foot_left/f:build_optb_foot_in_frame.fixer.6"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.10",
+      "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.7",
+      "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.5",
+      "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.4"
+     ],
+     "type": "force",
+     "vector_N": [
+      0.0,
+      0.0,
+      -196.2
+     ]
+    },
+    {
+     "type": "gravity",
+     "vector_g": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 15.1293
+   },
+   "margin": 2.0
+  },
+  "material": null,
+  "fixtures": [
+   {
+    "faces": [
+     "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+     "optb_foot_right/f:build_optb_foot_in_frame.fixer.1",
+     "optb_foot_right/face 22",
+     "optb_foot_right/face 23",
+     "optb_foot_right/f:build_optb_foot_in_frame.fixer.2",
+     "optb_foot_right/face 35",
+     "optb_foot_right/face 36",
+     "optb_foot_right/face 45",
+     "optb_foot_right/face 53",
+     "optb_foot_right/f:build_optb_foot_in_frame.fixer.5",
+     "optb_foot_right/f:build_optb_foot_in_frame.fixer.6",
+     "optb_foot_left/face 15",
+     "optb_foot_left/face 16",
+     "optb_foot_left/f:build_optb_foot_in_frame.fixer.1",
+     "optb_foot_left/f:build_optb_foot_in_frame.fixer.2",
+     "optb_foot_left/face 28",
+     "optb_foot_left/face 29",
+     "optb_foot_left/face 40",
+     "optb_foot_left/face 49",
+     "optb_foot_left/f:build_optb_foot_in_frame.fixer.5",
+     "optb_foot_left/f:build_optb_foot_in_frame.fixer.6"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -0.0,
+     0.0,
+     201.8146
+    ]
+   }
+  ],
+  "connections": [
+   {
+    "between": [
+     "optb_foot_left",
+     "optb_upper_arch"
+    ],
+    "refs": [
+     "optb_foot_left",
+     "optb_upper_arch"
+    ],
+    "type": "bonded",
+    "area_mm2": 207.8213,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "optb_upper_arch/face 29",
+     "optb_upper_arch/face 71",
+     "optb_foot_left/face 7",
+     "optb_foot_left/face 12"
+    ]
+   },
+   {
+    "between": [
+     "optb_foot_right",
+     "optb_upper_arch"
+    ],
+    "refs": [
+     "optb_foot_right",
+     "optb_upper_arch"
+    ],
+    "type": "bonded",
+    "area_mm2": 207.9671,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "optb_upper_arch/face 18",
+     "optb_upper_arch/face 28",
+     "optb_foot_right/face 5",
+     "optb_foot_right/face 9"
+    ]
+   },
+   {
+    "between": [
+     "carbon_top_stay_asa_strong",
+     "optb_upper_arch"
+    ],
+    "refs": [
+     "carbon_top_stay_asa_strong",
+     "optb_upper_arch"
+    ],
+    "type": "bonded",
+    "area_mm2": 253.338,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "optb_upper_arch/face 191",
+     "optb_upper_arch/face 193",
+     "optb_upper_arch/face 197",
+     "optb_upper_arch/face 202",
+     "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif6~708d10ff8f52",
+     "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif6~5450404a7bcf"
+    ]
+   }
+  ],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af": {
+    "ref": "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+    "ordinal": 9,
+    "area": 135.71680263507912,
+    "center": [
+     -351.00000000000006,
+     -2.552296966606525e-16,
+     399.081312174229
+    ]
+   },
+   "optb_foot_right/f:build_optb_foot_in_frame.fixer.1": {
+    "ref": "optb_foot_right/f:build_optb_foot_in_frame.fixer.1",
+    "ordinal": 21,
+    "area": 93.93362034233482,
+    "center": [
+     -128.6848020326778,
+     -92.94478859184431,
+     25.381617059129837
+    ]
+   },
+   "optb_foot_right/face 22": {
+    "ref": "optb_foot_right/face 22",
+    "ordinal": 22,
+    "area": 113.66282220687874,
+    "center": [
+     -119.39570976971211,
+     -98.7,
+     26.122629456824484
+    ]
+   },
+   "optb_foot_right/face 23": {
+    "ref": "optb_foot_right/face 23",
+    "ordinal": 23,
+    "area": 113.66282220687874,
+    "center": [
+     -123.90629676227623,
+     -98.7,
+     11.816875195601085
+    ]
+   },
+   "optb_foot_right/f:build_optb_foot_in_frame.fixer.2": {
+    "ref": "optb_foot_right/f:build_optb_foot_in_frame.fixer.2",
+    "ordinal": 26,
+    "area": 93.93362034233482,
+    "center": [
+     -108.93292073559876,
+     -92.94478859184431,
+     19.15387280807937
+    ]
+   },
+   "optb_foot_right/face 35": {
+    "ref": "optb_foot_right/face 35",
+    "ordinal": 35,
+    "area": 113.66282220687881,
+    "center": [
+     -120.62765939459864,
+     -98.7,
+     10.783124804398938
+    ]
+   },
+   "optb_foot_right/face 36": {
+    "ref": "optb_foot_right/face 36",
+    "ordinal": 36,
+    "area": 113.66282220687881,
+    "center": [
+     -116.11707240203454,
+     -98.7,
+     25.088879065622336
+    ]
+   },
+   "optb_foot_right/face 45": {
+    "ref": "optb_foot_right/face 45",
+    "ordinal": 45,
+    "area": 145.54998764081517,
+    "center": [
+     -131.29104875905603,
+     -98.7,
+     6.602366141819857
+    ]
+   },
+   "optb_foot_right/face 53": {
+    "ref": "optb_foot_right/face 53",
+    "ordinal": 53,
+    "area": 145.54998764081495,
+    "center": [
+     -117.56934422025729,
+     -98.7,
+     2.275929319381362
+    ]
+   },
+   "optb_foot_right/f:build_optb_foot_in_frame.fixer.5": {
+    "ref": "optb_foot_right/f:build_optb_foot_in_frame.fixer.5",
+    "ordinal": 56,
+    "area": 93.93362034233482,
+    "center": [
+     -128.6848020326778,
+     -104.4552114081557,
+     25.381617059129837
+    ]
+   },
+   "optb_foot_right/f:build_optb_foot_in_frame.fixer.6": {
+    "ref": "optb_foot_right/f:build_optb_foot_in_frame.fixer.6",
+    "ordinal": 59,
+    "area": 93.93362034233482,
+    "center": [
+     -108.93292073559876,
+     -104.4552114081557,
+     19.15387280807937
+    ]
+   },
+   "optb_foot_left/face 15": {
+    "ref": "optb_foot_left/face 15",
+    "ordinal": 15,
+    "area": 113.66282220687874,
+    "center": [
+     -119.39570976971211,
+     98.7,
+     26.122629456824484
+    ]
+   },
+   "optb_foot_left/face 16": {
+    "ref": "optb_foot_left/face 16",
+    "ordinal": 16,
+    "area": 113.66282220687874,
+    "center": [
+     -123.90629676227623,
+     98.7,
+     11.816875195601085
+    ]
+   },
+   "optb_foot_left/f:build_optb_foot_in_frame.fixer.1": {
+    "ref": "optb_foot_left/f:build_optb_foot_in_frame.fixer.1",
+    "ordinal": 18,
+    "area": 93.93362034233482,
+    "center": [
+     -128.6848020326778,
+     92.94478859184431,
+     25.381617059129837
+    ]
+   },
+   "optb_foot_left/f:build_optb_foot_in_frame.fixer.2": {
+    "ref": "optb_foot_left/f:build_optb_foot_in_frame.fixer.2",
+    "ordinal": 26,
+    "area": 93.93362034233482,
+    "center": [
+     -108.93292073559876,
+     92.94478859184431,
+     19.15387280807937
+    ]
+   },
+   "optb_foot_left/face 28": {
+    "ref": "optb_foot_left/face 28",
+    "ordinal": 28,
+    "area": 113.66282220687881,
+    "center": [
+     -120.62765939459864,
+     98.7,
+     10.783124804398938
+    ]
+   },
+   "optb_foot_left/face 29": {
+    "ref": "optb_foot_left/face 29",
+    "ordinal": 29,
+    "area": 113.66282220687881,
+    "center": [
+     -116.11707240203454,
+     98.7,
+     25.088879065622336
+    ]
+   },
+   "optb_foot_left/face 40": {
+    "ref": "optb_foot_left/face 40",
+    "ordinal": 40,
+    "area": 145.54998764081517,
+    "center": [
+     -131.29104875905603,
+     98.7,
+     6.602366141819857
+    ]
+   },
+   "optb_foot_left/face 49": {
+    "ref": "optb_foot_left/face 49",
+    "ordinal": 49,
+    "area": 145.54998764081495,
+    "center": [
+     -117.56934422025729,
+     98.7,
+     2.275929319381362
+    ]
+   },
+   "optb_foot_left/f:build_optb_foot_in_frame.fixer.5": {
+    "ref": "optb_foot_left/f:build_optb_foot_in_frame.fixer.5",
+    "ordinal": 57,
+    "area": 93.93362034233482,
+    "center": [
+     -128.6848020326778,
+     104.4552114081557,
+     25.381617059129837
+    ]
+   },
+   "optb_foot_left/f:build_optb_foot_in_frame.fixer.6": {
+    "ref": "optb_foot_left/f:build_optb_foot_in_frame.fixer.6",
+    "ordinal": 59,
+    "area": 93.93362034233482,
+    "center": [
+     -108.93292073559876,
+     104.4552114081557,
+     19.15387280807937
+    ]
+   },
+   "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.10": {
+    "ref": "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.10",
+    "ordinal": 176,
+    "area": 664.3997491760025,
+    "center": [
+     12.739624528493326,
+     55.5,
+     331.1042473560328
+    ]
+   },
+   "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.7": {
+    "ref": "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.7",
+    "ordinal": 170,
+    "area": 664.3997491760031,
+    "center": [
+     -49.425732068014625,
+     55.5,
+     350.70490900114186
+    ]
+   },
+   "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.5": {
+    "ref": "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.5",
+    "ordinal": 156,
+    "area": 664.3997491760025,
+    "center": [
+     12.739624528493326,
+     -55.5,
+     331.1042473560328
+    ]
+   },
+   "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.4": {
+    "ref": "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.4",
+    "ordinal": 143,
+    "area": 664.3997491760031,
+    "center": [
+     -49.425732068014625,
+     -55.5,
+     350.70490900114186
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "optb_asa_structural_frame",
+ "written": [
+  "/home/alex/Downloads/Pannier/option_b_v_step_lap/FEA/optb_vertical_20kg/result.json",
+  "/home/alex/Downloads/Pannier/option_b_v_step_lap/FEA/optb_vertical_20kg/result.glb",
+  "/home/alex/Downloads/Pannier/option_b_v_step_lap/FEA/optb_vertical_20kg/result.vtu",
+  "/home/alex/Downloads/Pannier/option_b_v_step_lap/FEA/optb_vertical_20kg/stress.png",
+  "/home/alex/Downloads/Pannier/option_b_v_step_lap/FEA/optb_vertical_20kg/displacement.png"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

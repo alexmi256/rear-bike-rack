@@ -1,0 +1,394 @@
+{
+ "ok": true,
+ "path": "c96049e8-b311-5375-a4ad-4d3930b94619",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "mesh_not_converged",
+   "message": "The peak kept rising on a finer mesh (13.9 to 15.4 MPa), which usually means a sharp corner or the fixed edge: fillet it or judge the stress a little away from it",
+   "location": "carbon_arch_asa_optb_foot_left/face 15",
+   "hint": "half the mesh size moved the nodal peak 11.4%",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "large_displacement",
+   "message": "It moves 3.39 mm, about 2% of its size: check the fit if it mates with another part",
+   "location": "(95.687, -12.877, 2.217)",
+   "hint": "maximum displacement 3.389 mm, bounding-box diagonal 197.4 mm",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved carbon_arch_asa_optb_foot_left/carbon_arch_asa_optb_foot_left of c96049e8-b311-5375-a4ad-4d3930b94619: peak 15.4494 MPa, safety factor 2.589",
+ "measurements": {
+  "max_von_mises_MPa": 15.4494,
+  "max_von_mises_gauss_MPa": 13.8862,
+  "max_von_mises_at_mm": [
+   -68.566,
+   14.117,
+   17.093
+  ],
+  "yield_MPa": 40.0,
+  "max_displacement_mm": 3.388696,
+  "max_displacement_at_mm": [
+   95.687,
+   -12.877,
+   2.217
+  ],
+  "applied_force_N": [
+   -115.5248,
+   31.0,
+   24.8343
+  ],
+  "reaction_force_N": [
+   115.5248,
+   -31.0,
+   -24.8343
+  ],
+  "deformation_scale": 2.9,
+  "safety_factor": 2.589,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 15.4494,
+    "limit": 40.0,
+    "unit": "MPa",
+    "ratio": 0.38625,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "carbon_arch_asa_optb_foot_left/face 15",
+     "at": [
+      -68.566,
+      14.117,
+      17.093
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 18386,
+   "straightened": 0,
+   "nodes": 32447,
+   "dofs": 97341,
+   "size_mm": 4.5334,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 2.803,
+   "solve_s": 3.766,
+   "stress_s": 0.013
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "carbon_arch_asa_optb_foot_left/face 15",
+      "carbon_arch_asa_optb_foot_left/face 16",
+      "carbon_arch_asa_optb_foot_left/face 28",
+      "carbon_arch_asa_optb_foot_left/face 29"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "carbon_arch_asa_optb_foot_left/face 20",
+      "carbon_arch_asa_optb_foot_left/face 21",
+      "carbon_arch_asa_optb_foot_left/face 23",
+      "carbon_arch_asa_optb_foot_left/face 24",
+      "carbon_arch_asa_optb_foot_left/face 32",
+      "carbon_arch_asa_optb_foot_left/face 33",
+      "carbon_arch_asa_optb_foot_left/face 35",
+      "carbon_arch_asa_optb_foot_left/face 36",
+      "carbon_arch_asa_optb_foot_left/face 43",
+      "carbon_arch_asa_optb_foot_left/face 48",
+      "carbon_arch_asa_optb_foot_left/face 13",
+      "carbon_arch_asa_optb_foot_left/face 14",
+      "carbon_arch_asa_optb_foot_left/face 30",
+      "carbon_arch_asa_optb_foot_left/face 31"
+     ],
+     "type": "force",
+     "vector_N": [
+      -115.0,
+      31.0,
+      25.0
+     ]
+    },
+    {
+     "type": "gravity",
+     "vector_g": [
+      -0.95,
+      0.0,
+      -0.3
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 6.5
+   },
+   "margin": 2.0
+  },
+  "material": {
+   "name": "Asa_GENERIC",
+   "E_MPa": 2250.0,
+   "nu": 0.375,
+   "yield_MPa": 40.0,
+   "density_t_per_mm3": 1.07e-09,
+   "source": "document",
+   "ranges": {
+    "E_MPa": [
+     1900.0,
+     2600.0
+    ],
+    "nu": [
+     0.35,
+     0.4
+    ],
+    "yield_MPa": [
+     40.0,
+     50.0
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "carbon_arch_asa_optb_foot_left/face 15",
+     "carbon_arch_asa_optb_foot_left/face 16",
+     "carbon_arch_asa_optb_foot_left/face 28",
+     "carbon_arch_asa_optb_foot_left/face 29"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     115.5248,
+     -31.0,
+     -24.8343
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": {
+   "from_size_mm": 6.5,
+   "from_max_von_mises_MPa": 13.8727,
+   "size_mm": 4.5334,
+   "max_von_mises_MPa": 15.4494
+  },
+  "named_faces": {
+   "carbon_arch_asa_optb_foot_left/face 15": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 15",
+    "ordinal": 15,
+    "area": 113.66282220687874,
+    "center": [
+     -70.2489647835273,
+     7.417222553104111,
+     16.700779165763212
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 16": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 16",
+    "ordinal": 16,
+    "area": 113.66282220687874,
+    "center": [
+     -85.24896478352736,
+     7.417222553104111,
+     16.700779165763212
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 28": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 28",
+    "ordinal": 28,
+    "area": 113.66282220687876,
+    "center": [
+     -85.24896478352741,
+     7.417222553104111,
+     13.263032394978271
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 29": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 29",
+    "ordinal": 29,
+    "area": 113.66282220687876,
+    "center": [
+     -70.24896478352736,
+     7.417222553104111,
+     13.263032394978271
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 20": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 20",
+    "ordinal": 20,
+    "area": 207.46451390518158,
+    "center": [
+     74.36944704208042,
+     -4.332666727013873,
+     17.742423579435698
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 21": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 21",
+    "ordinal": 21,
+    "area": 87.71208543327596,
+    "center": [
+     74.46746437355765,
+     -3.639363647277122,
+     20.88190578037074
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 23": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 23",
+    "ordinal": 23,
+    "area": 87.712085433276,
+    "center": [
+     74.4674643735577,
+     -3.639363647277122,
+     22.681905780370737
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 24": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 24",
+    "ordinal": 24,
+    "area": 266.6273186534801,
+    "center": [
+     75.04372760742177,
+     -4.411710219755193,
+     26.39923210633704
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 32": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 32",
+    "ordinal": 32,
+    "area": 266.6273186439447,
+    "center": [
+     75.04372760740245,
+     -4.411710219752933,
+     3.5645794544141918
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 33": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 33",
+    "ordinal": 33,
+    "area": 87.712085433276,
+    "center": [
+     74.4674643735577,
+     -3.639363647277122,
+     7.281905780370739
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 35": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 35",
+    "ordinal": 35,
+    "area": 87.71208543327594,
+    "center": [
+     74.46746437355765,
+     -3.639363647277122,
+     9.08190578037074
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 36": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 36",
+    "ordinal": 36,
+    "area": 207.46451390518158,
+    "center": [
+     74.36944704208042,
+     -4.332666727013873,
+     12.221387981305785
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 43": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 43",
+    "ordinal": 43,
+    "area": 81.31312925252642,
+    "center": [
+     52.756539352308835,
+     1.4055717529901557,
+     21.44656409363149
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 48": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 48",
+    "ordinal": 48,
+    "area": 81.31312920504693,
+    "center": [
+     52.75653935230423,
+     1.4055717529509621,
+     8.51724746915395
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 13": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 13",
+    "ordinal": 13,
+    "area": 52.27610175573414,
+    "center": [
+     83.99603789084426,
+     -9.538890116187332,
+     17.019089051947002
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 14": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 14",
+    "ordinal": 14,
+    "area": 52.27610175573414,
+    "center": [
+     64.1320579131924,
+     -7.210306974565313,
+     17.019089051947002
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 30": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 30",
+    "ordinal": 30,
+    "area": 52.276101755734196,
+    "center": [
+     64.1320579131924,
+     -7.210306974565299,
+     12.94472250879448
+    ]
+   },
+   "carbon_arch_asa_optb_foot_left/face 31": {
+    "ref": "carbon_arch_asa_optb_foot_left/face 31",
+    "ordinal": 31,
+    "area": 52.27610175573416,
+    "center": [
+     83.99603789084426,
+     -9.538890116187332,
+     12.94472250879448
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "carbon_arch_asa_optb_foot_left/carbon_arch_asa_optb_foot_left",
+ "written": [
+  "/home/alex/Downloads/Pannier/option_b_v_step_lap/FEA/optb_foot_lap_sway/result.json",
+  "/home/alex/Downloads/Pannier/option_b_v_step_lap/FEA/optb_foot_lap_sway/result.glb",
+  "/home/alex/Downloads/Pannier/option_b_v_step_lap/FEA/optb_foot_lap_sway/result.vtu",
+  "/home/alex/Downloads/Pannier/option_b_v_step_lap/FEA/optb_foot_lap_sway/stress.png",
+  "/home/alex/Downloads/Pannier/option_b_v_step_lap/FEA/optb_foot_lap_sway/displacement.png"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

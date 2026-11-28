@@ -1,0 +1,66 @@
+{
+  "fixtures": [
+    {
+      "faces": [
+        "carbon_arch_asa_optb_upper/face 102",
+        "carbon_arch_asa_optb_upper/face 103",
+        "carbon_arch_asa_optb_upper/face 129",
+        "carbon_arch_asa_optb_upper/face 130",
+        "carbon_arch_asa_optb_upper/face 133",
+        "carbon_arch_asa_optb_upper/face 134",
+        "carbon_arch_asa_optb_upper/face 161",
+        "carbon_arch_asa_optb_upper/face 162"
+      ],
+      "type": "fixed"
+    },
+    {
+      "faces": [
+        "carbon_arch_asa_optb_upper/face 171",
+        "carbon_arch_asa_optb_upper/face 173",
+        "carbon_arch_asa_optb_upper/face 181",
+        "carbon_arch_asa_optb_upper/face 186",
+        "carbon_arch_asa_optb_upper/face 207",
+        "carbon_arch_asa_optb_upper/face 209",
+        "carbon_arch_asa_optb_upper/face 213",
+        "carbon_arch_asa_optb_upper/face 218",
+        "carbon_arch_asa_optb_upper/face 191",
+        "carbon_arch_asa_optb_upper/face 193",
+        "carbon_arch_asa_optb_upper/face 197",
+        "carbon_arch_asa_optb_upper/face 202"
+      ],
+      "type": "roller"
+    }
+  ],
+  "loads": [
+    {
+      "faces": [
+        "carbon_arch_asa_optb_upper/face 15",
+        "carbon_arch_asa_optb_upper/face 20",
+        "carbon_arch_asa_optb_upper/face 32",
+        "carbon_arch_asa_optb_upper/face 68",
+        "carbon_arch_asa_optb_upper/f:build_optb_upper_arch_in_frame.fixer.4",
+        "carbon_arch_asa_optb_upper/f:build_optb_upper_arch_in_frame.fixer.5",
+        "carbon_arch_asa_optb_upper/f:build_optb_upper_arch_in_frame.fixer.7",
+        "carbon_arch_asa_optb_upper/f:build_optb_upper_arch_in_frame.fixer.10"
+      ],
+      "type": "force",
+      "vector_N": [
+        -187.12,
+        0.0,
+        -59.0
+      ]
+    },
+    {
+      "type": "gravity",
+      "vector_g": [
+        -0.953717,
+        0.0,
+        -0.300706
+      ]
+    }
+  ],
+  "mesh": {
+    "size_mm": 10.5
+  },
+  "margin": 2.0
+}

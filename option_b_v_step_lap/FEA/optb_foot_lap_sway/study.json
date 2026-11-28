@@ -1,0 +1,51 @@
+{
+  "fixtures": [
+    {
+      "faces": [
+        "carbon_arch_asa_optb_foot_left/face 15",
+        "carbon_arch_asa_optb_foot_left/face 16",
+        "carbon_arch_asa_optb_foot_left/face 28",
+        "carbon_arch_asa_optb_foot_left/face 29"
+      ],
+      "type": "fixed"
+    }
+  ],
+  "loads": [
+    {
+      "faces": [
+        "carbon_arch_asa_optb_foot_left/face 20",
+        "carbon_arch_asa_optb_foot_left/face 21",
+        "carbon_arch_asa_optb_foot_left/face 23",
+        "carbon_arch_asa_optb_foot_left/face 24",
+        "carbon_arch_asa_optb_foot_left/face 32",
+        "carbon_arch_asa_optb_foot_left/face 33",
+        "carbon_arch_asa_optb_foot_left/face 35",
+        "carbon_arch_asa_optb_foot_left/face 36",
+        "carbon_arch_asa_optb_foot_left/face 43",
+        "carbon_arch_asa_optb_foot_left/face 48",
+        "carbon_arch_asa_optb_foot_left/face 13",
+        "carbon_arch_asa_optb_foot_left/face 14",
+        "carbon_arch_asa_optb_foot_left/face 30",
+        "carbon_arch_asa_optb_foot_left/face 31"
+      ],
+      "type": "force",
+      "vector_N": [
+        -115.0,
+        31.0,
+        25.0
+      ]
+    },
+    {
+      "type": "gravity",
+      "vector_g": [
+        -0.95,
+        0.0,
+        -0.3
+      ]
+    }
+  ],
+  "mesh": {
+    "size_mm": 6.5
+  },
+  "margin": 2.0
+}

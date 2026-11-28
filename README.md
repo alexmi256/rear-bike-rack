@@ -20,6 +20,7 @@ This workspace is organized around the **latest active build**: the **6-Piece Mo
 | **[FEA/](./FEA/)** | CalculiX 2.23 linear static FEA study definitions (`study.json`), solver outputs (`result.json`, `.vtu`, `.glb`), and contour plots for the modular rack and bolted joint |
 | **[src/](./src/)** | Parametric `build123d` Python CAD source files (`carbon_arch_asa_modular.py`, `carbon_arch_asa_modular_feet.py`, `carbon_arch_tpu_bumper.py`, `carbon_top_stay_asa_strong.py`, `carbon_rack_assembly_asa_modular.py`, `exports.py`) |
 | **[checks/](./checks/)** | Automated geometry, clearance (`0.000 mm³` interference), bed-fit, and swappable-foot verification scripts (`verify_modular.py`) |
+| **[option_b_v_step_lap/](./option_b_v_step_lap/)** | Complete **Smooth Option B** alternative kit (flush `13.9 mm` Dual-V-Key lap arch with & without pannier mounts, Standard `418 mm` & Tall `+20 mm` `438 mm` feet, OEM-style `18.7 × 33.9 × 60 mm` slip-on `95A TPU` bumper sleeve, 5 CalculiX 2.23 FEA studies, and **[OPTION_A_VS_OPTION_B_COMPARISON.md](./option_b_v_step_lap/OPTION_A_VS_OPTION_B_COMPARISON.md)**) |
 | **[archive/](./archive/)** | Archived earlier iterations (`v1_oem_1to1_replica/`, `v2_one_piece_asa_strong/`, and `CAD_EVOLUTION_HISTORY_V1_TO_V3.md`) |
 
 ---
