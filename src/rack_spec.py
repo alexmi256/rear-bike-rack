@@ -1,4 +1,4 @@
-"""Shared geometric specifications reverse-engineered from Tailfin Carbon Rack schematics.
+"""Shared geometric specifications reverse-engineered from Highend Carbon Pannier Rack Carbon Rack schematics.
 
 All schematic views (front, side, top, cargo-spec) share an exact scale of 4.8923 px/mm:
 - Top stay + arch pivot outer width: 90.0 mm (74.0 mm arch boss span + 2 x 8.0 mm stay lugs)

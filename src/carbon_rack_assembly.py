@@ -1,4 +1,4 @@
-"""Assembled 2-piece Tailfin Carbon Pannier Rack (Bottom Arch + Top Wishbone Stay).
+"""Assembled 2-piece Highend Carbon Pannier Rack Carbon Pannier Rack (Bottom Arch + Top Wishbone Stay).
 
 Places `carbon_arch` at its 17.5-deg forward rake and mates `carbon_top_stay` onto the
 74 mm / 90 mm top pivot bosses with a RevoluteJoint (`arch_pivot`) so seatpost height

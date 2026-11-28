@@ -1,6 +1,6 @@
 """Smooth Option B — OEM-Style Tapered Slip-On `95A TPU` Bumper Sleeve (`carbon_arch_tpu_bumper_optb.py`).
 
-Modeled after the sleek contoured Tailfin OEM lower-leg rub bumper (`~60 mm` tall, gently tapered
+Modeled after the sleek contoured Highend Carbon Pannier Rack OEM lower-leg rub bumper (`~60 mm` tall, gently tapered
 to follow the smooth carbon arch leg with stealth beveled top & bottom rims), adapted as a closed
 360-deg slip-on `95A TPU` jacket for Smooth Option B:
 - Slides effortlessly up from the narrower `13.4 x 22.6 mm` dropout shoe (`27.6 mm` bottom bore!)

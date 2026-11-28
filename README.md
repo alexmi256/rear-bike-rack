@@ -1,4 +1,4 @@
-# Tailfin-Compatible Modular ASA + 95A TPU Pannier Rack
+# Lightweight Modular Bike Pannier Rack
 
 ## Foreword
 

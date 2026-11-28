@@ -21,7 +21,7 @@ Both options share the **exact same** arch crown, pannier cross-tubes, `U_SPLIT 
 > [!TIP]
 > **Choosing Between Option A and Smooth Option B**:
 > - **Option A (Top-Level Active Build)**: Best for heavy gravel/bikepacking (`15–18 kg` paved / `12–14 kg` rough gravel) and maximum fail-safe durability via its `360°` enclosed double-shear socket and longer `M5 × 8 mm` inserts.
-> - **Smooth Option B (`option_b_v_step_lap/`)**: Best for an authentic **OEM-sleek Tailfin carbon-arch look** (`18.7 mm` tapered bumper width, `~50 g` lighter, `12–15 kg` paved-road / `8–10 kg` light-gravel working payload with **Vibra-Tite VC-3** dry-film threadlocker on the `M5 × 12 mm` lap bolts).
+> - **Smooth Option B (`option_b_v_step_lap/`)**: Best for an authentic **OEM-sleek Highend Carbon Pannier Rack carbon-arch look** (`18.7 mm` tapered bumper width, `~50 g` lighter, `12–15 kg` paved-road / `8–10 kg` light-gravel working payload with **Vibra-Tite VC-3** dry-film threadlocker on the `M5 × 12 mm` lap bolts).
 
 ---
 
@@ -39,7 +39,7 @@ Both options share the **exact same** arch crown, pannier cross-tubes, `U_SPLIT 
 
 ### 2.2 OEM-Style Tapered Slip-On `95A TPU` Bumper Sleeve (`carbon_arch_tpu_bumper_optb`)
 
-Modeled after the contoured low-profile Tailfin OEM bumper (`60.0 mm` tall, stealth-beveled top & bottom rims, thicker `2.8 mm` outer pannier rub pad, `1.9 mm` sleek side/inner walls), closed `360°` so it slips straight up from the bottom of the foot onto the leg's natural `30.3 → 27.3 mm` taper with **zero 3M adhesive tape and zero ASA collars**:
+Modeled after the contoured low-profile Highend Carbon Pannier Rack OEM bumper (`60.0 mm` tall, stealth-beveled top & bottom rims, thicker `2.8 mm` outer pannier rub pad, `1.9 mm` sleek side/inner walls), closed `360°` so it slips straight up from the bottom of the foot onto the leg's natural `30.3 → 27.3 mm` taper with **zero 3M adhesive tape and zero ASA collars**:
 - **Universal Left & Right Fit** (`det = +1` symmetry — print `2×` of one file standing vertically on `Z = 0`, wider top end down).
 - **Verified `cad model dfm` (`TPU_SHORE_95A`, `0.4 mm` nozzle)**: **`0` errors, `0` warnings**, **`0 mm²` overhangs under `45°`**, **`~0 mm³` support**, **`1.20 mm` min wall** (`p05 = 1.42 mm`, median `1.78 mm`), volume **`9,730 mm³`** (`~11.7 g` each).
 

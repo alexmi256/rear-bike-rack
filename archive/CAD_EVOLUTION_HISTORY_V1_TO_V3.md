@@ -290,7 +290,7 @@ To ensure differences reflect **only** geometry and not mesh discretization, `me
 
 ## 7. Modular Split-at-Bumper ASA + Removable `95A TPU` Bumper Variant (`*_asa_modular_*` + `carbon_arch_tpu_bumper`)
 
-Optimized for a **`354 × 370 mm` printer bed** and modelled after the real OEM Tailfin product (where the lower leg bumpers are removable elastomer rub-guards rather than rigid arch plastic), this **6-piece modular system** splits `carbon_arch_asa_strong` right at the authentic OEM lower pannier hook zone (`u = -225.0 mm`):
+Optimized for a **`354 × 370 mm` printer bed** and modelled after the real OEM Highend Carbon Pannier Rack product (where the lower leg bumpers are removable elastomer rub-guards rather than rigid arch plastic), this **6-piece modular system** splits `carbon_arch_asa_strong` right at the authentic OEM lower pannier hook zone (`u = -225.0 mm`):
 - **All 3 ASA arch pieces** — Upper Arch (`276.7 × 190.2 × 80.0 mm`) + Left & Right Swappable Feet (`193.9 × 36.2 × 33.8 mm` standard; `173.9 mm` short; `213.9 mm` tall) — **fit flat together on a single `354 × 370 mm` build plate** (even the `372.5 × 90 mm` A-Truss Top Stay fits diagonally at `35°` on `354 × 370 mm`!).
 - **Two Universal `95A TPU` Snap-On Bumper Sleeves (`31.4 × 37.8 × 58.0 mm`, `~20 g` each)** print **standing vertically on `Z = 0`** with **`0.0 mm²` overhangs under `45°` and `0 mm³` supports**, then slide up from the bottom of each foot and **snap into a `48.0 mm` recessed belt (`s = -4.0 .. +44.0 mm`) across both ASA halves**.
 

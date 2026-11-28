@@ -1,6 +1,6 @@
 # Modular Split-at-Bumper ASA + 95A TPU Pannier Rack — Engineering, CAD & Build Guide
 
-This standalone manual documents the **latest active build** of the Tailfin-compatible direct-mount rear pannier rack: the **6-Piece Modular Split-at-Bumper Reinforced ASA + Universal `95A TPU` Bumper Sleeve System** (`carbon_rack_assembly_asa_modular`).
+This standalone manual documents the **latest active build** of the Highend Carbon Pannier Rack-compatible direct-mount rear pannier rack: the **6-Piece Modular Split-at-Bumper Reinforced ASA + Universal `95A TPU` Bumper Sleeve System** (`carbon_rack_assembly_asa_modular`).
 
 > [!NOTE]
 > Earlier design iterations (`v1` `1:1` OEM carbon-geometry replica and `v2` 1-piece reinforced ASA arch) have been archived in [`./archive/`](./archive/) so the root workspace, [`./3MF/`](./3MF/), [`./STL/`](./STL/), [`./STEP/`](./STEP/), [`./GLB/`](./GLB/), and [`./FEA/`](./FEA/) directories contain only files pertaining to this active modular build.
@@ -43,7 +43,7 @@ By splitting the reinforced ASA arch at the **authentic OEM lower pannier rub-gu
 ![Sheet 1 — Assembled Modular Rack Global Datums](docs/modular_images/mod_blueprint_1_assembled_datums.png)
 
 ### Global Assembled Reference Coordinates (`src/rack_spec.py`)
-All mounting interfaces preserve `100%` drop-in compatibility with Tailfin direct-mount hardware and standard pannier hooks:
+All mounting interfaces preserve `100%` drop-in compatibility with Highend Carbon Pannier Rack direct-mount hardware and standard pannier hooks:
 - **Arch Rake Angle (`ARCH_RAKE_DEG`):** `17.5°` tilted forward from vertical (`cos 17.5° = 0.9537`, `sin 17.5° = 0.3007`).
 - **Crown-to-Dropout Span (Standard `0 mm` Feet):** `418.0 mm` along the raked arch plane (`u = +11.4 mm` crown apex down to `u = -406.6 mm` lower M5 dropout eyelet; `398.5 mm` vertical height above lower dropout center).
 - **Direct-Mount Inner Dropout Spacing (`DROPOUT_INNER_SPAN`):** `184.0 mm` (`Y = ±92.00 mm` flat inner faces; `210.8 mm` outer span across the `13.4 × 22.6 mm` sculpted `R2.6 mm` perimeter-filleted dropout shoes—providing a smooth C2 transition from the aero leg shaft with `17.4 mm`-wide flat clamping faces for `Ø15 mm` DIN 9021 stainless fender washers).
@@ -63,7 +63,7 @@ All mounting interfaces preserve `100%` drop-in compatibility with Tailfin direc
 | Variant | `foot_length_offset_mm` | Printable Foot Length | Assembled Arch Span (`u`) | Vertical Drop (`Z`) | Target Bike / Tire Clearance |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Short (`-20 mm`)** | `-20.0 mm` | `174.2 mm` | `398.0 mm` | `379.6 mm` | `650b` / Small road frames (`700×28–32c` tight geometry) |
-| **Standard (`0 mm`)** | `0.0 mm` | `194.2 mm` | `418.0 mm` | `398.5 mm` | OEM Tailfin Carbon baseline (`700×35–45c` road & gravel) |
+| **Standard (`0 mm`)** | `0.0 mm` | `194.2 mm` | `418.0 mm` | `398.5 mm` | OEM Highend Carbon Pannier Rack Carbon baseline (`700×35–45c` road & gravel) |
 | **Tall (`+20 mm`)** | `+20.0 mm` | `214.2 mm` | `438.0 mm` | `417.7 mm` | `29er` MTB / Bikepacking (`29×2.2–2.4"` high clearance) |
 
 *(Any custom intermediate offset from `-35 mm` to `+45 mm` can also be generated directly by adjusting `FOOT_LENGTH_OFFSET` in [`src/carbon_arch_asa_modular_feet.py`](./src/carbon_arch_asa_modular_feet.py) while keeping `DROPOUT_INNER_SPAN = 184.0 mm` constant.)*
