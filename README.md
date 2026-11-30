@@ -30,13 +30,13 @@ At this point there is also no way to connect the seat stay part to the bike sea
 
 - [x] Fix the odd "spikes" around the pannier mounts
 
-- [ ] Measure my bike for actual dropout dimensions
+- [x] Measure my bike for actual dropout dimensions
 
 - [ ] Make the short (`-20 mm`) legs variant for the standard smooth arch
 
 - [ ] Print partial seatstay and partial arch in PLA to test hinge/joint connection
 
-- [ ] Test out variation that smoothes/fillets the pannier mounts, there is no need for their harsh angular design as is.
+- [x] Test out variation that smoothes/fillets the pannier mounts, there is no need for their harsh angular design as is.
 
 ## Workspace
 

@@ -217,6 +217,274 @@ def optb_vkey_cutter_pts(keep_outer: bool, clearance_mm: float = OPTB_CLEARANCE)
     return seam + [(22.0, 22.0), (22.0, -22.0)]
 
 
+def _spine_info_at_x(spine_edge: bd.Spline, pts_half: list, x_target: float):
+    """Return `(pos, (tx, ty), (nx, ny), th, ch)` on the `+Y` leg at spine coordinate `X == x_target`."""
+    lo, hi = 0.5, 0.90
+    for _ in range(42):
+        mid = 0.5 * (lo + hi)
+        if spine_edge.position_at(mid).X > x_target:
+            lo = mid
+        else:
+            hi = mid
+    frac = 0.5 * (lo + hi)
+    p = spine_edge.position_at(frac)
+    t = spine_edge.tangent_at(frac)
+    th, ch = _interp_smooth_th_ch(pts_half, p.X)
+    mag = math.hypot(t.X, t.Y)
+    tx, ty = t.X / mag, t.Y / mag
+    nx, ny = ty, -tx  # Outward normal (+X, +Y) on +Y leg
+    return p, (tx, ty), (nx, ny), th, ch
+
+
+def _build_revolved_pivot_bar(half_boss: float) -> bd.Part:
+    """Build the precision revolved `Ø16.0 -> Ø21.2 -> Ø16.0` top wishbone pivot barrel."""
+    r_boss_outer, r_boss_root, y_step_out, y_root_in, c_tip = 8.0, 10.6, 33.2, 20.0, 0.6
+    boss_pts = [
+        (0.0, -half_boss),
+        (r_boss_outer - c_tip, -half_boss),
+        (r_boss_outer, -half_boss + c_tip),
+        (r_boss_outer, -y_step_out),
+        (r_boss_root, -y_root_in),
+        (r_boss_root, y_root_in),
+        (r_boss_outer, y_step_out),
+        (r_boss_outer, half_boss - c_tip),
+        (r_boss_outer - c_tip, half_boss),
+        (0.0, half_boss),
+    ]
+    boss_prof = bd.make_face(bd.Plane.XY * bd.Polyline(boss_pts, close=True))
+    for bx, by, br in [
+        (r_boss_outer, -y_step_out, 2.5),
+        (r_boss_root, -y_root_in, 2.0),
+        (r_boss_root, y_root_in, 2.0),
+        (r_boss_outer, y_step_out, 2.5),
+    ]:
+        vm = min(boss_prof.vertices(), key=lambda v: (v.X - bx) ** 2 + (v.Y - by) ** 2)
+        if (vm.X - bx) ** 2 + (vm.Y - by) ** 2 < 0.5:
+            boss_prof = bd.fillet(vm, radius=br)
+    return bd.revolve(boss_prof, bd.Axis.Y)
+
+
+def _build_pivot_gusset_pos(spine_edge: bd.Spline, pts_half: list, half_boss: float) -> bd.Part:
+    """Build a sculpted, organic concave lower gusset (`X <= 0`, `+Y` side) that completely fills
+    the underside air gap beneath the overhanging top pivot cylinder and blends smoothly into the
+    curving arch shoulder, while leaving the upper half (`X > 0`) and the crisp round `Ø16.0 mm`
+    stay mating shoulder (`|Y| = half_boss`) completely untouched.
+    """
+    def outer_y_and_spine(x_target: float) -> tuple[float, float, float, float]:
+        lo, hi = 0.5, 0.85
+        for _ in range(42):
+            mid = 0.5 * (lo + hi)
+            p = spine_edge.position_at(mid)
+            t = spine_edge.tangent_at(mid)
+            th, _ = _interp_smooth_th_ch(pts_half, p.X)
+            mag = math.hypot(t.X, t.Y)
+            if p.X + 0.5 * th * (t.Y / mag) > x_target:
+                lo = mid
+            else:
+                hi = mid
+        frac = 0.5 * (lo + hi)
+        p = spine_edge.position_at(frac)
+        t = spine_edge.tangent_at(frac)
+        th, ch = _interp_smooth_th_ch(pts_half, p.X)
+        mag = math.hypot(t.X, t.Y)
+        ny = -t.X / mag
+        return p.Y + 0.5 * th * ny, p.Y, th, ch
+
+    # Outer Y silhouette stays just behind the 0.6 mm tip chamfer near the pivot (`Y <= 36.0 mm`)
+    # so the round Ø16.0 stay mating pad stays 100% clear across -10..+45 deg, then sweeps
+    # organically into the arch outer wall below the stay lug.
+    y_out_scale = half_boss / 37.0
+    y_out_ctrl = [
+        (0.0,   36.2 * y_out_scale),
+        (-3.5,  36.3 * y_out_scale),
+        (-7.5,  36.2 * y_out_scale),
+        (-11.5, 36.1 * y_out_scale),
+        (-15.5, 36.8 * y_out_scale),
+        (-19.5, 38.2 * y_out_scale),
+        (-23.5, 39.9 * y_out_scale),
+        (-27.0, 41.3 * y_out_scale),
+    ]
+    y_out_curve = bd.Spline([(x, y, 0.0) for x, y in y_out_ctrl])
+
+    def eval_y_out(xv: float) -> float:
+        lo, hi = 0.0, 1.0
+        for _ in range(32):
+            mid = 0.5 * (lo + hi)
+            if y_out_curve.position_at(mid).X > xv:
+                lo = mid
+            else:
+                hi = mid
+        return y_out_curve.position_at(0.5 * (lo + hi)).Y
+
+    x_stations = [-1.0, -3.5, -6.5, -10.0, -14.0, -18.0, -22.5, -27.0]
+    faces = []
+    for xv in x_stations:
+        _, y_sp, _, _ = outer_y_and_spine(min(xv, -2.0))
+        y_out = eval_y_out(xv)
+        y_in = max(14.0, y_sp - 1.5) if xv < -6.0 else 14.0
+        if y_in > y_out - 6.0:
+            y_in = y_out - 6.0
+
+        t = min(1.0, max(0.0, (-xv - 1.0) / 26.0))
+        s = t * t * (3.0 - 2.0 * t)
+        z_out = 7.0 + 4.8 * (t**1.25)
+        z_in = 9.2 + 5.4 * s
+
+        r_nose = min(z_out * 0.65, 0.35 * (y_out - y_in))
+        y_n = y_out - r_nose
+        p_out_top = (y_n, z_out)
+        p_out_mid = (y_out, 0.0)
+        p_out_bot = (y_n, -z_out)
+        p_in_top = (y_in, z_in)
+        p_in_bot = (y_in, -z_in)
+
+        y_mid = 0.5 * (y_in + y_n)
+        z_mid = 0.45 * z_in + 0.55 * z_out
+
+        e_nose = bd.ThreePointArc(p_out_bot, p_out_mid, p_out_top)
+        e_top = bd.Spline([p_out_top, (y_mid, z_mid), p_in_top], tangents=[(-1.0, 0.0), (-1.0, 0.0)])
+        e_in = bd.Edge.make_line(p_in_top, p_in_bot)
+        e_bot = bd.Spline([p_in_bot, (y_mid, -z_mid), p_out_bot], tangents=[(1.0, 0.0), (1.0, 0.0)])
+
+        pl = bd.Plane(origin=(xv, 0.0, 0.0), x_dir=(0.0, 1.0, 0.0), z_dir=(1.0, 0.0, 0.0))
+        faces.append(pl * bd.Face(bd.Wire([e_nose, e_top, e_in, e_bot])))
+
+    return bd.loft(faces, ruled=False)
+
+
+def _build_unified_pannier_boss_pos(
+    spine_edge: bd.Spline,
+    pts_half: list,
+    y_pan: float,
+    pannier_tube_dia: float,
+) -> bd.Part:
+    """Build ONE unified `+Y` pannier mount boss with organic aerodynamic upper & lower blends:
+    - Outer clamping stubs (`|Z| = 19.2..40.0 mm`): exact revolved `Ø21.6 -> Ø16.0 mm` profile with
+      `51.3-deg` self-supporting taper and `R2.8 / R2.0 mm` fillets (100% standard pannier fit).
+    - Central sleeve (`|Z| <= 19.2 mm`): smooth `Z`-lofted aerodynamic fairing sweeping tangentially
+      from the `Ø21.6 mm` sleeve into the arch leg on BOTH upper (`+X`) and lower (`-X`) sides,
+      using a continuous smooth dome taper in `Z` so there are zero harsh lines or shoulder ridges.
+    """
+    u_pan = spec.PANNIER_U
+    half_len_pan = spec.PANNIER_LEN / 2.0
+    r_end = pannier_tube_dia / 2.0
+    r_slv = max(r_end + 2.8, 10.8)
+    half_slv = 21.5
+    step_dz = 1.25 * (r_slv - r_end)
+    chamf_end = 0.8
+    z_join = 19.2
+
+    def make_end_stub(sign_z: float) -> bd.Part:
+        pts = [
+            (0.0, z_join - 1.0),
+            (r_slv - 2.0, z_join - 1.0),
+            (r_slv - 2.0, z_join),
+            (r_slv, z_join),
+            (r_slv, half_slv),
+            (r_end, half_slv + step_dz),
+            (r_end, half_len_pan - chamf_end),
+            (r_end - chamf_end, half_len_pan),
+            (0.0, half_len_pan),
+        ]
+        if sign_z < 0:
+            pts = [(x, -z) for x, z in reversed(pts)]
+        f = bd.make_face(bd.Plane.XZ * bd.Polyline(pts, close=True))
+        for fx, fz, fr in [
+            (r_slv, sign_z * half_slv, 2.0),
+            (r_end, sign_z * (half_slv + step_dz), 2.8),
+        ]:
+            vm = min(f.vertices(), key=lambda v: (v.X - fx) ** 2 + (v.Z - fz) ** 2)
+            if (vm.X - fx) ** 2 + (vm.Z - fz) ** 2 < 0.5:
+                f = bd.fillet(vm, radius=fr)
+        return bd.Pos(u_pan, y_pan, 0.0) * bd.revolve(f, bd.Axis.Z)
+
+    def arch_pts_at_x_z(x_val: float, z_abs: float):
+        p, (tx, ty), (nx, ny), th, ch = _spine_info_at_x(spine_edge, pts_half, x_val)
+        r_aero = 0.42 * th
+        z_flat = ch / 2.0 - r_aero
+        if z_abs <= z_flat:
+            inset = 0.0
+        elif z_abs < ch / 2.0 - 0.15:
+            dz = z_abs - z_flat
+            inset = r_aero - math.sqrt(max(0.0, r_aero * r_aero - dz * dz))
+        else:
+            inset = r_aero
+        eff_out = max(0.0, 0.5 * th - inset - 1.5)
+        p_out = (p.X + eff_out * nx, p.Y + eff_out * ny)
+        p_in = (p.X + (eff_out - 5.0) * nx, p.Y + (eff_out - 5.0) * ny)
+        return p_out, p_in, (tx, ty)
+
+    def cyl_pt(phi: float) -> tuple[float, float]:
+        return (u_pan + r_slv * math.sin(phi), y_pan + r_slv * math.cos(phi))
+
+    def cyl_tan_dec(phi: float) -> bd.Vector:
+        return bd.Vector(-math.cos(phi), math.sin(phi), 0.0).normalized()
+
+    phi_up = math.radians(32.0)
+    phi_dn = math.radians(-34.0)
+    phi_in_dn = math.radians(-135.0)
+    phi_in_up = math.radians(145.0)
+
+    c_up = cyl_pt(phi_up)
+    c_out = cyl_pt(0.0)
+    c_dn = cyl_pt(phi_dn)
+    c_in_dn = cyl_pt(phi_in_dn)
+    c_in = cyl_pt(math.pi)
+    c_in_up = cyl_pt(phi_in_up)
+
+    # Keep upper anchor inside the arch outer skin (matching the lower side!) so the upper fairing
+    # tapers as a single smooth convex dome in side view with zero pinch/horn dips!
+    phi_up_o = math.radians(104.0)
+    c_up_o = cyl_pt(phi_up_o)
+    c_up_i = cyl_pt(math.radians(124.0))
+    c_dn_o = cyl_pt(math.radians(-80.0))
+    c_dn_i = cyl_pt(math.radians(-110.0))
+    c_up_q = cyl_pt(math.radians(68.0))
+    c_dn_q = cyl_pt(math.radians(-57.0))
+
+    def lerp2(a: tuple[float, float], b: tuple[float, float], s: float) -> tuple[float, float]:
+        return (a[0] + s * (b[0] - a[0]), a[1] + s * (b[1] - a[1]))
+
+    def make_central_xy_face(z_val: float) -> bd.Face:
+        z_abs = abs(z_val)
+        u_z = min(1.0, z_abs / z_join)
+        s_z = (1.0 - u_z * u_z) ** 1.5
+
+        a_up_o, a_up_i, t_up_arch = arch_pts_at_x_z(-37.5, z_abs)
+        a_dn_o, a_dn_i, t_dn_arch = arch_pts_at_x_z(-87.5, z_abs)
+
+        p_up_o = lerp2(c_up_o, a_up_o, s_z)
+        p_up_i = lerp2(c_up_i, a_up_i, s_z)
+        p_dn_o = lerp2(c_dn_o, a_dn_o, s_z)
+        p_dn_i = lerp2(c_dn_i, a_dn_i, s_z)
+
+        m_up = (0.5 * (a_up_o[0] + c_up[0]), 0.5 * (a_up_o[1] + c_up[1]) - 1.3)
+        m_dn = (0.5 * (a_dn_o[0] + c_dn[0]), 0.5 * (a_dn_o[1] + c_dn[1]) - 1.3)
+        p_up_q = lerp2(c_up_q, m_up, s_z)
+        p_dn_q = lerp2(c_dn_q, m_dn, s_z)
+
+        td_circ = cyl_tan_dec(math.radians(-80.0))
+        td_arch = bd.Vector(t_dn_arch[0], t_dn_arch[1], 0.0).normalized()
+        t_dn_o = (td_circ * (1.0 - s_z) + td_arch * s_z).normalized()
+
+        tu_circ = cyl_tan_dec(phi_up_o)
+        tu_arch = bd.Vector(t_up_arch[0], t_up_arch[1], 0.0).normalized()
+        t_up_o = (tu_circ * (1.0 - s_z) + tu_arch * s_z).normalized()
+
+        e_outer = bd.ThreePointArc(c_up, c_out, c_dn)
+        e_dn_out = bd.Spline([c_dn, p_dn_q, p_dn_o], tangents=[cyl_tan_dec(phi_dn), t_dn_o])
+        e_dn_cap = bd.Spline([p_dn_o, p_dn_i, c_in_dn])
+        e_inner = bd.ThreePointArc(c_in_dn, c_in, c_in_up)
+        e_up_cap = bd.Spline([c_in_up, p_up_i, p_up_o])
+        e_up_out = bd.Spline([p_up_o, p_up_q, c_up], tangents=[t_up_o, cyl_tan_dec(phi_up)])
+
+        return bd.Plane.XY.offset(z_val) * bd.Face(bd.Wire([e_outer, e_dn_out, e_dn_cap, e_inner, e_up_cap, e_up_out]))
+
+    z_stations = [-z_join, -17.4, -15.0, -12.0, -8.5, -4.5, 0.0, 4.5, 8.5, 12.0, 15.0, 17.4, z_join]
+    center_loft = bd.loft([make_central_xy_face(zv) for zv in z_stations], ruled=False)
+    return center_loft + make_end_stub(+1.0) + make_end_stub(-1.0)
+
+
 @memo
 def build_optb_upper_arch_in_frame(
     with_pannier_mounts: bool = True,
@@ -243,7 +511,7 @@ def build_optb_upper_arch_in_frame(
     leg_cut_pos = vkey_cut_pos + end_trim_pos
     u_arch = u_arch - leg_cut_pos - bd.mirror(leg_cut_pos, about=bd.Plane.XZ)
 
-    # 2. Reinforced Pannier Cross-Tubes (100% identical to Option A)
+    # 2. Reinforced Pannier Cross-Tubes with Organic Aerodynamic Upper/Lower Blends
     sy_pan = 1.0 if abs(dropout_inner_span - 184.0) < 1e-6 else (
         1.0 + (half_drop / 92.0 - 1.0) * ((-spec.PANNIER_U - 20.0) / 364.0)
     )
@@ -252,64 +520,14 @@ def build_optb_upper_arch_in_frame(
 
     side_pos = None
     if with_pannier_mounts:
-        r_end = pannier_tube_dia / 2.0
-        r_slv = max(r_end + 2.8, 10.8)
-        half_slv = 21.5
-        step_dz = 1.25 * (r_slv - r_end)
-        chamf_end = 0.8
-        pts_tube = [
-            (0.0, -half_len_pan),
-            (r_end - chamf_end, -half_len_pan),
-            (r_end, -half_len_pan + chamf_end),
-            (r_end, -half_slv - step_dz),
-            (r_slv, -half_slv),
-            (r_slv, half_slv),
-            (r_end, half_slv + step_dz),
-            (r_end, half_len_pan - chamf_end),
-            (r_end - chamf_end, half_len_pan),
-            (0.0, half_len_pan),
-        ]
-        tube_face = bd.make_face(bd.Plane.XZ * bd.Polyline(pts_tube, close=True))
-        for fx, fz, fr in [
-            (r_end, -half_slv - step_dz, 2.8),
-            (r_slv, -half_slv, 2.0),
-            (r_slv, half_slv, 2.0),
-            (r_end, half_slv + step_dz, 2.8),
-        ]:
-            vm = min(tube_face.vertices(), key=lambda v: (v.X - fx) ** 2 + (v.Z - fz) ** 2)
-            if (vm.X - fx) ** 2 + (vm.Z - fz) ** 2 < 0.5:
-                tube_face = bd.fillet(vm, radius=fr)
-        boss_solid = bd.Pos(spec.PANNIER_U, y_pan, 0.0) * bd.revolve(tube_face, bd.Axis.Z)
-        side_pos = boss_solid
+        side_pos = _build_unified_pannier_boss_pos(spine_edge, pts_half, y_pan, pannier_tube_dia)
 
-    # 3. Reinforced Ø16.0 mm Top Pivot Bosses (100% identical to Option A)
+    # 3. Reinforced Ø16.0 mm Top Pivot Bosses with Organic Lower-Side Gusset Blend
     half_boss = spec.ARCH_BOSS_SPAN / 2.0
-    r_boss_outer, r_boss_root, y_step_out, y_root_in, c_tip = 8.0, 10.6, 33.2, 20.0, 0.6
-    boss_pts = [
-        (0.0, -half_boss),
-        (r_boss_outer - c_tip, -half_boss),
-        (r_boss_outer, -half_boss + c_tip),
-        (r_boss_outer, -y_step_out),
-        (r_boss_root, -y_root_in),
-        (r_boss_root, y_root_in),
-        (r_boss_outer, y_step_out),
-        (r_boss_outer, half_boss - c_tip),
-        (r_boss_outer - c_tip, half_boss),
-        (0.0, half_boss),
-    ]
-    boss_prof = bd.make_face(bd.Plane.XY * bd.Polyline(boss_pts, close=True))
-    for bx, by, br in [
-        (r_boss_outer, -y_step_out, 2.5),
-        (r_boss_root, -y_root_in, 2.0),
-        (r_boss_root, y_root_in, 2.0),
-        (r_boss_outer, y_step_out, 2.5),
-    ]:
-        vm = min(boss_prof.vertices(), key=lambda v: (v.X - bx) ** 2 + (v.Y - by) ** 2)
-        if (vm.X - bx) ** 2 + (vm.Y - by) ** 2 < 0.5:
-            boss_prof = bd.fillet(vm, radius=br)
-    pivot_bar = bd.revolve(boss_prof, bd.Axis.Y)
+    pivot_bar = _build_revolved_pivot_bar(half_boss)
+    piv_gusset_pos = _build_pivot_gusset_pos(spine_edge, pts_half, half_boss)
 
-    arch = u_arch + pivot_bar
+    arch = u_arch + pivot_bar + piv_gusset_pos + bd.mirror(piv_gusset_pos, about=bd.Plane.XZ)
     if side_pos is not None:
         arch = arch + side_pos + bd.mirror(side_pos, about=bd.Plane.XZ)
 
