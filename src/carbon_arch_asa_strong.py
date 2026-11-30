@@ -7,7 +7,7 @@ keeping every bike-frame and pannier mounting datum 100% drop-in compatible:
 2. Outward-thickened lower leg & dropout foot taper (13.0 x 22.0 mm at foot vs 10.5 x 18.0 mm,
    growing strictly outward so the 184.0 mm inner frame dropout spacing stays untouched).
 3. R2.8 mm tangent concave root fillets + 51.3-deg self-supporting taper on the Ø21.6 -> Ø16.0 mm
-   pannier cross-tubes + wider leg fairing (cuts Z-layer stress concentration with 0 print supports).
+   pannier cross-tubes (cuts Z-layer stress concentration with 0 print supports).
 4. Flush Ø16.0 mm top wishbone bosses (4.8 mm wall around Ø6.4 mm M5 heatset inserts) with
    R2.5 mm concave root fillets into the tapered crown collar.
 
@@ -140,7 +140,7 @@ def build_carbon_arch_asa_strong_in_frame(
     side_pos = foot_box + foot_tip
 
     # 3. Reinforced Pannier Cross-Tubes: Ø21.6 mm central collar + 51.3-deg self-supporting taper
-    #    + R2.8 mm concave root fillets into Ø16.0 mm clamping stubs + wider leg fairing
+    #    + R2.8 mm concave root fillets into Ø16.0 mm clamping stubs
     sy_pan = 1.0 if abs(dropout_inner_span - 184.0) < 1e-6 else (
         1.0 + (half_drop / 92.0 - 1.0) * ((-spec.PANNIER_U - 20.0) / 364.0)
     )
@@ -180,15 +180,7 @@ def build_carbon_arch_asa_strong_in_frame(
                 tube_face = bd.fillet(vm, radius=fr)
 
         boss_solid = bd.Pos(spec.PANNIER_U, y_pan, 0.0) * bd.revolve(tube_face, bd.Axis.Z)
-
-        # Wider structural fairing tucked cleanly inside the cylindrical boss collar at Y = y_pan
-        # (avoids coincident-radius tangency skimming!) and flaring generously into the leg center
-        fairing_plane_out = bd.Plane(origin=(spec.PANNIER_U, y_pan, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
-        fairing_plane_in = bd.Plane(origin=(spec.PANNIER_U, pts_half[4][1] - 1.0, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
-        f_out = (fairing_plane_out * bd.SlotOverall(39.0, 2.0 * r_slv - 1.2, rotation=90)).faces()[0]
-        f_in = (fairing_plane_in * bd.SlotOverall(48.0, 2.0 * r_slv + 3.2, rotation=90)).faces()[0]
-        boss_fairing = bd.loft([f_out, f_in], ruled=True)
-        side_pos = side_pos + boss_solid + boss_fairing
+        side_pos = side_pos + boss_solid
 
         def _spine_at_u_pos(u_target: float):
             lo, hi = 0.5, 1.0

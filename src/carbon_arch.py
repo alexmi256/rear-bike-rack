@@ -180,14 +180,7 @@ def build_carbon_arch_in_frame(
         ]
         tube_face = bd.make_face(bd.Plane.XZ * bd.Polyline(pts_tube, close=True))
         boss_solid = bd.Pos(spec.PANNIER_U, y_pan, 0.0) * bd.revolve(tube_face, bd.Axis.Z)
-
-        # Smooth internal fairing bridging boss sleeve (Y = 55.5) into leg center (Y = 48.2)
-        fairing_plane_out = bd.Plane(origin=(spec.PANNIER_U, y_pan, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
-        fairing_plane_in = bd.Plane(origin=(spec.PANNIER_U, pts_half[4][1], 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
-        f_out = (fairing_plane_out * bd.SlotOverall(spec.PANNIER_SLEEVE_LEN, 2.0 * r_slv, rotation=90)).faces()[0]
-        f_in = (fairing_plane_in * bd.SlotOverall(spec.PANNIER_SLEEVE_LEN, 2.0 * r_slv + 2.0, rotation=90)).faces()[0]
-        boss_fairing = bd.loft([f_out, f_in], ruled=True)
-        side_pos = side_pos + boss_solid + boss_fairing
+        side_pos = side_pos + boss_solid
 
         # Sample spine_edge on the +Y half (frac in [0.5..1.0]) to place the lower bumper sleeve
         # 100% concentrically on the single-piece U-arch!

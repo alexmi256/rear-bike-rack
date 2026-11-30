@@ -298,12 +298,7 @@ def build_modular_upper_arch_in_frame(
                 tube_face = bd.fillet(vm, radius=fr)
 
         boss_solid = bd.Pos(spec.PANNIER_U, y_pan, 0.0) * bd.revolve(tube_face, bd.Axis.Z)
-        fairing_plane_out = bd.Plane(origin=(spec.PANNIER_U, y_pan, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
-        fairing_plane_in = bd.Plane(origin=(spec.PANNIER_U, pts_half[4][1] - 1.0, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
-        f_out = (fairing_plane_out * bd.SlotOverall(39.0, 2.0 * r_slv - 1.2, rotation=90)).faces()[0]
-        f_in = (fairing_plane_in * bd.SlotOverall(48.0, 2.0 * r_slv + 3.2, rotation=90)).faces()[0]
-        boss_fairing = bd.loft([f_out, f_in], ruled=True)
-        side_pos = side_pos + boss_solid + boss_fairing
+        side_pos = side_pos + boss_solid
 
     # Reinforced Ø16.0 mm Top Pivot Bosses with R2.5 root fillets
     half_boss = spec.ARCH_BOSS_SPAN / 2.0
