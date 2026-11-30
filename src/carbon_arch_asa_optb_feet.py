@@ -6,8 +6,9 @@ for BOTH Left (`sign_y = +1.0`) and Right (`sign_y = -1.0`) legs — zero mirror
 zero raised bumper, zero retention collars, zero step bulge:
 - Inner ~7.05 mm half (`x_local = -6.75 .. +0.30 mm`, `s = 0.0 .. 44.3 mm`) with twin protruding
   self-supporting `45-deg` longitudinal V-keys at `Z = +/-6.8 mm` (`x_peak = +1.70 mm`).
-- Captive-Shoulder M5 Short Brass Heatset Insert Bores (`2x Ø6.4 x 5.7 mm` entering from the inner
-  face, stopping at `x = -1.15 mm` behind a `1.45 mm` solid ASA captive internal stop wall).
+- Captive-Shoulder M5 Short Brass Heatset Insert Bores (`2x Ø7.4 x 5.7 mm` for `Ø8.0 mm` OD
+  opposing-helical short inserts, entering from the inner face and stopping at `x = -1.15 mm`
+  behind a `1.45 mm` solid ASA captive internal stop wall with a `0.25 mm` stepped shoulder).
 - Continuous smooth transition directly into the exact same sculpted `13.4 x 22.6 mm` (`R2.6 mm`
   filleted) dropout shoe as Option A so CalculiX FEA isolates ONLY the joint architecture.
 """
@@ -23,7 +24,6 @@ from OCP.ShapeFix import ShapeFix_Shape
 import rack_spec as spec
 from carbon_arch_asa_modular_feet import (
     FOOT_DROPOUT_SPAN,
-    FOOT_INSERT_DIA,
     FOOT_LENGTH_OFFSET,
     FOOT_M5_DIA,
 )
@@ -41,14 +41,15 @@ from carbon_arch_asa_optb import (
     optb_vkey_cutter_pts,
 )
 
-OPTB_SHORT_INSERT_DEPTH = 5.7   # Fits standard M5 x 5.7 mm / M5 x 6 mm short brass heatset inserts
+OPTB_FOOT_INSERT_DIA = model.param("optb_foot_insert_bore_dia", 7.4, min=6.2, max=8.0, unit="mm")
+OPTB_SHORT_INSERT_DEPTH = 5.7   # Fits M5 x 5.7 mm / M5 x 5.8 mm (Ø8.0 mm OD) short opposing-helical inserts
 
 
 @memo
 def build_optb_foot_in_frame(
     sign_y: float = 1.0,
     foot_length_offset_mm: float = 0.0,
-    insert_bore_dia: float = 6.4,
+    insert_bore_dia: float = 7.4,
     insert_bore_depth: float = OPTB_SHORT_INSERT_DEPTH,
     m5_clearance_dia: float = 5.4,
     dropout_inner_span: float = 184.0,
@@ -106,8 +107,9 @@ def build_optb_foot_in_frame(
     vkey_cut_out = bd.extrude(cut_face_out, amount=lap_len + 4.0, dir=pl_lap.z_dir)
     foot = foot - vkey_cut_out
 
-    # 4. Cut 2x Captive-Shoulder M5 Short Brass Heatset Insert Bores from inner face (`x ≈ -6.8 mm`),
-    #    stopping at `x = -1.15 mm` behind a `1.45 mm` solid ASA captive stop wall (`-1.15 .. +0.30 mm`)!
+    # 4. Cut 2x Captive-Shoulder M5 Short Brass Heatset Insert Bores (`Ø7.4 x 5.7 mm` for `Ø8.0 mm`
+    #    OD opposing-helical inserts) from inner face (`x ≈ -6.85 mm`), stopping at `x = -1.15 mm`
+    #    behind a `1.45 mm` solid ASA captive stop wall (`0.25 mm` step -> `1.20 mm` full land)!
     r_m5 = m5_clearance_dia / 2.0
     r_ins = insert_bore_dia / 2.0
     x_in_nom = -6.85
@@ -119,7 +121,7 @@ def build_optb_foot_in_frame(
         (r_ins + 0.5, x_in_nom),
         (r_ins, x_in_nom + 0.5),
         (r_ins, x_ins_end),
-        (r_m5, x_ins_end + max(0.30, r_ins - r_m5)),
+        (r_m5, x_ins_end + 0.25),
         (r_m5, 2.0),
         (0.0, 2.0),
     ]
@@ -150,7 +152,7 @@ def build_optb_foot_in_frame(
 
 def build_optb_foot_pos_y_in_frame(
     foot_length_offset_mm: float = 0.0,
-    insert_bore_dia: float = 6.4,
+    insert_bore_dia: float = 7.4,
     insert_bore_depth: float = OPTB_SHORT_INSERT_DEPTH,
     m5_clearance_dia: float = 5.4,
     dropout_inner_span: float = 184.0,
@@ -169,7 +171,7 @@ def _make_printable_optb_foot(offset_mm: float, sign_y: float, label: str) -> bd
     raw = build_optb_foot_in_frame(
         sign_y=sign_y,
         foot_length_offset_mm=offset_mm,
-        insert_bore_dia=FOOT_INSERT_DIA,
+        insert_bore_dia=OPTB_FOOT_INSERT_DIA,
         insert_bore_depth=OPTB_SHORT_INSERT_DEPTH,
         m5_clearance_dia=FOOT_M5_DIA,
         dropout_inner_span=FOOT_DROPOUT_SPAN,

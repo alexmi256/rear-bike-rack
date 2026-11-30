@@ -18,7 +18,7 @@ This project came about due to the timing of multiple things lineing up just rig
 
 A test print of the smooth arch and feet (formerly **Option B**) has been completed and the Dual-V-Key lap joint fits well, so this smooth design is now the **standard active model** in the workspace (the earlier mortise-and-tenon Option A has been archived in [`./archive/v3_option_a_mortise_tenon/`](./archive/v3_option_a_mortise_tenon/)).
 
-Full structural ASA prints and on-bike load testing have not been completed yet. The goal is to print it in ASA filament (or PETG) and see how it holds up. Assembly needs M5 heatset inserts (`M5 × 5.7 mm` short inserts at the smooth lap joint, `M5 × 8 mm` inserts at the pivot/pannier bosses) and M5 bolts.
+Full structural ASA prints and on-bike load testing have not been completed yet. The goal is to print it in ASA filament (or PETG) and see how it holds up. Assembly needs M5 opposing-helical brass heatset inserts (`M5 × 5.7 mm × Ø8.0 mm` OD short inserts at the smooth lap joint, `M5 × 15 mm × Ø7.0 mm` OD inserts at the pivot/pannier bosses) and M5 bolts.
 
 The simplest build to start with is the smooth arch without pannier mounts (`carbon_arch_asa_optb_upper_no_mounts`).
 

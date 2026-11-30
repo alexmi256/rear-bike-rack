@@ -109,7 +109,7 @@ Do not alter these bike/pannier interface datums unless explicitly requested:
 - **Build plate**: `354 × 370 mm`. Verification scripts assert `< 350 × 366 mm` for individual arch/foot/TPU parts; the top stay (`372.5 × 90.0 mm`) prints flat rotated `35°` diagonally.
 - **No internal supports**: Keep internal roofs/grooves self-supporting (`>= 45°`, e.g. `45°` V-keys, `51.3°` pannier tapers, `0 mm²` overhang warnings on the TPU sleeve).
 - **Universal TPU sleeve**: `carbon_arch_tpu_bumper_optb` must preserve exact `det = +1` rigid-body symmetry so one file prints `2×` and fits both Left and Right legs without mirroring.
-- **M5 hardware**: Clearance holes `Ø5.4 mm`; brass heatset insert bores `Ø6.4 mm` (`9.0 mm` depth on upper arch/panniers; `5.7 mm` short inserts on standard Smooth feet behind a `1.45 mm` captive stop wall, paired with `M5 × 12 mm` lap screws).
+- **M5 hardware**: Clearance holes `Ø5.4 mm`; opposing-helical brass heatset insert bores are `Ø6.4 × 16.5 mm` (+ `3.5 mm` relief) for `M5 × 15 mm` (`Ø7.0 mm` OD) inserts on the active Smooth upper arch pivot/panniers (paired with `M5 × 22–25 mm` pivot bolts), and `Ø7.4 × 5.7 mm` behind a `1.45 mm` captive stop wall (`0.25 mm` stepped shoulder) for `M5 × 5.7 mm` (`Ø8.0 mm` OD) short inserts on active Smooth feet (paired with `M5 × 12 mm` lap screws).
 - **ASA chemical safety**: In any documentation or build instructions, never recommend liquid anaerobic threadlockers (Loctite 242/243/262) on ASA (causes stress cracking); specify plastic-safe dry-film **Vibra-Tite VC-3**.
 - **Materials**: Assign `plastics.asa(process=fdm(layer_height_mm=0.2))` or `plastics.tpu(process=fdm(layer_height_mm=0.2))` via `bd_materials`.
 

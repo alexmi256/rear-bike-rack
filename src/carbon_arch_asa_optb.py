@@ -42,6 +42,7 @@ OPTB_TIP_RELIEF = 0.40          # 0.40 mm axial relief at bottom step so s = 0 s
 OPTB_BOLT_S1 = 12.0             # 1st M5 cross-bolt along lap
 OPTB_BOLT_S2 = 32.0             # 2nd M5 cross-bolt along lap (`20.0 mm` c-c spacing)
 OPTB_SPOTFACE_X = 5.55          # Flat outer spotface floor (`~1.3 mm` deep -> `~5.03 mm` clamped ASA web!)
+OPTB_UPPER_INSERT_DEPTH = 16.5  # Fits M5 x 15 mm (Ø7.0 mm OD) opposing-helical inserts (+3.5 mm relief = 20 mm)
 
 SMOOTH_SHOE_THICK = STRONG_FOOT_THICK + 0.4   # 13.4 mm (exact match to Option A sculpted dropout shoe)
 SMOOTH_SHOE_CHORD = STRONG_FOOT_CHORD + 0.6   # 22.6 mm
@@ -220,7 +221,7 @@ def optb_vkey_cutter_pts(keep_outer: bool, clearance_mm: float = OPTB_CLEARANCE)
 def build_optb_upper_arch_in_frame(
     with_pannier_mounts: bool = True,
     insert_bore_dia: float = 6.4,
-    insert_bore_depth: float = 9.0,
+    insert_bore_depth: float = OPTB_UPPER_INSERT_DEPTH,
     m5_clearance_dia: float = 5.4,
     dropout_inner_span: float = 184.0,
     pannier_tube_dia: float = 16.0,
@@ -381,7 +382,7 @@ def carbon_arch_asa_optb_upper():
     body = build_optb_upper_arch_in_frame(
         with_pannier_mounts=True,
         insert_bore_dia=MOD_INSERT_DIA,
-        insert_bore_depth=9.0,
+        insert_bore_depth=OPTB_UPPER_INSERT_DEPTH,
         m5_clearance_dia=MOD_M5_DIA,
         dropout_inner_span=MOD_DROPOUT_SPAN,
         pannier_tube_dia=MOD_PANNIER_DIA,
@@ -404,7 +405,7 @@ def carbon_arch_asa_optb_upper_no_mounts():
     body = build_optb_upper_arch_in_frame(
         with_pannier_mounts=False,
         insert_bore_dia=MOD_INSERT_DIA,
-        insert_bore_depth=9.0,
+        insert_bore_depth=OPTB_UPPER_INSERT_DEPTH,
         m5_clearance_dia=MOD_M5_DIA,
         dropout_inner_span=MOD_DROPOUT_SPAN,
         pannier_tube_dia=MOD_PANNIER_DIA,

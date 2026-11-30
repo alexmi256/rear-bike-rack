@@ -97,8 +97,8 @@ All mounting interfaces preserve `100%` drop-in compatibility with Highend Carbo
 | `-335.0` | `95.3` | `13.4` | `24.6` | Pre-shoe transition |
 | `-383.6` | `98.7` | `13.4` | `22.6` | Sculpted `R2.6 mm` dropout shoe (`|Y_inner| = 92.00 mm`) |
 
-- **Top Wishbone Pivot Bosses (`u = 0, w = 0`):** `74.0 mm` span (`Y = ±37.0 mm`), `Ø16.0 mm` outer boss diameter (`4.8 mm` radial wall around `Ø6.4 × 9.0 mm` M5 heatset insert bore + `Ø5.0 × 3.5 mm` thread relief), flaring via `R2.5 mm` concave root fillets into a `Ø21.2 mm` central crown bar.
-- **Reinforced Pannier Cross-Tubes (`u = -61.0 mm, Y = ±55.5 mm`):** `80.0 mm` total fore-aft length (`w = -40.0 .. +40.0 mm`); `Ø16.0 mm` hook-clamping ends (`|w| = 25.0 .. 40.0 mm`) tapering at `51.3°` (`R2.8 mm` fillet) into a `Ø21.6 mm` central sleeve (`|w| ≤ 21.5 mm`) joined to the leg by a `39 → 48 mm` aerodynamic fairing; `4×` blind `Ø6.4 × 9.0 mm` M5 heatset insert bores (solid `54.0 mm` core).
+- **Top Wishbone Pivot Bosses (`u = 0, w = 0`):** `74.0 mm` span (`Y = ±37.0 mm`), `Ø16.0 mm` outer boss diameter (`4.8 mm` radial wall around `Ø6.4 × 16.5 mm` M5 heatset insert bore + `Ø5.0 × 3.5 mm` thread relief to `20.0 mm` total depth; `34.0 mm` solid core between left/right bores), flaring via `R2.5 mm` concave root fillets into a `Ø21.2 mm` central crown bar.
+- **Reinforced Pannier Cross-Tubes (`u = -61.0 mm, Y = ±55.5 mm`):** `80.0 mm` total fore-aft length (`w = -40.0 .. +40.0 mm`); `Ø16.0 mm` hook-clamping ends (`|w| = 25.0 .. 40.0 mm`) tapering at `51.3°` (`R2.8 mm` fillet) into a `Ø21.6 mm` central sleeve (`|w| ≤ 21.5 mm`) joined to the leg by a `39 → 48 mm` aerodynamic fairing; `4×` blind `Ø6.4 × 16.5 mm` M5 heatset insert bores (`+3.5 mm` `Ø5.0` relief to `20.0 mm`, leaving a solid `40.0 mm` central core so `M5 × 15 mm` inserts bridge past the `14.0 mm` Z-layer root fillet).
 
 ### 3.2 A-Truss Top Wishbone Stay (`src/carbon_top_stay_asa_strong.py`)
 
@@ -131,7 +131,7 @@ All mounting interfaces preserve `100%` drop-in compatibility with Highend Carbo
    - **`207.9 mm²` perpendicular mating shoulder per leg** (`415.8 mm²` total) paired with **`0.40 mm` bottom step relief** at `s = 44.3 mm` so downward cargo compression seats solidly on the flat `s = 0` shoulder without wedging the bottom step.
 4. **Lower Foot Inner Lap & Captive-Shoulder Short M5 Inserts (`src/carbon_arch_asa_optb_feet.py`):**
    - Retains the inner `~7.05 mm` half (`x_local = -6.75 .. +0.30 mm`) with twin protruding self-supporting `45°` V-keys (`x_peak = +1.70 mm`) that lock lateral sway, fore-aft shear, and torsion across the lap.
-   - **Captive-Shoulder Short M5 Insert Bores (`s = 12.0` & `32.0 mm`):** `2× Ø6.4 × 5.7 mm` bores entering from the **inner (wheel-facing)** face and stopping behind a **`1.45 mm` solid ASA internal stop wall** (`Ø5.4 mm` pass-through)—so tightening the outer `M5 × 12 mm` screw pulls the brass insert *into* solid ASA compression rather than trying to pull it out across the seam.
+   - **Captive-Shoulder Short M5 Insert Bores (`s = 12.0` & `32.0 mm`):** `2× Ø7.4 × 5.7 mm` bores (for `Ø8.0 mm` OD opposing-helical inserts) entering from the **inner (wheel-facing)** face and stopping behind a **`1.45 mm` solid ASA internal stop wall** (`0.25 mm` stepped shoulder → `1.20 mm` full `Ø5.4 mm` land)—so tightening the outer `M5 × 12 mm` screw pulls the brass insert *into* solid ASA compression over a `27.4 mm²` annular shoulder (`+75%` bearing area and `+31%` spin-out torque resistance vs. `Ø7.0 mm` OD).
 5. **Universal OEM-Style Tapered Slip-On `95A TPU` Bumper Sleeve (`src/carbon_arch_tpu_bumper_optb.py`):**
    - Outer dimensions: **`18.71 × 33.87 × 60.00 mm`** (`s = -7.0 .. +53.0 mm`, `9,730 mm³` / `~11.7 g` each), featuring a thicker `2.8 mm` outer pannier rub pad, `1.9 mm` sleek side/inner walls, stealth-beveled `4.5 mm` lead-in/out rims, and an internal `1.4 mm`-deep M5 screw-head relief channel so button-head screws disappear flush inside the sleeve.
    - **Universal Left & Right Fit (`det = +1` symmetry):** Print `2×` of one file standing vertically on `Z = 0` (wider `s = -7.0 mm` top end down). Verified in `cad model dfm` (`TPU_SHORE_95A`, `0.4 mm` nozzle): **`0` errors, `0` warnings, `0 mm²` overhangs under `45°`, `0` supports, `1.20 mm` min wall**.
@@ -196,10 +196,10 @@ All mounting interfaces preserve `100%` drop-in compatibility with Highend Carbo
 
 | Qty | Fastener / Insert Specification | Location on Rack |
 | :---: | :--- | :--- |
-| **`6×`** *(or `2×` for no-mounts)* | **`M5 × 8 mm` (`Ø6.4–6.5 mm` OD) Knurled Brass Heatset Inserts** | Upper Arch: `2×` top wishbone pivot bosses (`Ø6.4 × 9.0 mm` bores) + `4×` pannier cross-tube ends (`Ø6.4 × 9.0 mm` bores, omitted on `no_mounts`) |
-| **`4×`** | **`M5 × 5.7 mm` (or `M5 × 6 mm`, `Ø6.4–7.0 mm` OD) *Short* Knurled Brass Heatset Inserts** | Lower Feet (`2×` per foot): inner wheel-facing captive-shoulder bores (`Ø6.4 × 5.7 mm`, backed by `1.45 mm` solid ASA stop wall) |
+| **`6×`** *(or `2×` for no-mounts)* | **`M5 × 15 mm` (`Ø7.0 mm` OD) Opposing-Helical Knurled Brass Heatset Inserts** | Upper Arch: `2×` top wishbone pivot bosses (`Ø6.4 × 16.5 mm` bores, `+3.5 mm` relief) + `4×` pannier cross-tube ends (`Ø6.4 × 16.5 mm` bores, omitted on `no_mounts`; bridges past the `14–15 mm` Z-layer root) |
+| **`4×`** | **`M5 × 5.7 mm` (or `M5 × 5.8 mm`, `Ø8.0 mm` OD) *Short* Opposing-Helical Knurled Brass Heatset Inserts** | Lower Feet (`2×` per foot): inner wheel-facing captive-shoulder bores (`Ø7.4 × 5.7 mm`, backed by `1.45 mm` solid ASA stop wall with `0.25 mm` stepped shoulder) |
 | **`4×`** | **`M5 × 12 mm` ISO 7380 Stainless Button-Head (or DIN 7984 Ultra-Low-Head) Screws** | Dual-V-Key Lap Joint (`2×` per foot): enter outer `Ø9.6 mm` spotfaces (`5.03 mm` clamped web), thread into inner short M5 inserts |
-| **`2×`** | **`M5 × 16 mm` DIN 912 Socket-Head Cap Screws + `M5` Washers** | Top Wishbone Rear Lugs → Upper Arch `Ø16 mm` Pivot Bosses (`6.2 mm` lug web + `9.8 mm` insert engagement) |
+| **`2×`** | **`M5 × 22 mm` (or `M5 × 25 mm`) DIN 912 Socket-Head Cap Screws + `M5` Washers** | Top Wishbone Rear Lugs → Upper Arch `Ø16 mm` Pivot Bosses (`6.2 mm` lug web + `~1.0 mm` washer → `14.8–17.8 mm` engagement into `15 mm` insert / `20.0 mm` total bore depth) |
 | **`4×`** | **`M5 × 16–20 mm` Stainless Bolts + `4× Ø15 mm` DIN 9021 Wide Fender Washers** | Lower Foot Direct-Mount Dropout Shoes → Bike Frame M5 Rack Eyelets (`2×` per side; wide washers prevent ASA bolt creep!) |
 | **`1×`** | **`M5` Seatpost Clamp Clevis Pin / Bolt + `M5` DIN 985 Nyloc Nut** | Front `8.0 mm` Wishbone Tongue → Seatpost Collar Clamp |
 
@@ -209,9 +209,9 @@ All mounting interfaces preserve `100%` drop-in compatibility with Highend Carbo
 
 ### 5.3 Step-by-Step Assembly & Foot-Swapping Procedure
 
-1. **Install the M5 Brass Heatset Inserts (`265–275 °C` Soldering Iron Tip):**
-   - Press `2×` (or `6×` with pannier mounts) **`M5 × 8 mm`** inserts flush into the top pivot bosses (and pannier cross-tube ends) on `carbon_arch_asa_optb_upper`.
-   - Press `2×` **`M5 × 5.7 mm` short** inserts into the **inner (wheel-facing)** `Ø6.4 × 5.7 mm` bores of each Lower Foot until they bottom gently against the `1.45 mm` internal captive stop wall. Let cool completely.
+1. **Install the M5 Brass Heatset Inserts (`265–275 °C`, Vertical Heat-Set Press Recommended):**
+   - Press `2×` (or `6×` with pannier mounts) **`M5 × 15 mm` (`Ø7.0 mm` OD)** opposing-helical inserts squarely and flush into the `Ø6.4 × 16.5 mm` top pivot bosses (and pannier cross-tube ends) on `carbon_arch_asa_optb_upper`.
+   - Press `2×` **`M5 × 5.7 mm` (`Ø8.0 mm` OD) short** inserts into the **inner (wheel-facing)** `Ø7.4 × 5.7 mm` bores of each Lower Foot until they bottom gently against the `1.45 mm` internal captive stop wall (use a depth stop on your press to avoid heat-softening the stop wall). Let cool completely.
 2. **Pre-Slide the Universal OEM-Style `95A TPU` Bumper Sleeves:**
    - Before bolting the feet onto the upper arch, slide one `carbon_arch_tpu_bumper_optb` sleeve **up from the bottom `13.4 × 22.6 mm` dropout shoe** of each Lower Foot—**wider `33.9 mm` end facing UP**, thicker `2.8 mm` outer rub pad & internal screw-head channel facing **OUTWARD** away from the wheel—and park it temporarily on the lower leg shaft.
 3. **Interlock & Bolt the Dual-V-Key Stepped Half-Laps:**
@@ -220,7 +220,7 @@ All mounting interfaces preserve `100%` drop-in compatibility with Highend Carbo
 4. **Seat the Tapered `95A TPU` Bumper Sleeves Over the Joint:**
    - Push each `95A TPU` sleeve upward over the bolted lap until it wedges snugly onto the tapered `s = -7.0 .. +53.0 mm` zone—hiding the lap seam, capturing both screw heads cleanly inside the internal relief channel, and wrapping the lap in elastic hoop tension.
 5. **Attach the Top Wishbone Stay & Mount to Bike:**
-   - Fasten `carbon_top_stay_asa_strong` to the upper arch pivot bosses using `2× M5 × 16 mm` socket-head cap screws (leave slightly rotatable until mounted on the bike).
+   - Fasten `carbon_top_stay_asa_strong` to the upper arch pivot bosses using `2× M5 × 22 mm` (or `M5 × 25 mm`) socket-head cap screws + `M5` washers (leave slightly rotatable until mounted on the bike).
    - Bolt both lower dropout shoes to your frame's direct-mount M5 eyelets using **`Ø15 mm` DIN 9021 stainless fender washers** against the flat outer ASA shoe faces (`2.5–3.0 N·m`), connect the front wishbone tongue to your seatpost clamp, and torque the rear wishbone pivot bolts to **`2.5–3.0 N·m`**.
 6. **Swapping Feet for Another Bike (`< 3 Minutes`):**
    - Simply slide each `95A TPU` sleeve down the lower leg, back out the `2× M5 × 12 mm` screws per side, interlock your Standard (`0 mm`) or Tall (`+20 mm`) ASA feet, retorque with VC-3, and slide the same `95A TPU` sleeves back up over the joints.
