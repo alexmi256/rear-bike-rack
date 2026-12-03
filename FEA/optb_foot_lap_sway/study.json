@@ -2,10 +2,8 @@
   "fixtures": [
     {
       "faces": [
-        "carbon_arch_asa_optb_foot_left/face 15",
-        "carbon_arch_asa_optb_foot_left/face 16",
-        "carbon_arch_asa_optb_foot_left/face 28",
-        "carbon_arch_asa_optb_foot_left/face 29"
+        "carbon_arch_asa_optb_foot_left/f:build_optb_foot_in_frame.foot_cmhhkl~48f3d05b6e9a",
+        "carbon_arch_asa_optb_foot_left/f:build_optb_foot_in_frame.foot_cmhhkl2~b25ba6711899"
       ],
       "type": "fixed"
     }
@@ -13,26 +11,16 @@
   "loads": [
     {
       "faces": [
-        "carbon_arch_asa_optb_foot_left/face 20",
-        "carbon_arch_asa_optb_foot_left/face 21",
-        "carbon_arch_asa_optb_foot_left/face 23",
-        "carbon_arch_asa_optb_foot_left/face 24",
-        "carbon_arch_asa_optb_foot_left/face 32",
-        "carbon_arch_asa_optb_foot_left/face 33",
-        "carbon_arch_asa_optb_foot_left/face 35",
-        "carbon_arch_asa_optb_foot_left/face 36",
-        "carbon_arch_asa_optb_foot_left/face 43",
-        "carbon_arch_asa_optb_foot_left/face 48",
-        "carbon_arch_asa_optb_foot_left/face 13",
-        "carbon_arch_asa_optb_foot_left/face 14",
-        "carbon_arch_asa_optb_foot_left/face 30",
-        "carbon_arch_asa_optb_foot_left/face 31"
+        "carbon_arch_asa_optb_foot_left/f:build_optb_foot_in_frame.foot_damjcc~0eb3c34cb286",
+        "carbon_arch_asa_optb_foot_left/f:build_optb_foot_in_frame.foot_damjcc~1ba68a13d8cc",
+        "carbon_arch_asa_optb_foot_left/f:build_optb_foot_in_frame.foot_damjcc_cut1~71907e5de8aa",
+        "carbon_arch_asa_optb_foot_left/f:build_optb_foot_in_frame.ins2_cut~eb9cabee1dad"
       ],
       "type": "force",
       "vector_N": [
         -115.0,
-        31.0,
-        25.0
+        -31.0,
+        -25.0
       ]
     },
     {
@@ -40,7 +28,7 @@
       "vector_g": [
         -0.95,
         0.0,
-        -0.3
+        0.3
       ]
     }
   ],

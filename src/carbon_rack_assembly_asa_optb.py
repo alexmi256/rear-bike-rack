@@ -1,5 +1,6 @@
-"""Option B Variant — Smooth Zero-Bulge 6-Piece Modular ASA + OEM-Style Slip-On `95A TPU` Bumper Rack
-(`carbon_rack_assembly_asa_optb.py`), including With-Mounts, No-Mounts, and 4-Piece FEA Frame models.
+"""Active Standard — Smooth 6-Piece Modular ASA (Yane-Okkake Chevron V-Saddle Scarf) + OEM-Style
+Slip-On `95A TPU` Rub-Bumper Rack (`carbon_rack_assembly_asa_optb.py`), including With-Mounts,
+No-Mounts, and 4-Piece Clamped FEA Frame models.
 """
 
 import build123d as bd
@@ -12,19 +13,34 @@ import rack_spec as spec
 from carbon_arch_asa_modular import MOD_DROPOUT_SPAN
 from carbon_arch_asa_modular_feet import FOOT_LENGTH_OFFSET
 from carbon_arch_asa_optb import (
+    OPTB_CHEVRON_CLEARANCE,
     build_optb_upper_arch_in_frame,
-    get_smooth_optb_spine_and_lap_plane,
-    lap_plane_at_s,
 )
 from carbon_arch_asa_optb_feet import build_optb_foot_in_frame
-from carbon_arch_tpu_bumper_optb import OPTB_TPU_S_START, build_tpu_bumper_optb
+from carbon_arch_tpu_bumper_optb import build_tpu_bumper_optb, get_optb_bumper_plane
 from carbon_top_stay_asa_strong import STRONG_STAY_SPAN, carbon_top_stay_asa_strong
 
 
-def _build_optb_parts(with_pannier_mounts: bool = True, include_tpu: bool = True, foot_offset_mm: float = 0.0):
-    upper_in_frame = build_optb_upper_arch_in_frame(with_pannier_mounts=with_pannier_mounts)
-    foot_l_in_frame = build_optb_foot_in_frame(sign_y=1.0, foot_length_offset_mm=foot_offset_mm)
-    foot_r_in_frame = build_optb_foot_in_frame(sign_y=-1.0, foot_length_offset_mm=foot_offset_mm)
+def _build_optb_parts(
+    with_pannier_mounts: bool = True,
+    include_tpu: bool = True,
+    foot_offset_mm: float = 0.0,
+    chevron_clearance_mm: float = 0.15,
+):
+    upper_in_frame = build_optb_upper_arch_in_frame(
+        with_pannier_mounts=with_pannier_mounts,
+        chevron_clearance_mm=chevron_clearance_mm,
+    )
+    foot_l_in_frame = build_optb_foot_in_frame(
+        sign_y=1.0,
+        foot_length_offset_mm=foot_offset_mm,
+        chevron_clearance_mm=chevron_clearance_mm,
+    )
+    foot_r_in_frame = build_optb_foot_in_frame(
+        sign_y=-1.0,
+        foot_length_offset_mm=foot_offset_mm,
+        chevron_clearance_mm=chevron_clearance_mm,
+    )
 
     stay_raw = carbon_top_stay_asa_strong().shape
     rot_y_deg = -(90.0 - spec.ARCH_RAKE_DEG)
@@ -57,15 +73,13 @@ def _build_optb_parts(with_pannier_mounts: bool = True, include_tpu: bool = True
 
     if include_tpu:
         tpu_raw = build_tpu_bumper_optb(dropout_inner_span=float(MOD_DROPOUT_SPAN))
-        pl_lap_pos, _, _, _, _, _ = get_smooth_optb_spine_and_lap_plane(float(MOD_DROPOUT_SPAN))
-        pl_tpu_l = lap_plane_at_s(pl_lap_pos, OPTB_TPU_S_START)
+        pl_tpu_l, _, _ = get_optb_bumper_plane(float(MOD_DROPOUT_SPAN))
         # Right leg exact rigid-body (`det = +1`) plane: +X outward (-Y), +Z downward along right leg!
-        pl_lap_neg = bd.Plane(
-            origin=(pl_lap_pos.origin.X, -pl_lap_pos.origin.Y, 0.0),
-            x_dir=(pl_lap_pos.x_dir.X, -pl_lap_pos.x_dir.Y, 0.0),
-            z_dir=(pl_lap_pos.z_dir.X, -pl_lap_pos.z_dir.Y, 0.0),
+        pl_tpu_r = bd.Plane(
+            origin=(pl_tpu_l.origin.X, -pl_tpu_l.origin.Y, 0.0),
+            x_dir=(pl_tpu_l.x_dir.X, -pl_tpu_l.x_dir.Y, 0.0),
+            z_dir=(pl_tpu_l.z_dir.X, -pl_tpu_l.z_dir.Y, 0.0),
         )
-        pl_tpu_r = lap_plane_at_s(pl_lap_neg, OPTB_TPU_S_START)
 
         tpu_l_placed = lift * (xform * (pl_tpu_l * tpu_raw))
         tpu_r_placed = lift * (xform * (pl_tpu_r * tpu_raw))
@@ -94,9 +108,14 @@ def _build_optb_parts(with_pannier_mounts: bool = True, include_tpu: bool = True
 
 @model
 def carbon_rack_assembly_asa_optb():
-    """Smooth Zero-Bulge 6-Piece Option B Rack Assembly (With Pannier Mounts + 2x OEM TPU Bumpers)."""
+    """Smooth 6-Piece Modular Rack Assembly (Chevron V-Saddle Scarf + Pannier Mounts + 2x OEM TPU Bumpers)."""
     assy = bd.Compound(
-        children=_build_optb_parts(with_pannier_mounts=True, include_tpu=True, foot_offset_mm=float(FOOT_LENGTH_OFFSET)),
+        children=_build_optb_parts(
+            with_pannier_mounts=True,
+            include_tpu=True,
+            foot_offset_mm=float(FOOT_LENGTH_OFFSET),
+            chevron_clearance_mm=float(OPTB_CHEVRON_CLEARANCE),
+        ),
         label="carbon_rack_assembly_asa_optb",
     )
     mechanism_state(assy, "level", arch_pivot=0.0)
@@ -107,9 +126,14 @@ def carbon_rack_assembly_asa_optb():
 
 @model
 def carbon_rack_assembly_asa_optb_no_mounts():
-    """Smooth Zero-Bulge 6-Piece Option B Rack Assembly WITHOUT Pannier Mounts (+ 2x OEM TPU Bumpers)."""
+    """Smooth 6-Piece Modular Rack Assembly WITHOUT Pannier Mounts (Chevron V-Saddle Scarf + 2x OEM TPU Bumpers)."""
     assy = bd.Compound(
-        children=_build_optb_parts(with_pannier_mounts=False, include_tpu=True, foot_offset_mm=float(FOOT_LENGTH_OFFSET)),
+        children=_build_optb_parts(
+            with_pannier_mounts=False,
+            include_tpu=True,
+            foot_offset_mm=float(FOOT_LENGTH_OFFSET),
+            chevron_clearance_mm=float(OPTB_CHEVRON_CLEARANCE),
+        ),
         label="carbon_rack_assembly_asa_optb_no_mounts",
     )
     mechanism_state(assy, "level", arch_pivot=0.0)
@@ -120,9 +144,16 @@ def carbon_rack_assembly_asa_optb_no_mounts():
 
 @model
 def optb_asa_structural_frame():
-    """4-piece Smooth Option B ASA structural frame for CalculiX FEA (omits non-structural TPU sleeves)."""
+    """4-piece Smooth Chevron ASA structural frame for CalculiX FEA (omits non-structural TPU sleeves;
+    clamped bolted V-saddle at 0.0 mm contact with 0.25 mm open axial jaw relief).
+    """
     assy = bd.Compound(
-        children=_build_optb_parts(with_pannier_mounts=True, include_tpu=False, foot_offset_mm=0.0),
+        children=_build_optb_parts(
+            with_pannier_mounts=True,
+            include_tpu=False,
+            foot_offset_mm=0.0,
+            chevron_clearance_mm=0.0,
+        ),
         label="optb_asa_structural_frame",
     )
     mechanism_state(assy, "level", arch_pivot=0.0)

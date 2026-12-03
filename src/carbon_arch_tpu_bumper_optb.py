@@ -1,14 +1,13 @@
-"""Smooth Option B — OEM-Style Tapered Slip-On `95A TPU` Bumper Sleeve (`carbon_arch_tpu_bumper_optb.py`).
+"""Active Standard — OEM-Style Tapered Slip-On `95A TPU` Rub-Bumper Sleeve (`carbon_arch_tpu_bumper_optb.py`).
 
-Modeled after the sleek contoured Highend Carbon Pannier Rack OEM lower-leg rub bumper (`~60 mm` tall, gently tapered
-to follow the smooth carbon arch leg with stealth beveled top & bottom rims), adapted as a closed
-360-deg slip-on `95A TPU` jacket for Smooth Option B:
-- Slides effortlessly up from the narrower `13.4 x 22.6 mm` dropout shoe (`27.6 mm` bottom bore!)
-  and seats snugly over the exact tapered `s = -7.0 .. +53.0 mm` (`60.0 mm`) joint zone with
-  zero 3M tape and zero raised ASA collars needed!
-- Wraps `360 deg` around the Smooth Option B Dual-V-Key lap joint to provide pannier lower-hook
-  rub protection, seal out road grime, trap both `M5 x 12 mm` screw heads inside an internal
-  relief channel (`1.4 mm` deep -> flush exterior!), and add elastic hoop compression around the lap.
+Modeled after the sleek contoured Highend Carbon Pannier Rack OEM lower-leg rub bumper (`60.0 mm` tall,
+gently tapered to follow the smooth arch leg with stealth beveled top & bottom rims), seated in its
+authentic OEM pannier lower-hook rub zone (`u = -228.0 .. -288.0 mm`, `4.0 mm` cleanly below the higher
+`u = -180.0 .. -224.0 mm` Chevron V-Saddle Scarf joint):
+- Slides effortlessly up from the narrower `13.4 x 22.6 mm` dropout shoe (`27.0 mm` bottom bore!)
+  and self-wedges snugly onto the tapered lower foot with zero 3M tape and zero ASA collars.
+- Full solid `2.8 mm` outer pannier-facing rub pad (no lateral bolt-head cutout needed because the
+  Chevron scarf bolts sit cleanly above the bumper on the fore-aft crowns!).
 - Universal Left & Right fit (`det = +1` exact symmetry: print `2x` of this single file standing
   vertically on `Z = 0` with `0 mm^2` overhangs under `45 deg` and `0` print supports!).
 """
@@ -20,33 +19,56 @@ from cad import model
 from cad.build123d import memo
 from OCP.ShapeFix import ShapeFix_Shape
 
+import rack_spec as spec
 from carbon_arch_asa_modular import MOD_DROPOUT_SPAN
 from carbon_arch_asa_optb import (
-    OPTB_BOLT_S1,
-    OPTB_BOLT_S2,
     _interp_smooth_th_ch,
     get_smooth_optb_spine_and_lap_plane,
 )
 from carbon_arch_tpu_bumper import TPU_CLEARANCE
 
-OPTB_TPU_S_START = -7.0     # 7.0 mm above `s = 0.0` top seam (wider top end -> rests on Z = 0 print bed!)
-OPTB_TPU_S_END = 53.0       # 8.7 mm below `s = 44.3` bottom step -> 60.0 mm total height (matches OEM 60 mm!)
-OPTB_TPU_LEN = OPTB_TPU_S_END - OPTB_TPU_S_START   # 60.0 mm
+OPTB_TPU_U_TOP = spec.BUMPER_U_TOP   # -228.0 mm (4.0 mm cleanly below Chevron lower jaw at -224.0 mm)
+OPTB_TPU_LEN = 60.0                  # 60.0 mm tall (matches OEM 60 mm lower pannier rub bumper!)
+OPTB_TPU_S_START = 0.0               # Origin of `get_optb_bumper_plane` sits directly at `OPTB_TPU_U_TOP`
 
 
-def _spine_section_at_s(pl_lap: bd.Plane, spine_edge: bd.Spline, pts_half: list, s_mm: float):
-    """Find exact `(x_camber, th, ch)` of the smooth arch leg at axial coordinate `s_mm` along `pl_lap`."""
+def get_optb_bumper_plane(dropout_inner_span: float = 184.0) -> tuple[bd.Plane, bd.Spline, list]:
+    """Return chord-aligned `+Y` bumper plane starting at `u = spec.BUMPER_U_TOP (-228.0 mm)`
+    and pointing downward toward `spec.BUMPER_U_BOT (-288.0 mm)` along the smooth lower foot.
+    """
+    _, _, spine_edge, pts_half, _, _ = get_smooth_optb_spine_and_lap_plane(dropout_inner_span)
+
+    def _find_frac(u_target: float) -> float:
+        lo, hi = 0.5, 1.0
+        for _ in range(42):
+            mid = 0.5 * (lo + hi)
+            if spine_edge.position_at(mid).X > u_target:
+                lo = mid
+            else:
+                hi = mid
+        return 0.5 * (lo + hi)
+
+    p0 = spine_edge.position_at(_find_frac(spec.BUMPER_U_TOP))
+    p1 = spine_edge.position_at(_find_frac(spec.BUMPER_U_BOT))
+    z_dir = (p1 - p0).normalized()
+    x_dir = bd.Vector(z_dir.Y, -z_dir.X, 0.0)
+    pl_bumper = bd.Plane(origin=(p0.X, p0.Y, 0.0), x_dir=x_dir, z_dir=z_dir)
+    return pl_bumper, spine_edge, pts_half
+
+
+def _spine_section_at_s(pl_bumper: bd.Plane, spine_edge: bd.Spline, pts_half: list, s_mm: float):
+    """Find exact `(x_camber, th, ch)` of the smooth arch leg at axial coordinate `s_mm` along `pl_bumper`."""
     lo, hi = 0.5, 1.0
     for _ in range(42):
         mid = 0.5 * (lo + hi)
         p = spine_edge.position_at(mid)
-        s_val = (p - pl_lap.origin).dot(pl_lap.z_dir)
+        s_val = (p - pl_bumper.origin).dot(pl_bumper.z_dir)
         if s_val < s_mm:
             lo = mid
         else:
             hi = mid
     p = spine_edge.position_at(0.5 * (lo + hi))
-    x_camber = (p - pl_lap.origin).dot(pl_lap.x_dir)
+    x_camber = (p - pl_bumper.origin).dot(pl_bumper.x_dir)
     th, ch = _interp_smooth_th_ch(pts_half, p.X)
     return x_camber, th, ch
 
@@ -58,21 +80,21 @@ def build_tpu_bumper_optb(
     side_wall_mm: float = 1.9,
     dropout_inner_span: float = 184.0,
 ) -> bd.Part:
-    """Build Smooth Option B's OEM-style tapered slip-on `95A TPU` bumper sleeve (`Z = [0, 60.0 mm]`).
+    """Build OEM-style tapered slip-on `95A TPU` rub-bumper sleeve (`Z = [0, 60.0 mm]`).
 
-    Local sleeve coordinates match `lap_plane_at_s(pl_lap, OPTB_TPU_S_START)`:
-    - `Z = 0` is the wider upper end (`s = -7.0 mm`, sits flat on print bed so taper leans inward!).
-    - `Z = 60.0 mm` is the narrower lower end (`s = +53.0 mm`).
-    - `+X` is the outer pannier-facing rub pad (extra `2.8 mm` wall + internal M5 screw-head channel).
+    Local sleeve coordinates match `get_optb_bumper_plane(dropout_inner_span)`:
+    - `Z = 0` is the wider upper end (`u = -228.0 mm`, sits flat on print bed so taper leans inward!).
+    - `Z = 60.0 mm` is the narrower lower end (`u ≈ -287.7 mm`).
+    - `+X` is the outer pannier-facing rub pad (full solid `2.8 mm` wall).
     - `-X` is the sleek `1.9 mm` inner wheel-facing wall.
     """
-    pl_lap, _, spine_edge, pts_half, _, _ = get_smooth_optb_spine_and_lap_plane(dropout_inner_span)
+    pl_bumper, spine_edge, pts_half = get_optb_bumper_plane(dropout_inner_span)
     L = OPTB_TPU_LEN
     c = radial_clearance_mm
 
     def _section_face(z_mm: float, x_in_pad: float, x_out_pad: float, y_pad: float, r_scale: float = 0.42) -> bd.Face:
-        s_mm = OPTB_TPU_S_START + max(0.0, min(L, z_mm))
-        xc, th, ch = _spine_section_at_s(pl_lap, spine_edge, pts_half, s_mm)
+        s_mm = max(0.0, min(L, z_mm))
+        xc, th, ch = _spine_section_at_s(pl_bumper, spine_edge, pts_half, s_mm)
         w_x = th + x_in_pad + x_out_pad
         w_y = ch + 2.0 * y_pad
         cx = xc + 0.5 * (x_out_pad - x_in_pad)
@@ -81,7 +103,7 @@ def build_tpu_bumper_optb(
         return (pl * bd.RectangleRounded(w_x, w_y, radius=r_c)).faces()[0]
 
     # 1. Outer OEM-style contoured shell: sleek stealth-chamfered 4.5 mm lead-in/out ramps (~20 deg
-    #    from vertical -> 0 overhangs < 45 deg!) + smooth tapered mid-body matching the arch curve.
+    #    from vertical -> 0 overhangs < 45 deg!) + smooth tapered mid-body matching the lower leg curve.
     rim = 1.65  # Leaves >= 1.12 mm min wall at the entry bevel (zero DFM errors for 0.4 mm nozzle!)
     outer_stations = [
         (0.0,       rim,           rim,               rim,          0.42),
@@ -95,7 +117,7 @@ def build_tpu_bumper_optb(
     outer_faces = [_section_face(z, xi, xo, yp, rs) for z, xi, xo, yp, rs in outer_stations]
     outer = bd.loft(outer_faces[:2], ruled=True) + bd.loft(outer_faces[1:-1], ruled=True) + bd.loft(outer_faces[-2:], ruled=True)
 
-    # 2. Inner tapered bore hugging the smooth leg with uniform `0.18 mm` snug slip clearance
+    # 2. Inner tapered bore hugging the smooth lower leg with uniform `0.18 mm` snug slip clearance
     #    + gentle 1.5 mm entry lead-in bevels at top & bottom ends.
     inner_stations = [
         (-0.5,      c + 0.35, c + 0.35, c + 0.35),
@@ -109,28 +131,7 @@ def build_tpu_bumper_optb(
     inner_faces = [_section_face(z, xi, xo, yp, 0.42) for z, xi, xo, yp in inner_stations]
     inner = bd.loft(inner_faces, ruled=True)
 
-    # 3. Internal M5 button-head screw relief channel on outer (`+X`) inner wall (`z = 11 .. 47 mm`,
-    #    covering `s = 12.0` -> `z = 19.0` & `s = 32.0` -> `z = 39.0` with 45-deg self-supporting ramps!).
-    #    Leaves `>= 1.4 mm` solid outer TPU wall right over the screw heads for a completely smooth exterior!
-    z_b1 = OPTB_BOLT_S1 - OPTB_TPU_S_START   # 19.0 mm
-    z_b2 = OPTB_BOLT_S2 - OPTB_TPU_S_START   # 39.0 mm
-    x_in_cut = 5.5
-    x_out_cut = 8.40   # Leg outer surface is `~6.85..7.02 mm` -> gives `~1.4 mm` head recess (`<= 1.45 mm` above spotface!)
-    flute_xz = bd.make_face(
-        bd.Plane.XZ
-        * bd.Polyline(
-            [
-                (x_in_cut, z_b1 - 8.0),
-                (x_out_cut, z_b1 - 5.0),
-                (x_out_cut, z_b2 + 5.0),
-                (x_in_cut, z_b2 + 8.0),
-            ],
-            close=True,
-        )
-    )
-    screw_flute = bd.extrude(flute_xz, amount=5.3, both=True)  # 10.6 mm wide channel for Ø9.5 mm button heads
-
-    sleeve = outer - inner - screw_flute
+    sleeve = outer - inner
     fixer = ShapeFix_Shape(sleeve.wrapped)
     fixer.Perform()
     return bd.Part(fixer.Shape()).solids()[0]
@@ -138,7 +139,9 @@ def build_tpu_bumper_optb(
 
 @model
 def carbon_arch_tpu_bumper_optb():
-    """Smooth Option B OEM-Style Slip-On `95A TPU` Bumper Sleeve (`~18.7 x 34.4 x 60.0 mm`, Print x2)."""
+    """OEM-Style Slip-On `95A TPU` Rub-Bumper Sleeve (`~18.6 x 33.6 x 60.0 mm`, Print x2,
+    seats on smooth lower foot at `u = -228 .. -288 mm` cleanly below the Chevron scarf joint).
+    """
     body = build_tpu_bumper_optb(
         radial_clearance_mm=max(0.18, float(TPU_CLEARANCE)),
         outer_pad_wall_mm=2.8,

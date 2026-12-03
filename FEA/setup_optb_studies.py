@@ -1,10 +1,10 @@
 """Map exact face refs, write CalculiX 2.23 study JSONs, and summarize FEA results for the
-active standard Smooth Dual-V-Key Stepped Half-Lap ASA Rack (`FEA/optb_*`):
+active standard Smooth Yane-Okkake Chevron V-Saddle Scarf ASA Rack (`FEA/optb_*`):
 1. `FEA/optb_vertical_20kg` (4-part ASA structural assembly under 20 kg symmetric panniers)
 2. `FEA/optb_asymmetric_sway` (4-part ASA structural assembly under 10 kg left bag + 0.3g sway + 0.5g braking)
 3. `FEA/optb_combined_25kg` (4-part ASA structural assembly under 16 kg panniers + 9 kg top bag)
-4. `FEA/optb_foot_lap_sway` (Isolated Left Foot testing inner Dual-V-Key lap & 2x M5 insert bores)
-5. `FEA/optb_upper_lap_20kg` (Isolated Upper Arch testing outer lap & 4x M5 bolt bores with zero shoulder contact)
+4. `FEA/optb_foot_lap_sway` (Isolated Left Foot testing Chevron V-keel scarf & 2x M5 bores)
+5. `FEA/optb_upper_lap_20kg` (Isolated Upper Arch testing Chevron V-trough 4x M5 bores with zero saddle contact)
 """
 
 import json
@@ -43,12 +43,12 @@ def closest(faces, tc, stype, min_area=40.0):
     return cands[0]
 
 
-def near_all(faces, tc, stype, radius=22.0, min_area=80.0):
+def near_all(faces, tc, stype, radius=22.0, min_area=80.0, max_area=1e9):
     tc = np.array(tc, dtype=float)
     cands = [
         f["ref"]
         for f in faces
-        if f["stype"] == stype and f["area"] >= min_area and np.linalg.norm(f["center"] - tc) <= radius
+        if f["stype"] == stype and min_area <= f["area"] <= max_area and np.linalg.norm(f["center"] - tc) <= radius
     ]
     assert cands, f"No {stype} faces near {tc}"
     return cands
@@ -59,21 +59,23 @@ def write_parts():
     fl_cyls = [f for f in fl_s if f["stype"] == "cylinder"]
     z_all = [f["center"][2] for f in fl_s]
     z_mid = 0.5 * (min(z_all) + max(z_all))
-    drop_holes = [c["ref"] for c in fl_cyls if c["area"] > 80.0 and c["center"][0] < -65.0 and abs(c["center"][2] - z_mid) < 5.0]
-    joint_bores = [c["ref"] for c in fl_cyls if c["center"][0] > 45.0 and 15.0 < c["area"] < 120.0 and abs(c["center"][2] - z_mid) < 4.5]
+    drop_holes = [c["ref"] for c in fl_cyls if 200.0 < c["area"] < 250.0 and c["center"][0] < -65.0 and abs(c["center"][2] - z_mid) < 5.0]
+    joint_bores = [c["ref"] for c in fl_cyls if c["center"][0] > 70.0 and c["area"] > 120.0]
     lap_planes = [
         f["ref"]
         for f in fl_s
-        if f["stype"] == "plane" and f["center"][0] > 48.0 and f["area"] > 50.0 and f["center"][1] > -6.0
+        if f["stype"] == "plane" and f["center"][0] > 70.0 and f["area"] > 200.0
     ]
-    assert drop_holes and joint_bores and lap_planes, (len(drop_holes), len(joint_bores), len(lap_planes))
+    assert len(drop_holes) == 2 and len(joint_bores) == 2 and len(lap_planes) == 2, (
+        len(drop_holes), len(joint_bores), len(lap_planes)
+    )
 
     (FEA_DIR / "optb_foot_lap_sway").mkdir(exist_ok=True)
     (FEA_DIR / "optb_foot_lap_sway" / "study.json").write_text(json.dumps({
         "fixtures": [{"faces": drop_holes, "type": "fixed"}],
         "loads": [
-            {"faces": lap_planes + joint_bores, "type": "force", "vector_N": [-115.0, 31.0, 25.0]},
-            {"type": "gravity", "vector_g": [-0.95, 0.0, -0.30]},
+            {"faces": lap_planes + joint_bores, "type": "force", "vector_N": [-115.0, -31.0, -25.0]},
+            {"type": "gravity", "vector_g": [-0.95, 0.0, 0.30]},
         ],
         "mesh": {"size_mm": 6.5},
         "margin": 2.0,
@@ -81,11 +83,13 @@ def write_parts():
 
     up_s = parse_faces(FEA_DIR / "_b_part_up.txt")
     up_cyls = [f for f in up_s if f["stype"] == "cylinder"]
-    lap_bores = [c["ref"] for c in up_cyls if c["center"][0] < -226.0 and abs(c["center"][2] - 40.0) < 4.5 and c["area"] > 30.0]
-    top_ins = [c["ref"] for c in up_cyls if abs(c["center"][0]) < 3.0 and 25.0 < abs(c["center"][1]) < 37.0 and c["area"] > 55.0]
+    lap_bores = [c["ref"] for c in up_cyls if c["center"][0] < -180.0 and c["area"] > 100.0]
+    top_ins = [c["ref"] for c in up_cyls if abs(c["center"][0]) < 3.0 and 25.0 < abs(c["center"][1]) < 37.0 and c["area"] > 200.0]
     top_shld = [f["ref"] for f in up_s if f["stype"] == "plane" and abs(f["center"][0]) < 3.0 and abs(abs(f["center"][1]) - 37.0) < 1.0]
     pan_stubs = [c["ref"] for c in up_cyls if abs(c["center"][0] - (-61.0)) < 2.0 and c["area"] > 500.0]
-    assert lap_bores and top_ins and pan_stubs, (len(lap_bores), len(top_ins), len(pan_stubs))
+    assert len(lap_bores) == 4 and len(top_ins) == 2 and len(pan_stubs) == 4, (
+        len(lap_bores), len(top_ins), len(pan_stubs)
+    )
 
     (FEA_DIR / "optb_upper_lap_20kg").mkdir(exist_ok=True)
     (FEA_DIR / "optb_upper_lap_20kg" / "study.json").write_text(json.dumps({
@@ -112,8 +116,9 @@ def write_assy():
     s_clevis = closest(st_a, (-351.0, 0.0, 399.0), "cylinder", 100.0)
     dz = s_clevis["center"][2] - 396.781
     s_deck = max([f for f in st_a if f["stype"] == "plane" and f["center"][2] > 400.0], key=lambda f: f["area"])
-    m_drop_l = near_all(fl_a, (-122.27, 98.70, 9.0 + dz), "cylinder", radius=22.0, min_area=80.0)
-    m_drop_r = near_all(fr_a, (-122.27, -98.70, 9.0 + dz), "cylinder", radius=22.0, min_area=80.0)
+    m_drop_l = near_all(fl_a, (-120.0, 98.70, 18.0 + dz), "cylinder", radius=22.0, min_area=200.0, max_area=250.0)
+    m_drop_r = near_all(fr_a, (-120.0, -98.70, 18.0 + dz), "cylinder", radius=22.0, min_area=200.0, max_area=250.0)
+    assert len(m_drop_l) == 2 and len(m_drop_r) == 2, (len(m_drop_l), len(m_drop_r))
 
     m_pan_lr = closest(up_a, (12.41, 55.50, 328.91 + dz), "cylinder", 500.0)
     m_pan_lf = closest(up_a, (-49.10, 55.50, 348.30 + dz), "cylinder", 500.0)

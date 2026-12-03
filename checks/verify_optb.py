@@ -1,8 +1,9 @@
-"""Comprehensive B-rep, Dual-V-Key lap & OEM-style tapered TPU slip-fit clearance, 354x370 mm
-bed-fit, and swappable foot-offset verification for the active standard 6-Piece Smooth Modular ASA
-+ Tapered `95A TPU` Bumper Rack (originally developed as Option B).
+"""Comprehensive B-rep, Yane-Okkake Chevron V-Saddle Scarf & OEM-zone TPU slip-fit clearance,
+256x256 mm bed-fit, and swappable foot-offset verification for the active standard 6-Piece Smooth
+Modular ASA + Tapered `95A TPU` Rub-Bumper Rack.
 """
 
+import math
 import sys
 from pathlib import Path
 
@@ -21,13 +22,20 @@ from carbon_arch_asa_optb_feet import (
     build_optb_foot_in_frame,
     carbon_arch_asa_optb_foot_left,
     carbon_arch_asa_optb_foot_left_tall_p20,
+    carbon_arch_asa_optb_foot_left_tall_p40,
+    carbon_arch_asa_optb_foot_left_tall_p60,
+    carbon_arch_asa_optb_foot_left_tall_p80,
     carbon_arch_asa_optb_foot_right,
     carbon_arch_asa_optb_foot_right_tall_p20,
+    carbon_arch_asa_optb_foot_right_tall_p40,
+    carbon_arch_asa_optb_foot_right_tall_p60,
+    carbon_arch_asa_optb_foot_right_tall_p80,
 )
 from carbon_arch_tpu_bumper_optb import carbon_arch_tpu_bumper_optb
 from carbon_rack_assembly_asa_optb import (
     carbon_rack_assembly_asa_optb,
     carbon_rack_assembly_asa_optb_no_mounts,
+    optb_asa_structural_frame,
 )
 from carbon_top_stay_asa_strong import carbon_top_stay_asa_strong
 
@@ -38,33 +46,61 @@ def find_part(tree, label: str):
     return matches[0].solids()[0]
 
 
+def min_square_bed_diag(solid: bd.Solid) -> tuple[float, float]:
+    """Return `(min_square_side_mm, best_angle_deg)` of the rotated 3D solid over 0..90 deg."""
+    best = (1e9, 0.0)
+    for deg in range(0, 91, 2):
+        bb = (bd.Rot(0, 0, deg) * solid).bounding_box()
+        side = max(bb.size.X, bb.size.Y)
+        if side < best[0]:
+            best = (side, float(deg))
+    return best
+
+
 def main():
     print("=== 1. Verifying Active Standard Smooth Printable Parts (ASA & 95A TPU) ===")
     up_doc = carbon_arch_asa_optb_upper()
     up_nm_doc = carbon_arch_asa_optb_upper_no_mounts()
     fl_doc = carbon_arch_asa_optb_foot_left()
     fr_doc = carbon_arch_asa_optb_foot_right()
-    fl_t_doc = carbon_arch_asa_optb_foot_left_tall_p20()
-    fr_t_doc = carbon_arch_asa_optb_foot_right_tall_p20()
+    fl_20 = carbon_arch_asa_optb_foot_left_tall_p20()
+    fr_20 = carbon_arch_asa_optb_foot_right_tall_p20()
+    fl_40 = carbon_arch_asa_optb_foot_left_tall_p40()
+    fr_40 = carbon_arch_asa_optb_foot_right_tall_p40()
+    fl_60 = carbon_arch_asa_optb_foot_left_tall_p60()
+    fr_60 = carbon_arch_asa_optb_foot_right_tall_p60()
+    fl_80 = carbon_arch_asa_optb_foot_left_tall_p80()
+    fr_80 = carbon_arch_asa_optb_foot_right_tall_p80()
     tpu_doc = carbon_arch_tpu_bumper_optb()
     stay_doc = carbon_top_stay_asa_strong()
 
-    for name, s, check_straight_bed in [
-        ("optb_upper_arch (ASA)", up_doc.shape.solids()[0], True),
-        ("optb_upper_no_mounts (ASA)", up_nm_doc.shape.solids()[0], True),
-        ("optb_foot_left (ASA)", fl_doc.shape.solids()[0], True),
-        ("optb_foot_right (ASA)", fr_doc.shape.solids()[0], True),
-        ("optb_foot_left_tall_p20", fl_t_doc.shape.solids()[0], True),
-        ("optb_foot_right_tall_p20", fr_t_doc.shape.solids()[0], True),
-        ("tpu_bumper_optb (95A TPU)", tpu_doc.shape.solids()[0], True),
-        ("top_stay_asa_strong (ASA)", stay_doc.shape.solids()[0], False),
+    for name, s, bed_mode in [
+        ("optb_upper_arch (ASA)", up_doc.shape.solids()[0], "256_straight"),
+        ("optb_upper_no_mounts (ASA)", up_nm_doc.shape.solids()[0], "256_straight"),
+        ("optb_foot_left (ASA)", fl_doc.shape.solids()[0], "256_straight"),
+        ("optb_foot_right (ASA)", fr_doc.shape.solids()[0], "256_straight"),
+        ("optb_foot_left_tall_p20", fl_20.shape.solids()[0], "256_diag"),
+        ("optb_foot_right_tall_p20", fr_20.shape.solids()[0], "256_diag"),
+        ("optb_foot_left_tall_p40", fl_40.shape.solids()[0], "256_diag"),
+        ("optb_foot_right_tall_p40", fr_40.shape.solids()[0], "256_diag"),
+        ("optb_foot_left_tall_p60", fl_60.shape.solids()[0], "256_diag"),
+        ("optb_foot_right_tall_p60", fr_60.shape.solids()[0], "256_diag"),
+        ("optb_foot_left_tall_p80", fl_80.shape.solids()[0], "256_diag"),
+        ("optb_foot_right_tall_p80", fr_80.shape.solids()[0], "256_diag"),
+        ("tpu_bumper_optb (95A TPU)", tpu_doc.shape.solids()[0], "256_straight"),
+        ("top_stay_asa_strong (ASA)", stay_doc.shape.solids()[0], "none"),
     ]:
         bb = s.bounding_box()
-        print(f"  {name:28s}: {bb.size.X:.2f} x {bb.size.Y:.2f} x {bb.size.Z:.2f} mm | vol={s.volume:.0f} mm^3")
+        diag_note = ""
         assert s.is_valid, f"{name} failed BRepCheck is_valid"
         assert is_sound(s), f"{name} failed BOPAlgo is_sound"
-        if check_straight_bed:
-            assert bb.size.X < 350.0 and bb.size.Y < 366.0, f"{name} exceeds 354x370 mm bed: {bb.size}"
+        if bed_mode == "256_straight":
+            assert bb.size.X < 250.0 and bb.size.Y < 250.0, f"{name} exceeds 256x256 mm straight bed: {bb.size}"
+        elif bed_mode == "256_diag":
+            side, ang = min_square_bed_diag(s)
+            diag_note = f" | diag={side:.1f} mm @ {ang:.0f} deg"
+            assert side < 245.0, f"{name} exceeds 256x256 mm diagonal bed (with brim margin): {side:.1f} mm"
+        print(f"  {name:28s}: {bb.size.X:.2f} x {bb.size.Y:.2f} x {bb.size.Z:.2f} mm | vol={s.volume:.0f} mm^3{diag_note}")
 
     print("\n=== 2. Verifying Both 6-Piece Assemblies (With & Without Pannier Mounts) ===")
     assy_doc = carbon_rack_assembly_asa_optb()
@@ -92,15 +128,34 @@ def main():
             print(
                 f"  [{assy_lbl:11s}] pose={pose_name:9s}: overlap(L,R,TPU_L,TPU_R,Stay)="
                 f"({ov_l:.5f}, {ov_r:.5f}, {ov_tl:.5f}, {ov_tr:.5f}, {ov_st:.5f}) mm^3 | "
-                f"shoulder=({gap_l:.4f}, {gap_r:.4f}) tpu_gap=({gap_tl:.3f}, {gap_tr:.3f}) mm"
+                f"scarf_gap=({gap_l:.4f}, {gap_r:.4f}) tpu_gap=({gap_tl:.3f}, {gap_tr:.3f}) mm"
             )
             assert max(ov_l, ov_r, ov_tl, ov_tr, ov_st) < 0.01, f"Overlap detected in {assy_lbl}/{pose_name}!"
-            assert max(gap_l, gap_r) < 0.02, "Shoulder gap > 0.02 mm!"
+            assert 0.08 < gap_l < 0.20 and 0.08 < gap_r < 0.20, f"Unexpected Chevron print gap: ({gap_l}, {gap_r})"
 
-    print("\n=== 3. Verifying Swappable Foot Length Offsets (0 mm Std, +20 mm Tall) ===")
-    up_frame = build_optb_upper_arch_in_frame()
-    for offset in (0.0, 20.0):
-        f_off = build_optb_foot_in_frame(sign_y=1.0, foot_length_offset_mm=offset)
+    print("\n=== 3. Verifying 4-Piece Clamped FEA Structural Frame (0.0 mm Seated V-Saddle) ===")
+    fea_doc = optb_asa_structural_frame()
+    fea_tree = posed(fea_doc, "level")
+    f_up = find_part(fea_tree, "optb_upper_arch")
+    f_fl = find_part(fea_tree, "optb_foot_left")
+    f_fr = find_part(fea_tree, "optb_foot_right")
+    f_st = find_part(fea_tree, "carbon_top_stay_asa_strong")
+    ov_fl = overlap_volume(f_up, f_fl)
+    ov_fr = overlap_volume(f_up, f_fr)
+    ov_fst = overlap_volume(f_up, f_st)
+    g_fl = closest_points(f_up, f_fl).distance
+    g_fr = closest_points(f_up, f_fr).distance
+    print(
+        f"  [fea_clamped] overlap(L,R,Stay)=({ov_fl:.5f}, {ov_fr:.5f}, {ov_fst:.5f}) mm^3 | "
+        f"seated_gap=({g_fl:.4f}, {g_fr:.4f}) mm"
+    )
+    assert max(ov_fl, ov_fr, ov_fst) < 0.01, "Overlap detected in clamped FEA frame!"
+    assert max(g_fl, g_fr) < 0.02, f"Clamped FEA V-saddle gap > 0.02 mm: ({g_fl}, {g_fr})"
+
+    print("\n=== 4. Verifying Swappable Foot Length Offsets (0, +20, +40, +60, +80 mm) ===")
+    up_frame = build_optb_upper_arch_in_frame(chevron_clearance_mm=0.0)
+    for offset in (0.0, 20.0, 40.0, 60.0, 80.0):
+        f_off = build_optb_foot_in_frame(sign_y=1.0, foot_length_offset_mm=offset, chevron_clearance_mm=0.0)
         bb_f = f_off.bounding_box()
         assert f_off.is_valid and is_sound(f_off)
         ov = overlap_volume(up_frame, f_off)
@@ -109,18 +164,18 @@ def main():
             f for f in f_off.faces()
             if f.geom_type == bd.GeomType.PLANE
             and abs(f.normal_at().Y + 1.0) < 1e-3
-            and f.center().X < (-360.0 - offset)
+            and f.center().X < (-380.0 - 0.5 * offset)
         ]
         assert len(drop_faces) >= 1, f"Expected inner dropout plane(s), got {len(drop_faces)}"
         y_in = sum(f.center().Y for f in drop_faces) / len(drop_faces)
         arch_len = 11.4 - (-406.6 - offset)
         print(
             f"  offset={offset:+5.1f} mm -> arch_len={arch_len:.1f} mm | "
-            f"foot_len={bb_f.size.X:.1f} mm | Y_inner={y_in:.2f} mm (184.0 span) | overlap={ov:.4f} | gap={cp:.4f}"
+            f"foot_len={bb_f.size.X:.1f} mm | Y_inner={y_in:.2f} mm (184.0 span) | overlap={ov:.4f} | seated_gap={cp:.4f}"
         )
         assert abs(y_in - 92.0) < 0.02 and ov < 0.01 and cp < 0.02
 
-    print("\nALL ACTIVE STANDARD SMOOTH MODULAR RACK CHECKS PASSED!")
+    print("\nALL ACTIVE STANDARD CHEVRON V-SADDLE SCARF RACK CHECKS PASSED!")
 
 
 if __name__ == "__main__":

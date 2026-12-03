@@ -3,26 +3,10 @@
     {
       "faces": [
         "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
-        "optb_foot_right/f:build_optb_foot_in_frame.fixer.1",
-        "optb_foot_right/face 22",
-        "optb_foot_right/face 23",
-        "optb_foot_right/f:build_optb_foot_in_frame.fixer.2",
-        "optb_foot_right/face 35",
-        "optb_foot_right/face 36",
-        "optb_foot_right/face 45",
-        "optb_foot_right/face 53",
-        "optb_foot_right/f:build_optb_foot_in_frame.fixer.5",
-        "optb_foot_right/f:build_optb_foot_in_frame.fixer.6",
-        "optb_foot_left/face 15",
-        "optb_foot_left/face 16",
-        "optb_foot_left/f:build_optb_foot_in_frame.fixer.1",
-        "optb_foot_left/f:build_optb_foot_in_frame.fixer.2",
-        "optb_foot_left/face 28",
-        "optb_foot_left/face 29",
-        "optb_foot_left/face 40",
-        "optb_foot_left/face 49",
-        "optb_foot_left/f:build_optb_foot_in_frame.fixer.5",
-        "optb_foot_left/f:build_optb_foot_in_frame.fixer.6"
+        "optb_foot_right/f:build_optb_foot_in_frame.foot_cmhhkl~48f3d05b6e9a",
+        "optb_foot_right/f:build_optb_foot_in_frame.foot_cmhhkl2~b25ba6711899",
+        "optb_foot_left/f:build_optb_foot_in_frame.foot_cmhhkl~48f3d05b6e9a",
+        "optb_foot_left/f:build_optb_foot_in_frame.foot_cmhhkl2~b25ba6711899"
       ],
       "type": "fixed"
     }
@@ -30,8 +14,8 @@
   "loads": [
     {
       "faces": [
-        "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.10",
-        "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.7"
+        "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.19",
+        "optb_upper_arch/f:build_optb_upper_arch_in_frame.fixer.20"
       ],
       "type": "force",
       "vector_N": [

@@ -1,16 +1,22 @@
-"""Option B Variant — Smooth Zero-Bulge Modular Arch with Interlocking Dual-V-Key Stepped Half-Lap
+"""Active Standard Smooth Modular Arch — Yane-Okkake Chevron V-Saddle Scarf Joint
 (`carbon_arch_asa_optb.py`).
 
-Unlike Option A (which builds a recessed ASA bumper belt + retention collars), Smooth Option B keeps
-the arch leg 100% flush and smooth (`13.86 x 29.95 mm` tapering cleanly to `13.49 x 27.75 mm` across
-the `44.3 mm` joint at `U_SPLIT = -225.0 mm`), matching the sleek OEM carbon arch silhouette so an
-optional slip-on bumper sleeve can later slide right over the smooth leg without dictating the arch
-shape:
-- Upper Arch retains the outer half (`x_local = +0.52 .. +6.85 mm`, `~6.33 mm` thick, `5.03 mm` net
-  clamped web under `Ø9.6 x 1.3 mm` shallow M5 spotfaces at `s = 12.0` & `32.0 mm`, `20.0 mm` c-c)
-  with twin self-supporting `45-deg` longitudinal V-grooves at `Z = +/-6.8 mm` and a flush `~195 mm^2`
-  perpendicular axial compression shoulder at `s = 0.0 mm`.
-- Compatible with `carbon_top_stay_asa_strong` and `carbon_arch_asa_optb_feet`.
+Split higher on the smooth continuous arch leg (`OPTB_U_START = -180.0 mm` to `OPTB_U_END = -224.0 mm`,
+`44.5 mm` scarf across the thicker `14.37 x 32.20 mm -> 13.87 x 30.00 mm` section) so BOTH the Upper
+Arch (`~235.4 x 181.8 mm`) and Standard Lower Feet (`~235.6 mm`) print comfortably flat on a standard
+`256 x 256 mm` printer bed while delivering near-isotropic multi-axis bending strength:
+- Forward-tapered oblique scarf (`~74-76%` root depth retention on both halves) with a continuous
+  self-centering V-trough / V-keel (`V_SLOPE = 0.6`, `z_split = -(7.8/half_j)*s_loc + 0.6*|t| - 2.10`)
+  that locks lateral bending, fore-aft shear, and torsion while keeping both inner and outer leg sides
+  100% smooth and flush.
+- Counter-opposed M5 bolts entering along the fore-aft crowns (`M5 x 25 mm` from `+Z` through the
+  foot into the upper arch root at `s = 12.0 mm`, and `M5 x 20 mm` from `-Z` through the upper arch
+  into the foot root at `s = 32.5 mm`) clamp into `17-21 mm`-deep solid ASA roots housing short
+  `M5 x 5.8 mm` (`Ø6.4 mm` bore) heatset inserts.
+- Upper Arch V-trough faces `+Z` upward (zero joint overhangs); Lower Feet print flipped `180 deg`
+  so their V-keel also faces `+Z` upward (zero joint overhangs).
+- Compatible with `carbon_top_stay_asa_strong`, `carbon_arch_asa_optb_feet`, and the OEM-zone
+  slip-on `95A TPU` rub bumper (`u = -228 .. -288 mm`, cleanly below the joint).
 """
 
 import math
@@ -28,23 +34,23 @@ from carbon_arch_asa_modular import (
     MOD_INSERT_DIA,
     MOD_M5_DIA,
     MOD_PANNIER_DIA,
-    U_SPLIT,
 )
 from carbon_arch_asa_strong import STRONG_FOOT_CHORD, STRONG_FOOT_THICK
 
-# Smooth Option B Lap Geometry (cut directly into the smooth ~13.7 x 28.9 mm continuous arch leg!)
-OPTB_U_START = U_SPLIT          # -225.0 mm (`s = 0.0 mm` top axial compression shoulder)
-OPTB_U_END = -269.0             # `s = 44.30 mm` bottom step back to full leg section
-OPTB_SEAM_X = 0.30              # Inner foot half = ~7.05 mm (`5.7 mm` M5 short insert + `1.45 mm` stop wall)
-OPTB_VKEY_H = 1.40              # 1.40 mm tall 45-deg twin longitudinal V-keys (`x_peak = +1.70 mm`)
-OPTB_CLEARANCE = 0.22           # 0.22 mm seam X-clearance (`~0.16 mm` normal on 45-deg flanks)
-OPTB_TIP_RELIEF = 0.40          # 0.40 mm axial relief at bottom step so s = 0 shoulder seats 100% tight
-OPTB_BOLT_S1 = 12.0             # 1st M5 cross-bolt along lap
-OPTB_BOLT_S2 = 32.0             # 2nd M5 cross-bolt along lap (`20.0 mm` c-c spacing)
-OPTB_SPOTFACE_X = 5.55          # Flat outer spotface floor (`~1.3 mm` deep -> `~5.03 mm` clamped ASA web!)
-OPTB_UPPER_INSERT_DEPTH = 16.5  # Fits M5 x 15 mm (Ø7.0 mm OD) opposing-helical inserts (+3.5 mm relief = 20 mm)
+# Yane-Okkake Chevron V-Saddle Scarf Joint Geometry (sized for 256 x 256 mm print beds!)
+OPTB_U_START = -180.0           # Upper scarf jaw (`s = 0.0 mm`, `14.37 x 32.20 mm` section)
+OPTB_U_END = -224.0             # Lower scarf jaw (`s = 44.48 mm`, `13.87 x 30.00 mm` section)
+OPTB_CHEVRON_V_SLOPE = 0.60     # Continuous V-trough / V-keel slope (`0.6*|t|`, ~31 deg from XY)
+OPTB_CHEVRON_SCARF_DZ = 7.80    # Oblique scarf half-drop (`+/-7.8 mm` over `+/-half_j` -> ~75% roots)
+OPTB_CHEVRON_Z_OFF = -2.10      # Vertical V-apex offset centering `0.6*|t|` (`0..4.2 mm`) about Z=0
+OPTB_CHEVRON_TCAMBER = 0.12     # Mean spine camber across `u = -180 .. -224` so V-apex tracks spine
+OPTB_CHEVRON_CLEARANCE = model.param("optb_chevron_clearance", 0.15, min=0.0, max=0.4, unit="mm")
+OPTB_CHEVRON_JAW_RELIEF = 0.25  # Axial relief at both end jaws (`ago`) so V-saddle clamps 100% tight
+OPTB_BOLT_S1 = 12.0             # Upper bolt (`M5 x 25`, +Z crown of Foot -> Insert 1 in Upper Arch)
+OPTB_BOLT_S2 = 32.5             # Lower bolt (`M5 x 20`, -Z crown of Upper Arch -> Insert 2 in Foot)
+OPTB_UPPER_INSERT_DEPTH = 16.5  # Fits M5 x 15 mm (Ø7.0 mm OD) inserts on pivot & pannier bosses
 
-SMOOTH_SHOE_THICK = STRONG_FOOT_THICK + 0.4   # 13.4 mm (exact match to Option A sculpted dropout shoe)
+SMOOTH_SHOE_THICK = STRONG_FOOT_THICK + 0.4   # 13.4 mm (exact match to sculpted dropout shoe)
 SMOOTH_SHOE_CHORD = STRONG_FOOT_CHORD + 0.6   # 22.6 mm
 SMOOTH_SHOE_R = 2.6
 SMOOTH_U_SHOE_FLAT = -383.6
@@ -187,34 +193,122 @@ def build_smooth_optb_master_u_arch(dropout_inner_span: float = 184.0) -> bd.Par
     return build_smooth_optb_leg_loft(spine_edge, pts_half, 0.0, 1.0, n_stations=27, ruled=False)
 
 
-def optb_vkey_cutter_pts(keep_outer: bool, clearance_mm: float = OPTB_CLEARANCE) -> list[tuple[float, float]]:
-    """Return 2D polygon on `pl_lap` that cuts AWAY the mating half across the Dual-45-deg V-key seam.
-
-    - `keep_outer=True` (Upper Arch): cuts away inner half (`x <= seam + clearance`), leaving outer
-      ~6.33 mm half with twin recessed 45-deg V-grooves at `y = +/-6.8 mm`.
-    - `keep_outer=False` (Lower Foot): cuts away outer half (`x >= seam`), leaving inner ~7.05 mm half
-      with twin protruding 45-deg V-keys at `y = +/-6.8 mm` (`1.40 mm` tall, `x_peak = +1.70 mm`).
+def get_chevron_plane(pl_lap: bd.Plane, lap_len: float) -> bd.Plane:
+    """Return local Chevron V-Saddle Scarf frame centered on the curved leg spine at mid-scarf:
+    - Local +X: downward along the leg (`s_loc in [-half_j, +half_j]`)
+    - Local +Y: across leg thickness (centered on curved spine via `OPTB_CHEVRON_TCAMBER`)
+    - Local +Z: ALWAYS global `+Z` on both Left (+Y) and Right (-Y) legs!
     """
-    c = clearance_mm if keep_outer else 0.0
-    x0 = OPTB_SEAM_X + c
-    xp = OPTB_SEAM_X + OPTB_VKEY_H + c
-    dy = clearance_mm if keep_outer else 0.0
-    # Exact 45-deg flanks (`dx = 1.40 mm`, `dy = 1.40 mm`), inner toe at |y| = 5.20 mm (clear of Ø9.6 spotface!)
-    seam = [
-        (x0, -22.0),
-        (x0, -8.4 - dy),
-        (xp, -7.0 - dy),
-        (xp, -6.6 + dy),
-        (x0, -5.2 + dy),
-        (x0, 5.2 - dy),
-        (xp, 6.6 - dy),
-        (xp, 7.0 + dy),
-        (x0, 8.4 + dy),
-        (x0, 22.0),
+    origin = (
+        pl_lap.origin
+        + pl_lap.z_dir * (lap_len / 2.0)
+        + pl_lap.x_dir * OPTB_CHEVRON_TCAMBER
+    )
+    return bd.Plane(origin=origin, x_dir=pl_lap.z_dir, z_dir=(0.0, 0.0, 1.0))
+
+
+def chevron_z_split(x_loc: float, y_loc: float, half_j: float) -> float:
+    """Analytical Yane-Okkake Chevron V-Saddle split height `z(x_loc, y_loc)` in local chevron coords."""
+    return -(OPTB_CHEVRON_SCARF_DZ / half_j) * x_loc + OPTB_CHEVRON_V_SLOPE * abs(y_loc) + OPTB_CHEVRON_Z_OFF
+
+
+def make_chevron_v_cutter(
+    x_start: float,
+    x_end: float,
+    half_j: float,
+    z_shift: float,
+    upper: bool,
+) -> bd.Part:
+    """Build exact analytical planar V-polyhedron in local chevron coords spanning `[x_start, x_end]`
+    above (`upper=True`, cuts Upper Arch) or below (`upper=False`, cuts Lower Foot) `z_split + z_shift`.
+    """
+    slope_x = -(OPTB_CHEVRON_SCARF_DZ / half_j)
+    plane_pos = bd.Plane(
+        origin=(0.0, 0.0, OPTB_CHEVRON_Z_OFF + z_shift),
+        z_dir=(-slope_x, -OPTB_CHEVRON_V_SLOPE, 1.0),
+    )
+    z_align = bd.Align.MIN if upper else bd.Align.MAX
+    slab_pos = plane_pos * bd.Box(
+        220.0,
+        220.0,
+        120.0,
+        align=(bd.Align.CENTER, bd.Align.CENTER, z_align),
+    )
+    clip_pos_y = bd.Pos(x_start, 0.0, -60.0) * bd.Box(
+        x_end - x_start,
+        35.0,
+        120.0,
+        align=(bd.Align.MIN, bd.Align.MIN, bd.Align.MIN),
+    )
+    wedge_pos = slab_pos & clip_pos_y
+    wedge_neg = bd.mirror(wedge_pos, about=bd.Plane.XZ)
+    return wedge_pos + wedge_neg
+
+
+def chevron_crown_pad_z(pl_lap: bd.Plane, pts_half: list, s_bolt: float, pad_x: float = 9.6) -> float:
+    """Return crown washer pad |Z| flat height, `+0.05 mm` proud of the uphill pad edge."""
+    p_up = pl_lap.origin + pl_lap.z_dir * max(0.0, s_bolt - pad_x / 2.0)
+    _, ch_up = _interp_smooth_th_ch(pts_half, p_up.X)
+    return ch_up / 2.0 + 0.05
+
+
+def make_chevron_crown_pad(
+    x_pos: float,
+    z_pad: float,
+    top: bool = True,
+    pad_w: float = 9.6,
+    pad_x: float = 9.6,
+) -> bd.Part:
+    """Create a print-safe flat M5 washer seat tangent to the curved leg crown with 50-deg axial ramps."""
+    ramp_h = 3.6
+    dx_ramp = ramp_h / 1.2  # 50.2 deg ramp angle -> zero FDM overhang warnings
+    z_inner = z_pad - ramp_h
+    pts = [
+        (-pad_x / 2.0 - dx_ramp, z_inner),
+        (pad_x / 2.0 + dx_ramp, z_inner),
+        (pad_x / 2.0, z_pad),
+        (-pad_x / 2.0, z_pad),
     ]
-    if keep_outer:
-        return seam + [(-22.0, 22.0), (-22.0, -22.0)]
-    return seam + [(22.0, 22.0), (22.0, -22.0)]
+    poly = bd.Plane.XZ * bd.Polygon(*pts, align=None)
+    pad = bd.extrude(poly, amount=pad_w / 2.0, both=True)
+    if not top:
+        pad = bd.Rot(180.0, 0.0, 0.0) * pad
+    return bd.Pos(x_pos, 0.0, 0.0) * pad
+
+
+def make_chevron_insert_cutter(
+    x_pos: float,
+    z_split_val: float,
+    inward_sign_z: float,
+    insert_bore_dia: float,
+    m5_clearance_dia: float,
+    hole_depth: float,
+    tail_depth: float,
+    relief_start_offset: float,
+    relief_total_h: float,
+) -> bd.Part:
+    """Build subtraction tool for an M5 x 5.8 mm heatset insert + flat V-saddle anti-mushroom relief."""
+    r_ins = insert_bore_dia / 2.0
+    r_rel = max(3.75, r_ins + 0.55)
+    r_tail = m5_clearance_dia / 2.0
+    pl_in = bd.Plane(origin=(x_pos, 0.0, z_split_val), z_dir=(0.0, 0.0, inward_sign_z))
+
+    main_cyl = (pl_in * bd.Pos(0.0, 0.0, -0.5)) * bd.Cylinder(
+        r_ins,
+        hole_depth + 0.5,
+        align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+    )
+    tail_cyl = (pl_in * bd.Pos(0.0, 0.0, hole_depth - 0.2)) * bd.Cylinder(
+        r_tail,
+        tail_depth + 0.2,
+        align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+    )
+    relief_cyl = (pl_in * bd.Pos(0.0, 0.0, relief_start_offset)) * bd.Cylinder(
+        r_rel,
+        relief_total_h,
+        align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+    )
+    return main_cyl + tail_cyl + relief_cyl
 
 
 def _spine_info_at_x(spine_edge: bd.Spline, pts_half: list, x_target: float):
@@ -375,11 +469,12 @@ def _build_unified_pannier_boss_pos(
     z_join = 19.2
 
     def make_end_stub(sign_z: float) -> bd.Part:
+        # Start the exact `r_slv` cylinder at `z_join - 1.2` (where the fairing is safely wider)
+        # with an inner cone buried inside `center_loft` so zero 0.00 mm^2 slivers can form at `z_join`.
         pts = [
-            (0.0, z_join - 1.0),
-            (r_slv - 2.0, z_join - 1.0),
-            (r_slv - 2.0, z_join),
-            (r_slv, z_join),
+            (0.0, z_join - 3.0),
+            (r_slv - 2.5, z_join - 3.0),
+            (r_slv, z_join - 1.2),
             (r_slv, half_slv),
             (r_end, half_slv + step_dz),
             (r_end, half_len_pan - chamf_end),
@@ -449,19 +544,38 @@ def _build_unified_pannier_boss_pos(
         z_abs = abs(z_val)
         u_z = min(1.0, z_abs / z_join)
         s_z = (1.0 - u_z * u_z) ** 1.5
+        # Above `z_join - 0.6`, tuck cleanly inside `make_end_stub`'s exact `r_slv` cylinder
+        # so the loft terminates strictly inside the revolved stub with zero grazing slivers.
+        r_loc = r_slv - (0.35 * (z_abs - (z_join - 0.6)) if z_abs > (z_join - 0.6) else 0.0)
 
-        a_up_o, a_up_i, t_up_arch = arch_pts_at_x_z(-37.5, z_abs)
-        a_dn_o, a_dn_i, t_dn_arch = arch_pts_at_x_z(-87.5, z_abs)
+        def loc_cyl_pt(phi: float) -> tuple[float, float]:
+            return (u_pan + r_loc * math.sin(phi), y_pan + r_loc * math.cos(phi))
 
-        p_up_o = lerp2(c_up_o, a_up_o, s_z)
-        p_up_i = lerp2(c_up_i, a_up_i, s_z)
-        p_dn_o = lerp2(c_dn_o, a_dn_o, s_z)
-        p_dn_i = lerp2(c_dn_i, a_dn_i, s_z)
+        lc_up = loc_cyl_pt(phi_up)
+        lc_out = loc_cyl_pt(0.0)
+        lc_dn = loc_cyl_pt(phi_dn)
+        lc_in_dn = loc_cyl_pt(phi_in_dn)
+        lc_in = loc_cyl_pt(math.pi)
+        lc_in_up = loc_cyl_pt(phi_in_up)
+        lc_up_o = loc_cyl_pt(phi_up_o)
+        lc_up_i = loc_cyl_pt(math.radians(124.0))
+        lc_dn_o = loc_cyl_pt(math.radians(-80.0))
+        lc_dn_i = loc_cyl_pt(math.radians(-110.0))
+        lc_up_q = loc_cyl_pt(math.radians(68.0))
+        lc_dn_q = loc_cyl_pt(math.radians(-57.0))
 
-        m_up = (0.5 * (a_up_o[0] + c_up[0]), 0.5 * (a_up_o[1] + c_up[1]) - 1.3)
-        m_dn = (0.5 * (a_dn_o[0] + c_dn[0]), 0.5 * (a_dn_o[1] + c_dn[1]) - 1.3)
-        p_up_q = lerp2(c_up_q, m_up, s_z)
-        p_dn_q = lerp2(c_dn_q, m_dn, s_z)
+        a_up_o, a_up_i, t_up_arch = arch_pts_at_x_z(-37.5, min(z_abs, z_join))
+        a_dn_o, a_dn_i, t_dn_arch = arch_pts_at_x_z(-87.5, min(z_abs, z_join))
+
+        p_up_o = lerp2(lc_up_o, a_up_o, s_z)
+        p_up_i = lerp2(lc_up_i, a_up_i, s_z)
+        p_dn_o = lerp2(lc_dn_o, a_dn_o, s_z)
+        p_dn_i = lerp2(lc_dn_i, a_dn_i, s_z)
+
+        m_up = (0.5 * (a_up_o[0] + lc_up[0]), 0.5 * (a_up_o[1] + lc_up[1]) - 1.3)
+        m_dn = (0.5 * (a_dn_o[0] + lc_dn[0]), 0.5 * (a_dn_o[1] + lc_dn[1]) - 1.3)
+        p_up_q = lerp2(lc_up_q, m_up, s_z)
+        p_dn_q = lerp2(lc_dn_q, m_dn, s_z)
 
         td_circ = cyl_tan_dec(math.radians(-80.0))
         td_arch = bd.Vector(t_dn_arch[0], t_dn_arch[1], 0.0).normalized()
@@ -471,16 +585,16 @@ def _build_unified_pannier_boss_pos(
         tu_arch = bd.Vector(t_up_arch[0], t_up_arch[1], 0.0).normalized()
         t_up_o = (tu_circ * (1.0 - s_z) + tu_arch * s_z).normalized()
 
-        e_outer = bd.ThreePointArc(c_up, c_out, c_dn)
-        e_dn_out = bd.Spline([c_dn, p_dn_q, p_dn_o], tangents=[cyl_tan_dec(phi_dn), t_dn_o])
-        e_dn_cap = bd.Spline([p_dn_o, p_dn_i, c_in_dn])
-        e_inner = bd.ThreePointArc(c_in_dn, c_in, c_in_up)
-        e_up_cap = bd.Spline([c_in_up, p_up_i, p_up_o])
-        e_up_out = bd.Spline([p_up_o, p_up_q, c_up], tangents=[t_up_o, cyl_tan_dec(phi_up)])
+        e_outer = bd.ThreePointArc(lc_up, lc_out, lc_dn)
+        e_dn_out = bd.Spline([lc_dn, p_dn_q, p_dn_o], tangents=[cyl_tan_dec(phi_dn), t_dn_o])
+        e_dn_cap = bd.Spline([p_dn_o, p_dn_i, lc_in_dn])
+        e_inner = bd.ThreePointArc(lc_in_dn, lc_in, lc_in_up)
+        e_up_cap = bd.Spline([lc_in_up, p_up_i, p_up_o])
+        e_up_out = bd.Spline([p_up_o, p_up_q, lc_up], tangents=[t_up_o, cyl_tan_dec(phi_up)])
 
         return bd.Plane.XY.offset(z_val) * bd.Face(bd.Wire([e_outer, e_dn_out, e_dn_cap, e_inner, e_up_cap, e_up_out]))
 
-    z_stations = [-z_join, -17.4, -15.0, -12.0, -8.5, -4.5, 0.0, 4.5, 8.5, 12.0, 15.0, 17.4, z_join]
+    z_stations = [-(z_join + 1.0), -z_join, -17.4, -15.0, -12.0, -8.5, -4.5, 0.0, 4.5, 8.5, 12.0, 15.0, 17.4, z_join, z_join + 1.0]
     center_loft = bd.loft([make_central_xy_face(zv) for zv in z_stations], ruled=False)
     return center_loft + make_end_stub(+1.0) + make_end_stub(-1.0)
 
@@ -493,23 +607,71 @@ def build_optb_upper_arch_in_frame(
     m5_clearance_dia: float = 5.4,
     dropout_inner_span: float = 184.0,
     pannier_tube_dia: float = 16.0,
+    chevron_clearance_mm: float = 0.15,
 ) -> bd.Part:
-    """Build Smooth Zero-Bulge Option B Upper Arch in arch-plane coordinates (`Z = 0` mid-plane)."""
+    """Build Active Standard Smooth Upper Arch with Yane-Okkake Chevron V-Saddle Scarf
+    in arch-plane coordinates (`Z = 0` mid-plane, V-trough facing `+Z` upward).
+    """
     pl_lap_pos, lap_len, spine_edge, pts_half, f0, f1 = get_smooth_optb_spine_and_lap_plane(dropout_inner_span)
+    pl_lap_neg = bd.Plane(
+        origin=(pl_lap_pos.origin.X, -pl_lap_pos.origin.Y, 0.0),
+        x_dir=(pl_lap_pos.x_dir.X, -pl_lap_pos.x_dir.Y, 0.0),
+        z_dir=(pl_lap_pos.z_dir.X, -pl_lap_pos.z_dir.Y, 0.0),
+    )
     half_drop = dropout_inner_span / 2.0
+    half_j = lap_len / 2.0
+    hc = chevron_clearance_mm / 2.0
 
     # 1. Slice directly from the shared continuous smooth C2 master U-arch (bit-for-bit identical
-    #    outer perimeter at `s = 0.0 mm` with `optb_foot_left` / `_right`!).
+    #    outer silhouette with `optb_foot_left` / `_right`!).
     u_arch = build_smooth_optb_master_u_arch(dropout_inner_span)
 
-    # Trim both legs cleanly at `s = lap_len - OPTB_TIP_RELIEF` (0.40 mm axial relief at bottom step)
-    # and cut away the inner half along `s = 0.0 .. lap_len + 16.0` across the Dual-45-deg V-key seam!
-    cut_face_in = bd.make_face(pl_lap_pos * bd.Polyline(optb_vkey_cutter_pts(True), close=True))
-    vkey_cut_pos = bd.extrude(cut_face_in, amount=lap_len + 20.0, dir=pl_lap_pos.z_dir)
-    end_trim_pos = lap_plane_at_s(pl_lap_pos, lap_len - OPTB_TIP_RELIEF) * bd.Pos(0.0, 0.0, 100.0) * bd.Box(80.0, 80.0, 200.0)
+    # Local Chevron V-trough cutter (`upper=True` keeps `z <= z_split - hc`) + lower leg trim at `x = +half_j`
+    x_b1 = OPTB_BOLT_S1 - half_j
+    x_b2 = OPTB_BOLT_S2 - half_j
+    z_pad_b2 = chevron_crown_pad_z(pl_lap_pos, pts_half, OPTB_BOLT_S2)
+    z_a_b1 = chevron_z_split(x_b1, 0.0, half_j) - hc
+    z_a_b2 = chevron_z_split(x_b2, 0.0, half_j) - hc
 
-    leg_cut_pos = vkey_cut_pos + end_trim_pos
-    u_arch = u_arch - leg_cut_pos - bd.mirror(leg_cut_pos, about=bd.Plane.XZ)
+    pad_b2_local = make_chevron_crown_pad(x_b2, z_pad_b2, top=False)
+    v_cut_local = make_chevron_v_cutter(
+        x_start=-half_j - OPTB_CHEVRON_JAW_RELIEF,
+        x_end=half_j + 20.0,
+        half_j=half_j,
+        z_shift=-hc,
+        upper=True,
+    )
+    end_trim_local = bd.Pos(half_j, 0.0, 0.0) * bd.Box(
+        280.0,
+        80.0,
+        120.0,
+        align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.CENTER),
+    )
+    leg_cut_local = v_cut_local + end_trim_local
+
+    ins1_cut_local = make_chevron_insert_cutter(
+        x_pos=x_b1,
+        z_split_val=z_a_b1,
+        inward_sign_z=-1.0,
+        insert_bore_dia=insert_bore_dia,
+        m5_clearance_dia=m5_clearance_dia,
+        hole_depth=8.8,
+        tail_depth=3.5,
+        relief_start_offset=-4.5,
+        relief_total_h=6.1,  # Flattens V-trough floor to `z_a_b1 - 1.6 mm`
+    )
+    b2_hole_local = bd.Pos(x_b2, 0.0, -z_pad_b2 - 1.0) * bd.Cylinder(
+        m5_clearance_dia / 2.0,
+        (z_a_b2 - (-z_pad_b2)) + 5.5,
+        align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+    )
+    chev_holes_local = ins1_cut_local + b2_hole_local
+
+    pl_chev_pos = get_chevron_plane(pl_lap_pos, lap_len)
+    pl_chev_neg = get_chevron_plane(pl_lap_neg, lap_len)
+
+    u_arch = u_arch + (pl_chev_pos * pad_b2_local) + (pl_chev_neg * pad_b2_local)
+    u_arch = u_arch - (pl_chev_pos * leg_cut_local) - (pl_chev_neg * leg_cut_local)
 
     # 2. Reinforced Pannier Cross-Tubes with Organic Aerodynamic Upper/Lower Blends
     sy_pan = 1.0 if abs(dropout_inner_span - 184.0) < 1e-6 else (
@@ -531,26 +693,9 @@ def build_optb_upper_arch_in_frame(
     if side_pos is not None:
         arch = arch + side_pos + bd.mirror(side_pos, about=bd.Plane.XZ)
 
-    # 4. Cut 2x Ø5.4 mm M5 Lap Cross-Bolt Bores + Ø9.6 x 1.3 mm Shallow Outer Spotfaces per leg
-    r_m5 = m5_clearance_dia / 2.0
-    r_spot = 4.8
-    lap_bolt_pts = [
-        (0.0, -2.0),
-        (r_m5, -2.0),
-        (r_m5, OPTB_SPOTFACE_X),
-        (r_spot, OPTB_SPOTFACE_X),
-        (r_spot, 12.0),
-        (0.0, 12.0),
-    ]
-    lap_bolt_cutter = bd.revolve(bd.make_face(bd.Plane.XZ * bd.Polyline(lap_bolt_pts, close=True)), bd.Axis.Z)
-
-    bolts_pos = None
-    for s_bolt in (OPTB_BOLT_S1, OPTB_BOLT_S2):
-        pt_b = pl_lap_pos.origin + pl_lap_pos.z_dir * s_bolt
-        pl_bolt = bd.Plane(origin=pt_b, z_dir=pl_lap_pos.x_dir)
-        cb = pl_bolt * lap_bolt_cutter
-        bolts_pos = cb if bolts_pos is None else (bolts_pos + cb)
-    arch = arch - bolts_pos - bd.mirror(bolts_pos, about=bd.Plane.XZ)
+    # 4. Cut Chevron Scarf M5 Insert 1 Pockets (`s = 12.0 mm`, +Z V-trough -> -Z) &
+    #    Bolt 2 Clearance Holes (`s = 32.5 mm`, -Z crown pad -> V-trough) on both legs
+    arch = arch - (pl_chev_pos * chev_holes_local) - (pl_chev_neg * chev_holes_local)
 
     # 5. Cut 6x M5 Heatset Insert Bores (2x Top Pivot + 4x Pannier Bars)
     r_ins = insert_bore_dia / 2.0
@@ -574,36 +719,34 @@ def build_optb_upper_arch_in_frame(
             arch = arch - (bd.Pos(spec.PANNIER_U, sign_y * y_pan, -half_len_pan) * ins_cutter)
             arch = arch - (bd.Pos(spec.PANNIER_U, sign_y * y_pan, half_len_pan) * bd.Rot(180.0, 0.0, 0.0) * ins_cutter)
 
-    # Bisect along symmetry planes (Y=0, Z=0) and mid-span (X=-105) for clean Netgen FEA quadrature
+    # Bisect along symmetry plane (Y=0) and upper mid-span (X=-105, clear of Chevron scarf) for clean FEA meshing
     h_pos = bd.split(arch, bisect_by=bd.Plane.XZ, keep=bd.Keep.TOP)
     h_neg = bd.split(arch, bisect_by=bd.Plane.XZ, keep=bd.Keep.BOTTOM)
     fuser1 = BRepAlgoAPI_Fuse(h_pos.wrapped, h_neg.wrapped)
     fuser1.Build()
-    arch_yz = bd.Part(fuser1.Shape())
-    z_pos = bd.split(arch_yz, bisect_by=bd.Plane.XY, keep=bd.Keep.TOP)
-    z_neg = bd.split(arch_yz, bisect_by=bd.Plane.XY, keep=bd.Keep.BOTTOM)
-    fuser2 = BRepAlgoAPI_Fuse(z_pos.wrapped, z_neg.wrapped)
+    arch_y = bd.Part(fuser1.Shape())
+    x_top = bd.split(arch_y, bisect_by=bd.Plane.YZ.offset(-105.0), keep=bd.Keep.TOP)
+    x_bot = bd.split(arch_y, bisect_by=bd.Plane.YZ.offset(-105.0), keep=bd.Keep.BOTTOM)
+    fuser2 = BRepAlgoAPI_Fuse(x_top.wrapped, x_bot.wrapped)
     fuser2.Build()
-    arch_xyz = bd.Part(fuser2.Shape())
-    x_top = bd.split(arch_xyz, bisect_by=bd.Plane.YZ.offset(-105.0), keep=bd.Keep.TOP)
-    x_bot = bd.split(arch_xyz, bisect_by=bd.Plane.YZ.offset(-105.0), keep=bd.Keep.BOTTOM)
-    fuser3 = BRepAlgoAPI_Fuse(x_top.wrapped, x_bot.wrapped)
-    fuser3.Build()
-    fixer = ShapeFix_Shape(fuser3.Shape())
+    fixer = ShapeFix_Shape(fuser2.Shape())
     fixer.Perform()
     return bd.Part(fixer.Shape()).solids()[0]
 
 
 @model
 def carbon_arch_asa_optb_upper():
-    """Smooth Zero-Bulge Option B Printable Upper Arch (`~279.9 x 191.9 x 80.0 mm`, Dual-V-Key Lap)."""
+    """Smooth Printable Upper Arch with Yane-Okkake Chevron V-Saddle Scarf (`~235.4 x 181.8 x 80.0 mm`,
+    fits `256 x 256 mm` print beds flat with zero joint overhangs).
+    """
     body = build_optb_upper_arch_in_frame(
         with_pannier_mounts=True,
-        insert_bore_dia=MOD_INSERT_DIA,
+        insert_bore_dia=float(MOD_INSERT_DIA),
         insert_bore_depth=OPTB_UPPER_INSERT_DEPTH,
-        m5_clearance_dia=MOD_M5_DIA,
-        dropout_inner_span=MOD_DROPOUT_SPAN,
-        pannier_tube_dia=MOD_PANNIER_DIA,
+        m5_clearance_dia=float(MOD_M5_DIA),
+        dropout_inner_span=float(MOD_DROPOUT_SPAN),
+        pannier_tube_dia=float(MOD_PANNIER_DIA),
+        chevron_clearance_mm=float(OPTB_CHEVRON_CLEARANCE),
     )
     z_min = body.bounding_box().min.Z
     body = bd.Pos(0.0, 0.0, -z_min) * body
@@ -617,16 +760,17 @@ def carbon_arch_asa_optb_upper():
 
 @model
 def carbon_arch_asa_optb_upper_no_mounts():
-    """Smooth Zero-Bulge Option B Upper Arch WITHOUT Pannier Mounts (`~279.9 x 191.9 x 38.0 mm`,
-    `-52.5%` Z-height, sleek top-deck / trunk-bag setup; uses identical feet, TPU bumpers & top stay).
+    """Smooth Upper Arch WITHOUT Pannier Mounts (`~235.4 x 181.8 x 38.0 mm`, `-52.5%` Z-height,
+    fits `256 x 256 mm` print beds flat; uses identical Chevron feet, TPU bumpers & top stay).
     """
     body = build_optb_upper_arch_in_frame(
         with_pannier_mounts=False,
-        insert_bore_dia=MOD_INSERT_DIA,
+        insert_bore_dia=float(MOD_INSERT_DIA),
         insert_bore_depth=OPTB_UPPER_INSERT_DEPTH,
-        m5_clearance_dia=MOD_M5_DIA,
-        dropout_inner_span=MOD_DROPOUT_SPAN,
-        pannier_tube_dia=MOD_PANNIER_DIA,
+        m5_clearance_dia=float(MOD_M5_DIA),
+        dropout_inner_span=float(MOD_DROPOUT_SPAN),
+        pannier_tube_dia=float(MOD_PANNIER_DIA),
+        chevron_clearance_mm=float(OPTB_CHEVRON_CLEARANCE),
     )
     z_min = body.bounding_box().min.Z
     body = bd.Pos(0.0, 0.0, -z_min) * body

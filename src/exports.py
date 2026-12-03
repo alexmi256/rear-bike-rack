@@ -1,10 +1,14 @@
 """Export standing 3D-printable deliverables (STL, 3MF, STEP, GLB) for the active standard
-Smooth Dual-V-Key Stepped Half-Lap ASA + OEM-Style Tapered Slip-On `95A TPU` Bumper Rack:
-- `carbon_arch_asa_optb_upper` (ASA Smooth Upper Arch WITH Pannier Mounts, `80.0 mm` Z height)
-- `carbon_arch_asa_optb_upper_no_mounts` (ASA Smooth Upper Arch WITHOUT Pannier Mounts, `37.8 mm` Z height)
-- `carbon_arch_asa_optb_foot_left` / `_right` (ASA Standard 0 mm -> 418 mm Smooth Lower Feet)
-- `carbon_arch_asa_optb_foot_left_tall_p20` / `_right_tall_p20` (ASA Tall +20 mm -> 438 mm Smooth Feet)
-- `carbon_arch_tpu_bumper_optb` (Universal OEM-Style Tapered Slip-On 95A TPU Bumper Sleeve, print x2)
+Smooth Yane-Okkake Chevron V-Saddle Scarf ASA + OEM-Style Tapered Slip-On `95A TPU` Bumper Rack
+(arch & standard feet sized for `256 x 256 mm` print beds!):
+- `carbon_arch_asa_optb_upper` (ASA Smooth Upper Arch WITH Pannier Mounts, `236.4 x 181.7 x 80.0 mm`)
+- `carbon_arch_asa_optb_upper_no_mounts` (ASA Smooth Upper Arch WITHOUT Pannier Mounts, `236.4 x 181.7 x 37.8 mm`)
+- `carbon_arch_asa_optb_foot_left` / `_right` (ASA Standard 0 mm -> 418 mm Smooth Lower Feet, `238.9 mm`, V-keel up)
+- `carbon_arch_asa_optb_foot_left_tall_p20` / `_right_tall_p20` (ASA Tall +20 mm -> 438 mm Smooth Feet, `258.9 mm`, V-keel up)
+- `carbon_arch_asa_optb_foot_left_tall_p40` / `_right_tall_p40` (ASA Tall +40 mm -> 458 mm Smooth Feet, `278.9 mm`, V-keel up)
+- `carbon_arch_asa_optb_foot_left_tall_p60` / `_right_tall_p60` (ASA Tall +60 mm -> 478 mm Smooth Feet, `298.9 mm`, V-keel up)
+- `carbon_arch_asa_optb_foot_left_tall_p80` / `_right_tall_p80` (ASA Tall +80 mm -> 498 mm Smooth Feet, `318.9 mm`, V-keel up)
+- `carbon_arch_tpu_bumper_optb` (Universal OEM-Style Tapered Slip-On 95A TPU Rub Bumper, print x2)
 - `carbon_top_stay_asa_strong` (ASA Reinforced A-Truss Top Wishbone Stay)
 - `carbon_rack_assembly_asa_optb` (Complete 6-Piece Assembled Rack WITH Pannier Mounts)
 - `carbon_rack_assembly_asa_optb_no_mounts` (Complete 6-Piece Assembled Rack WITHOUT Pannier Mounts)
@@ -20,8 +24,14 @@ from carbon_arch_asa_optb import (
 from carbon_arch_asa_optb_feet import (
     carbon_arch_asa_optb_foot_left,
     carbon_arch_asa_optb_foot_left_tall_p20,
+    carbon_arch_asa_optb_foot_left_tall_p40,
+    carbon_arch_asa_optb_foot_left_tall_p60,
+    carbon_arch_asa_optb_foot_left_tall_p80,
     carbon_arch_asa_optb_foot_right,
     carbon_arch_asa_optb_foot_right_tall_p20,
+    carbon_arch_asa_optb_foot_right_tall_p40,
+    carbon_arch_asa_optb_foot_right_tall_p60,
+    carbon_arch_asa_optb_foot_right_tall_p80,
 )
 from carbon_arch_tpu_bumper_optb import carbon_arch_tpu_bumper_optb
 from carbon_rack_assembly_asa_optb import (
@@ -39,6 +49,12 @@ ACTIVE_STANDARD_MODELS = [
     ("carbon_arch_asa_optb_foot_right", carbon_arch_asa_optb_foot_right),
     ("carbon_arch_asa_optb_foot_left_tall_p20", carbon_arch_asa_optb_foot_left_tall_p20),
     ("carbon_arch_asa_optb_foot_right_tall_p20", carbon_arch_asa_optb_foot_right_tall_p20),
+    ("carbon_arch_asa_optb_foot_left_tall_p40", carbon_arch_asa_optb_foot_left_tall_p40),
+    ("carbon_arch_asa_optb_foot_right_tall_p40", carbon_arch_asa_optb_foot_right_tall_p40),
+    ("carbon_arch_asa_optb_foot_left_tall_p60", carbon_arch_asa_optb_foot_left_tall_p60),
+    ("carbon_arch_asa_optb_foot_right_tall_p60", carbon_arch_asa_optb_foot_right_tall_p60),
+    ("carbon_arch_asa_optb_foot_left_tall_p80", carbon_arch_asa_optb_foot_left_tall_p80),
+    ("carbon_arch_asa_optb_foot_right_tall_p80", carbon_arch_asa_optb_foot_right_tall_p80),
     ("carbon_arch_tpu_bumper_optb", carbon_arch_tpu_bumper_optb),
     ("carbon_top_stay_asa_strong", carbon_top_stay_asa_strong),
     ("carbon_rack_assembly_asa_optb", carbon_rack_assembly_asa_optb),
