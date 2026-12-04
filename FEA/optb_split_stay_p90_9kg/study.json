@@ -1,0 +1,38 @@
+{
+  "fixtures": [
+    {
+      "faces": [
+        "top_stay_split_front/f:build_split_stay_body.body_gicghe5~5d6180ccbba9",
+        "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~961c0aa26c9a",
+        "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~a6048999c936"
+      ],
+      "type": "fixed"
+    }
+  ],
+  "loads": [
+    {
+      "faces": [
+        "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~b0c9a45d7699",
+        "top_stay_split_rear/f:build_split_top_stay_piece.part~2312e3ae4159"
+      ],
+      "type": "force",
+      "vector_N": [
+        0.0,
+        0.0,
+        -88.29
+      ]
+    },
+    {
+      "type": "gravity",
+      "vector_g": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    }
+  ],
+  "mesh": {
+    "size_mm": 6.5
+  },
+  "margin": 2.0
+}

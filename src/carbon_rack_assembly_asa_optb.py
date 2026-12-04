@@ -1,6 +1,6 @@
-"""Active Standard — Smooth 6-Piece Modular ASA (Yane-Okkake Chevron V-Saddle Scarf) + OEM-Style
-Slip-On `95A TPU` Rub-Bumper Rack (`carbon_rack_assembly_asa_optb.py`), including With-Mounts,
-No-Mounts, and 4-Piece Clamped FEA Frame models.
+"""Active Standard — Smooth 7-Piece Modular ASA (Yane-Okkake Chevron V-Saddle Arch + Keyed Bridle
+Split Top Stay) + OEM-Style Slip-On `95A TPU` Rub-Bumper Rack (`carbon_rack_assembly_asa_optb.py`),
+including With-Mounts, No-Mounts, and 5-Piece Clamped FEA Frame models.
 """
 
 import build123d as bd
@@ -18,7 +18,11 @@ from carbon_arch_asa_optb import (
 )
 from carbon_arch_asa_optb_feet import build_optb_foot_in_frame
 from carbon_arch_tpu_bumper_optb import build_tpu_bumper_optb, get_optb_bumper_plane
-from carbon_top_stay_asa_strong import STRONG_STAY_SPAN, carbon_top_stay_asa_strong
+from carbon_top_stay_asa_split import (
+    SPLIT_CLEARANCE,
+    split_stay_layout,
+    split_stay_pair,
+)
 
 
 def _build_optb_parts(
@@ -26,6 +30,8 @@ def _build_optb_parts(
     include_tpu: bool = True,
     foot_offset_mm: float = 0.0,
     chevron_clearance_mm: float = 0.15,
+    stay_extension_mm: float = 0.0,
+    stay_clearance_mm: float | None = None,
 ):
     upper_in_frame = build_optb_upper_arch_in_frame(
         with_pannier_mounts=with_pannier_mounts,
@@ -42,7 +48,12 @@ def _build_optb_parts(
         chevron_clearance_mm=chevron_clearance_mm,
     )
 
-    stay_raw = carbon_top_stay_asa_strong().shape
+    stay_c = float(SPLIT_CLEARANCE) if stay_clearance_mm is None else stay_clearance_mm
+    stay_front_raw, stay_rear_raw = split_stay_pair(
+        extension_mm=stay_extension_mm,
+        clearance_mm=stay_c,
+    )
+    stay_span = split_stay_layout(stay_extension_mm)["span"]
     rot_y_deg = -(90.0 - spec.ARCH_RAKE_DEG)
     xform = bd.Rot(0.0, rot_y_deg, 0.0)
 
@@ -56,7 +67,9 @@ def _build_optb_parts(
     upper_placed = lift * upper_c
     foot_l_placed = lift * foot_l_c
     foot_r_placed = lift * foot_r_c
-    stay_placed = bd.Pos(-STRONG_STAY_SPAN, 0.0, z_lift - spec.STAY_HEIGHT / 2.0) * stay_raw
+    stay_xform = bd.Pos(-stay_span, 0.0, z_lift - spec.STAY_HEIGHT / 2.0)
+    stay_front_placed = stay_xform * stay_front_raw
+    stay_rear_placed = stay_xform * stay_rear_raw
 
     for part, lbl, col in [
         (upper_placed, "optb_upper_arch", "#1E2A38"),
@@ -67,7 +80,8 @@ def _build_optb_parts(
         part.material = plastics.asa(process=fdm(layer_height_mm=0.2))
         part.material.pbr = part.material.pbr.override(roughness=0.38)
         part.color = col
-    stay_placed.label = "carbon_top_stay_asa_strong"
+    stay_front_placed.label = "top_stay_split_front"
+    stay_rear_placed.label = "top_stay_split_rear"
 
     children = [upper_placed, foot_l_placed, foot_r_placed]
 
@@ -93,28 +107,35 @@ def _build_optb_parts(
             part.color = "#141619"
         children.extend([tpu_l_placed, tpu_r_placed])
 
-    children.append(stay_placed)
+    children.extend([stay_rear_placed, stay_front_placed])
 
+    # Articulated arch-to-stay pivot: rear stay pivots on arch, front stay is rigidly bolted to rear stay
     pivot_joint = bd.RevoluteJoint(
         "arch_pivot",
         upper_placed,
         axis=bd.Axis((0.0, 0.0, z_lift), (0.0, 1.0, 0.0)),
         angular_range=(-10.0, 45.0),
     )
-    bd.RigidJoint("arch_pivot", stay_placed, pivot_joint.location)
-    pivot_joint.connect_to(stay_placed.joints["arch_pivot"], angle=0.0)
+    bd.RigidJoint("arch_pivot", stay_rear_placed, pivot_joint.location)
+    pivot_joint.connect_to(stay_rear_placed.joints["arch_pivot"], angle=0.0)
+
+    splice_loc = bd.Location((-stay_span + split_stay_layout(stay_extension_mm)["x_b"], 0.0, z_lift))
+    bd.RigidJoint("stay_splice", stay_rear_placed, splice_loc)
+    bd.RigidJoint("stay_splice", stay_front_placed, splice_loc)
+    stay_rear_placed.joints["stay_splice"].connect_to(stay_front_placed.joints["stay_splice"])
     return children
 
 
 @model
 def carbon_rack_assembly_asa_optb():
-    """Smooth 6-Piece Modular Rack Assembly (Chevron V-Saddle Scarf + Pannier Mounts + 2x OEM TPU Bumpers)."""
+    """Smooth 7-Piece Modular Rack Assembly (Chevron V-Saddle Arch + Split Top Stay + 2x OEM TPU Bumpers)."""
     assy = bd.Compound(
         children=_build_optb_parts(
             with_pannier_mounts=True,
             include_tpu=True,
             foot_offset_mm=float(FOOT_LENGTH_OFFSET),
             chevron_clearance_mm=float(OPTB_CHEVRON_CLEARANCE),
+            stay_clearance_mm=float(SPLIT_CLEARANCE),
         ),
         label="carbon_rack_assembly_asa_optb",
     )
@@ -126,13 +147,14 @@ def carbon_rack_assembly_asa_optb():
 
 @model
 def carbon_rack_assembly_asa_optb_no_mounts():
-    """Smooth 6-Piece Modular Rack Assembly WITHOUT Pannier Mounts (Chevron V-Saddle Scarf + 2x OEM TPU Bumpers)."""
+    """Smooth 7-Piece Modular Rack Assembly WITHOUT Pannier Mounts (Chevron Arch + Split Top Stay + 2x TPU)."""
     assy = bd.Compound(
         children=_build_optb_parts(
             with_pannier_mounts=False,
             include_tpu=True,
             foot_offset_mm=float(FOOT_LENGTH_OFFSET),
             chevron_clearance_mm=float(OPTB_CHEVRON_CLEARANCE),
+            stay_clearance_mm=float(SPLIT_CLEARANCE),
         ),
         label="carbon_rack_assembly_asa_optb_no_mounts",
     )
@@ -144,8 +166,8 @@ def carbon_rack_assembly_asa_optb_no_mounts():
 
 @model
 def optb_asa_structural_frame():
-    """4-piece Smooth Chevron ASA structural frame for CalculiX FEA (omits non-structural TPU sleeves;
-    clamped bolted V-saddle at 0.0 mm contact with 0.25 mm open axial jaw relief).
+    """5-piece Smooth Chevron + Split-Stay ASA structural frame for CalculiX FEA (omits non-structural
+    TPU sleeves; clamped bolted joints at 0.0 mm seated contact).
     """
     assy = bd.Compound(
         children=_build_optb_parts(
@@ -153,6 +175,7 @@ def optb_asa_structural_frame():
             include_tpu=False,
             foot_offset_mm=0.0,
             chevron_clearance_mm=0.0,
+            stay_clearance_mm=0.0,
         ),
         label="optb_asa_structural_frame",
     )

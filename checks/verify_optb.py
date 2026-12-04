@@ -37,6 +37,15 @@ from carbon_rack_assembly_asa_optb import (
     carbon_rack_assembly_asa_optb_no_mounts,
     optb_asa_structural_frame,
 )
+from carbon_top_stay_asa_split import (
+    SPLIT_STAY_SIZES,
+    build_split_top_stay_piece,
+    carbon_top_stay_split_front,
+    carbon_top_stay_split_front_p30,
+    carbon_top_stay_split_front_p60,
+    carbon_top_stay_split_front_p90,
+    carbon_top_stay_split_rear,
+)
 from carbon_top_stay_asa_strong import carbon_top_stay_asa_strong
 
 
@@ -72,7 +81,12 @@ def main():
     fl_80 = carbon_arch_asa_optb_foot_left_tall_p80()
     fr_80 = carbon_arch_asa_optb_foot_right_tall_p80()
     tpu_doc = carbon_arch_tpu_bumper_optb()
-    stay_doc = carbon_top_stay_asa_strong()
+    stay_rear_doc = carbon_top_stay_split_rear()
+    stay_f0_doc = carbon_top_stay_split_front()
+    stay_f30_doc = carbon_top_stay_split_front_p30()
+    stay_f60_doc = carbon_top_stay_split_front_p60()
+    stay_f90_doc = carbon_top_stay_split_front_p90()
+    stay_1pc_doc = carbon_top_stay_asa_strong()
 
     for name, s, bed_mode in [
         ("optb_upper_arch (ASA)", up_doc.shape.solids()[0], "256_straight"),
@@ -88,7 +102,12 @@ def main():
         ("optb_foot_left_tall_p80", fl_80.shape.solids()[0], "256_diag"),
         ("optb_foot_right_tall_p80", fr_80.shape.solids()[0], "256_diag"),
         ("tpu_bumper_optb (95A TPU)", tpu_doc.shape.solids()[0], "256_straight"),
-        ("top_stay_asa_strong (ASA)", stay_doc.shape.solids()[0], "none"),
+        ("top_stay_split_rear (ASA)", stay_rear_doc.shape.solids()[0], "256_straight"),
+        ("top_stay_split_front (+0)", stay_f0_doc.shape.solids()[0], "256_straight"),
+        ("top_stay_split_front (+30)", stay_f30_doc.shape.solids()[0], "256_straight"),
+        ("top_stay_split_front (+60)", stay_f60_doc.shape.solids()[0], "256_straight"),
+        ("top_stay_split_front (+90)", stay_f90_doc.shape.solids()[0], "256_diag"),
+        ("top_stay_asa_strong (1-pc)", stay_1pc_doc.shape.solids()[0], "none"),
     ]:
         bb = s.bounding_box()
         diag_note = ""
@@ -102,7 +121,7 @@ def main():
             assert side < 245.0, f"{name} exceeds 256x256 mm diagonal bed (with brim margin): {side:.1f} mm"
         print(f"  {name:28s}: {bb.size.X:.2f} x {bb.size.Y:.2f} x {bb.size.Z:.2f} mm | vol={s.volume:.0f} mm^3{diag_note}")
 
-    print("\n=== 2. Verifying Both 6-Piece Assemblies (With & Without Pannier Mounts) ===")
+    print("\n=== 2. Verifying Both 7-Piece Assemblies (With & Without Pannier Mounts) ===")
     assy_doc = carbon_rack_assembly_asa_optb()
     assy_nm_doc = carbon_rack_assembly_asa_optb_no_mounts()
 
@@ -114,45 +133,73 @@ def main():
             p_fr = find_part(tree, "optb_foot_right")
             p_tl = find_part(tree, "tpu_bumper_optb_left")
             p_tr = find_part(tree, "tpu_bumper_optb_right")
-            p_st = find_part(tree, "carbon_top_stay_asa_strong")
+            p_sr = find_part(tree, "top_stay_split_rear")
+            p_sf = find_part(tree, "top_stay_split_front")
 
             ov_l = overlap_volume(p_up, p_fl)
             ov_r = overlap_volume(p_up, p_fr)
             ov_tl = overlap_volume(p_tl, p_up) + overlap_volume(p_tl, p_fl)
             ov_tr = overlap_volume(p_tr, p_up) + overlap_volume(p_tr, p_fr)
-            ov_st = overlap_volume(p_up, p_st)
+            ov_st = overlap_volume(p_up, p_sr) + overlap_volume(p_up, p_sf)
+            ov_sp = overlap_volume(p_sr, p_sf)
             gap_l = closest_points(p_up, p_fl).distance
             gap_r = closest_points(p_up, p_fr).distance
+            gap_sp = closest_points(p_sr, p_sf).distance
             gap_tl = min(closest_points(p_tl, p_up).distance, closest_points(p_tl, p_fl).distance)
             gap_tr = min(closest_points(p_tr, p_up).distance, closest_points(p_tr, p_fr).distance)
             print(
-                f"  [{assy_lbl:11s}] pose={pose_name:9s}: overlap(L,R,TPU_L,TPU_R,Stay)="
-                f"({ov_l:.5f}, {ov_r:.5f}, {ov_tl:.5f}, {ov_tr:.5f}, {ov_st:.5f}) mm^3 | "
-                f"scarf_gap=({gap_l:.4f}, {gap_r:.4f}) tpu_gap=({gap_tl:.3f}, {gap_tr:.3f}) mm"
+                f"  [{assy_lbl:11s}] pose={pose_name:9s}: overlap(L,R,TPU_L,TPU_R,Stay,Splice)="
+                f"({ov_l:.5f}, {ov_r:.5f}, {ov_tl:.5f}, {ov_tr:.5f}, {ov_st:.5f}, {ov_sp:.5f}) mm^3 | "
+                f"scarf_gap=({gap_l:.4f}, {gap_r:.4f}) stay_gap={gap_sp:.4f} tpu_gap=({gap_tl:.3f}, {gap_tr:.3f}) mm"
             )
-            assert max(ov_l, ov_r, ov_tl, ov_tr, ov_st) < 0.01, f"Overlap detected in {assy_lbl}/{pose_name}!"
+            assert max(ov_l, ov_r, ov_tl, ov_tr, ov_st, ov_sp) < 0.01, f"Overlap detected in {assy_lbl}/{pose_name}!"
             assert 0.08 < gap_l < 0.20 and 0.08 < gap_r < 0.20, f"Unexpected Chevron print gap: ({gap_l}, {gap_r})"
+            assert 0.10 < gap_sp < 0.20, f"Unexpected split-stay print gap: {gap_sp}"
 
-    print("\n=== 3. Verifying 4-Piece Clamped FEA Structural Frame (0.0 mm Seated V-Saddle) ===")
+    print("\n=== 3. Verifying 5-Piece Clamped FEA Structural Frame (0.0 mm Seated Joints) ===")
     fea_doc = optb_asa_structural_frame()
     fea_tree = posed(fea_doc, "level")
     f_up = find_part(fea_tree, "optb_upper_arch")
     f_fl = find_part(fea_tree, "optb_foot_left")
     f_fr = find_part(fea_tree, "optb_foot_right")
-    f_st = find_part(fea_tree, "carbon_top_stay_asa_strong")
+    f_sr = find_part(fea_tree, "top_stay_split_rear")
+    f_sf = find_part(fea_tree, "top_stay_split_front")
     ov_fl = overlap_volume(f_up, f_fl)
     ov_fr = overlap_volume(f_up, f_fr)
-    ov_fst = overlap_volume(f_up, f_st)
+    ov_fst = overlap_volume(f_up, f_sr) + overlap_volume(f_up, f_sf)
+    ov_fsp = overlap_volume(f_sr, f_sf)
     g_fl = closest_points(f_up, f_fl).distance
     g_fr = closest_points(f_up, f_fr).distance
+    g_fsp = closest_points(f_sr, f_sf).distance
     print(
-        f"  [fea_clamped] overlap(L,R,Stay)=({ov_fl:.5f}, {ov_fr:.5f}, {ov_fst:.5f}) mm^3 | "
-        f"seated_gap=({g_fl:.4f}, {g_fr:.4f}) mm"
+        f"  [fea_clamped] overlap(L,R,Stay,Splice)=({ov_fl:.5f}, {ov_fr:.5f}, {ov_fst:.5f}, {ov_fsp:.5f}) mm^3 | "
+        f"seated_gap(L,R,Stay)=({g_fl:.4f}, {g_fr:.4f}, {g_fsp:.4f}) mm"
     )
-    assert max(ov_fl, ov_fr, ov_fst) < 0.01, "Overlap detected in clamped FEA frame!"
-    assert max(g_fl, g_fr) < 0.02, f"Clamped FEA V-saddle gap > 0.02 mm: ({g_fl}, {g_fr})"
+    assert max(ov_fl, ov_fr, ov_fst, ov_fsp) < 0.01, "Overlap detected in clamped FEA frame!"
+    assert max(g_fl, g_fr, g_fsp) < 0.02, f"Clamped FEA seated gap > 0.02 mm: ({g_fl}, {g_fr}, {g_fsp})"
 
-    print("\n=== 4. Verifying Swappable Foot Length Offsets (0, +20, +40, +60, +80 mm) ===")
+    print("\n=== 4. Verifying Split Top Stay Size Extensions (+0, +30, +60, +90 mm) ===")
+    for ext in SPLIT_STAY_SIZES:
+        sf_p = build_split_top_stay_piece("front", ext, 0.15)
+        sr_p = build_split_top_stay_piece("rear", ext, 0.15)
+        sf_0 = build_split_top_stay_piece("front", ext, 0.0)
+        sr_0 = build_split_top_stay_piece("rear", ext, 0.0)
+        assert sf_p.is_valid and is_sound(sf_p) and sr_p.is_valid and is_sound(sr_p)
+        ov_p = overlap_volume(sf_p, sr_p)
+        gap_p = closest_points(sf_p, sr_p).distance
+        ov_0 = overlap_volume(sf_0, sr_0)
+        gap_0 = closest_points(sf_0, sr_0).distance
+        total_len = sr_p.bounding_box().max.X - sf_p.bounding_box().min.X
+        expected_len = 372.5 + ext
+        print(
+            f"  ext=+{ext:4.1f} mm -> total_len={total_len:.2f} mm (exp {expected_len:.1f}) | "
+            f"print_gap={gap_p:.4f} (ov={ov_p:.5f}) | seated_gap={gap_0:.4f} (ov={ov_0:.5f})"
+        )
+        assert abs(total_len - expected_len) < 0.1, f"Unexpected length {total_len} vs {expected_len}"
+        assert ov_p < 0.01 and 0.10 < gap_p < 0.20, f"Bad print fit for +{ext}: ov={ov_p}, gap={gap_p}"
+        assert ov_0 < 0.01 and gap_0 < 0.02, f"Bad seated fit for +{ext}: ov={ov_0}, gap={gap_0}"
+
+    print("\n=== 5. Verifying Swappable Foot Length Offsets (0, +20, +40, +60, +80 mm) ===")
     up_frame = build_optb_upper_arch_in_frame(chevron_clearance_mm=0.0)
     for offset in (0.0, 20.0, 40.0, 60.0, 80.0):
         f_off = build_optb_foot_in_frame(sign_y=1.0, foot_length_offset_mm=offset, chevron_clearance_mm=0.0)

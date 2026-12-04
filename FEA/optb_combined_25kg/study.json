@@ -2,7 +2,7 @@
   "fixtures": [
     {
       "faces": [
-        "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+        "top_stay_split_front/f:build_split_stay_body.body_gicghe5~5d6180ccbba9",
         "optb_foot_right/f:build_optb_foot_in_frame.foot_cmhhkl~48f3d05b6e9a",
         "optb_foot_right/f:build_optb_foot_in_frame.foot_cmhhkl2~b25ba6711899",
         "optb_foot_left/f:build_optb_foot_in_frame.foot_cmhhkl~48f3d05b6e9a",
@@ -28,7 +28,8 @@
     },
     {
       "faces": [
-        "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif4~2bf26eb10f2f"
+        "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~bd0420d06c93",
+        "top_stay_split_rear/f:build_split_top_stay_piece.part~04bbddc40e6e"
       ],
       "type": "force",
       "vector_N": [

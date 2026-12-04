@@ -5,7 +5,7 @@
   {
    "severity": "warning",
    "code": "solver_note",
-   "message": "243342 degrees of freedom: expect a slow solve; small features (thin walls, fillets, chamfers) set the mesh here (elements down to 0.012 mm), so a larger mesh.size_mm won't help much",
+   "message": "358410 degrees of freedom: expect a slow solve; small features (thin walls, fillets, chamfers) set the mesh here (elements down to 0.012 mm), so a larger mesh.size_mm won't help much",
    "location": null,
    "hint": null,
    "items": [],
@@ -18,36 +18,36 @@
    "refs": []
   }
  ],
- "summary": "solved optb_asa_structural_frame of 1de8cd07-15a4-5b26-af86-13fd756bccc3: weakest part 'optb_foot_left', peak 12.4894 MPa, safety factor 3.202",
+ "summary": "solved optb_asa_structural_frame of 1de8cd07-15a4-5b26-af86-13fd756bccc3: weakest part 'optb_foot_left', peak 12.5554 MPa, safety factor 3.185",
  "measurements": {
-  "max_von_mises_MPa": 12.4894,
-  "max_von_mises_gauss_MPa": 12.0626,
+  "max_von_mises_MPa": 12.5554,
+  "max_von_mises_gauss_MPa": 12.1239,
   "max_von_mises_at_mm": [
    -57.911,
    84.057,
    182.489
   ],
   "yield_MPa": 40.0,
-  "max_displacement_mm": 1.222341,
+  "max_displacement_mm": 1.22071,
   "max_displacement_at_mm": [
    17.896,
    58.895,
    322.821
   ],
   "applied_force_N": [
-   -51.8664,
-   31.1198,
-   -103.7327
+   -52.093,
+   31.2558,
+   -104.1859
   ],
   "reaction_force_N": [
-   51.8664,
-   -31.1198,
-   103.7327
+   52.093,
+   -31.2558,
+   104.1859
   ],
   "deformation_scale": 28.0,
-  "safety_factor": 3.202,
+  "safety_factor": 3.185,
   "weakest_part": "optb_foot_left",
-  "weakest_part_peak_MPa": 12.4894,
+  "weakest_part_peak_MPa": 12.5554,
   "weakest_part_peak_at_mm": [
    -57.911,
    84.057,
@@ -59,70 +59,85 @@
     "name": "optb_upper_arch",
     "material": "Asa_GENERIC",
     "yield_MPa": 40.0,
-    "peak_MPa": 11.648,
-    "peak_gauss_MPa": 11.1404,
+    "peak_MPa": 11.5885,
+    "peak_gauss_MPa": 11.0673,
     "peak_at_mm": [
      -63.916,
      70.512,
      229.558
     ],
-    "safety_factor": 3.434,
-    "max_displacement_mm": 1.222341
+    "safety_factor": 3.451,
+    "max_displacement_mm": 1.22071
    },
    {
     "ref": "optb_foot_left",
     "name": "optb_foot_left",
     "material": "Asa_GENERIC",
     "yield_MPa": 40.0,
-    "peak_MPa": 12.4894,
-    "peak_gauss_MPa": 12.0626,
+    "peak_MPa": 12.5554,
+    "peak_gauss_MPa": 12.1239,
     "peak_at_mm": [
      -57.911,
      84.057,
      182.489
     ],
-    "safety_factor": 3.202,
-    "max_displacement_mm": 1.070117
+    "safety_factor": 3.185,
+    "max_displacement_mm": 1.064608
    },
    {
     "ref": "optb_foot_right",
     "name": "optb_foot_right",
     "material": "Asa_GENERIC",
     "yield_MPa": 40.0,
-    "peak_MPa": 5.9237,
-    "peak_gauss_MPa": 4.0373,
+    "peak_MPa": 5.9786,
+    "peak_gauss_MPa": 4.0733,
     "peak_at_mm": [
      -63.14,
      -84.225,
      231.318
     ],
-    "safety_factor": 6.752,
-    "max_displacement_mm": 0.842656
+    "safety_factor": 6.69,
+    "max_displacement_mm": 0.836246
    },
    {
-    "ref": "carbon_top_stay_asa_strong",
-    "name": "carbon_top_stay_asa_strong",
+    "ref": "top_stay_split_rear",
+    "name": "top_stay_split_rear",
     "material": "Asa_GENERIC",
     "yield_MPa": 40.0,
-    "peak_MPa": 2.4227,
-    "peak_gauss_MPa": 2.3563,
+    "peak_MPa": 0.8016,
+    "peak_gauss_MPa": 0.7722,
     "peak_at_mm": [
-     -348.3,
-     4.0,
-     399.081
+     -5.632,
+     37.0,
+     394.281
     ],
-    "safety_factor": 16.51,
-    "max_displacement_mm": 0.999787
+    "safety_factor": 49.9,
+    "max_displacement_mm": 0.995448
+   },
+   {
+    "ref": "top_stay_split_front",
+    "name": "top_stay_split_front",
+    "material": "Asa_GENERIC",
+    "yield_MPa": 40.0,
+    "peak_MPa": 2.9243,
+    "peak_gauss_MPa": 2.6939,
+    "peak_at_mm": [
+     -348.932,
+     4.0,
+     397.346
+    ],
+    "safety_factor": 13.678,
+    "max_displacement_mm": 0.468055
    }
   ],
   "checks": [
    {
     "kind": "stress",
     "label": "Strength",
-    "value": 12.4894,
+    "value": 12.5554,
     "limit": 40.0,
     "unit": "MPa",
-    "ratio": 0.312305,
+    "ratio": 0.313972,
     "close_at": 0.5,
     "margin": 2.0,
     "status": "passes",
@@ -138,25 +153,25 @@
    }
   ],
   "mesh": {
-   "elements": 43973,
-   "straightened": 108,
-   "nodes": 81114,
-   "dofs": 243342,
+   "elements": 64952,
+   "straightened": 162,
+   "nodes": 119470,
+   "dofs": 358410,
    "size_mm": 15.1293,
    "order": 2,
    "mesher": "netgen",
    "solver": "calculix 2.23 (C3D10)"
   },
   "timings": {
-   "mesh_s": 10.252,
-   "solve_s": 10.194,
-   "stress_s": 0.042
+   "mesh_s": 12.528,
+   "solve_s": 14.144,
+   "stress_s": 0.053
   },
   "study": {
    "fixtures": [
     {
      "faces": [
-      "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+      "top_stay_split_front/f:build_split_stay_body.body_gicghe5~5d6180ccbba9",
       "optb_foot_right/f:build_optb_foot_in_frame.foot_cmhhkl~48f3d05b6e9a",
       "optb_foot_right/f:build_optb_foot_in_frame.foot_cmhhkl2~b25ba6711899",
       "optb_foot_left/f:build_optb_foot_in_frame.foot_cmhhkl~48f3d05b6e9a",
@@ -204,7 +219,7 @@
   "fixtures": [
    {
     "faces": [
-     "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
+     "top_stay_split_front/f:build_split_stay_body.body_gicghe5~5d6180ccbba9",
      "optb_foot_right/f:build_optb_foot_in_frame.foot_cmhhkl~48f3d05b6e9a",
      "optb_foot_right/f:build_optb_foot_in_frame.foot_cmhhkl2~b25ba6711899",
      "optb_foot_left/f:build_optb_foot_in_frame.foot_cmhhkl~48f3d05b6e9a",
@@ -212,9 +227,9 @@
     ],
     "type": "fixed",
     "reaction_N": [
-     51.8664,
-     -31.1198,
-     103.7327
+     52.093,
+     -31.2558,
+     104.1859
     ]
    }
   ],
@@ -261,36 +276,86 @@
    },
    {
     "between": [
-     "carbon_top_stay_asa_strong",
+     "top_stay_split_rear",
      "optb_upper_arch"
     ],
     "refs": [
-     "carbon_top_stay_asa_strong",
+     "top_stay_split_rear",
      "optb_upper_arch"
     ],
     "type": "bonded",
-    "area_mm2": 253.338,
+    "area_mm2": 211.7583,
     "gap_mm": 0.0,
     "interference_mm": 0.0,
     "faces": [
      "optb_upper_arch/face 134",
      "optb_upper_arch/face 143",
-     "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif6~708d10ff8f52",
-     "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif6~5450404a7bcf"
+     "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~44b8e8c5a8a2",
+     "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~8e7f0de7d4cd"
+    ]
+   },
+   {
+    "between": [
+     "top_stay_split_front",
+     "top_stay_split_rear"
+    ],
+    "refs": [
+     "top_stay_split_front",
+     "top_stay_split_rear"
+    ],
+    "type": "bonded",
+    "area_mm2": 2245.7326,
+    "gap_mm": 0.0,
+    "interference_mm": 0.0,
+    "faces": [
+     "top_stay_split_rear/f:build_split_top_stay_piece.part~9ca609cf6e6a",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part~a19b853724ea",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part~2b341ae6c9c4",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part~67f2345b5dbf",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part~345ecab8bfd6",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part~077d1e06210e",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk4~9c86cc7bf35d",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk4~caecdff1554c",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk4~7fbce23e27f9",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk2~320bb6c05104",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part~7f0a18c242a3",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk3~ef945f34ad35",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk~d4582ed5f1af",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk3~61962be04ba1",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk3~54418f70c01d",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk4~6d630566c06b",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk3~5a97d8df3f25",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~24a923daa97c",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~9dcef6b51c01",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~6c3a43bf255a",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~6136a3b630e0",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~ddf402cf8b23",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~2df94d0fc6d9",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~cf8960c1c098",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl3~1db91ce64f80",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl3~16b9e20c86de",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl3~11c97af604df",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl4~bb170b4aa24d",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl2~79ca058dc8ce",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl4~5741c1588c19",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl~62205eeb8055",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl4~e405bde754c8",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl3~1a89a45875f5",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl4~526430174ac7"
     ]
    }
   ],
   "overlaps": [],
   "refined": null,
   "named_faces": {
-   "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af": {
-    "ref": "carbon_top_stay_asa_strong/f:build_carbon_top_stay_asa_strong.stay_imciif5~315737b003af",
-    "ordinal": 9,
-    "area": 135.71680263507912,
+   "top_stay_split_front/f:build_split_stay_body.body_gicghe5~5d6180ccbba9": {
+    "ref": "top_stay_split_front/f:build_split_stay_body.body_gicghe5~5d6180ccbba9",
+    "ordinal": 7,
+    "area": 135.71680263507906,
     "center": [
-     -351.00000000000006,
-     -2.552296966606525e-16,
-     399.081312174229
+     -351.0,
+     -5.717390859622757e-14,
+     399.08131217422914
     ]
    },
    "optb_foot_right/f:build_optb_foot_in_frame.foot_cmhhkl~48f3d05b6e9a": {

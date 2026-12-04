@@ -1,6 +1,6 @@
 # Smooth Modular ASA + 95A TPU Pannier Rack — Engineering, CAD & Build Guide
 
-This standalone manual documents the **active standard build** of the Highend Carbon Pannier Rack-compatible direct-mount rear pannier rack: the **6-Piece Smooth Yane-Okkake Chevron V-Saddle Scarf ASA + OEM-Style Tapered Slip-On `95A TPU` Rub-Bumper System** (`carbon_rack_assembly_asa_optb`).
+This standalone manual documents the **active standard build** of the Highend Carbon Pannier Rack-compatible direct-mount rear pannier rack: the **7-Piece Smooth Yane-Okkake Chevron V-Saddle Scarf + Keyed-Bridle Split Top Stay ASA + OEM-Style Tapered Slip-On `95A TPU` Rub-Bumper System** (`carbon_rack_assembly_asa_optb`).
 
 > [!NOTE]
 > Earlier design iterations have been archived in [`./archive/`](./archive/) so the root workspace, [`./3MF/`](./3MF/), [`./STL/`](./STL/), [`./STEP/`](./STEP/), [`./GLB/`](./GLB/), [`./docs/images/`](./docs/images/), and [`./FEA/`](./FEA/) directories contain only files pertaining to this active standard build:
@@ -11,37 +11,42 @@ This standalone manual documents the **active standard build** of the Highend Ca
 
 ## 1. System Architecture & Bill of Printable Parts
 
-By cutting an interlocking **`44.5 mm` Yane-Okkake Chevron V-Saddle Scarf** directly into the thicker upper-mid smooth arch leg (`u = -180.0 .. -224.0 mm`, `14.37 × 32.20 mm → 13.87 × 30.00 mm`), and seating the closed `360°` **OEM-style tapered slip-on `95A TPU` rub bumper** cleanly below it in its authentic OEM lower-hook zone (`u = -228.0 .. -288.0 mm`), this architecture delivers:
-1. **Near-Isotropic X/Y Bending Strength & `837.1 mm²` Contact Area per Leg:** Unlike lateral half-laps that split the narrow `14 mm` leg thickness in half, the forward-tapered oblique Chevron scarf retains **`~74–76%` of full leg height at both roots** while its continuous `0.6|t|` V-trough / V-keel locks lateral sway, fore-aft shear, and torsion across **`837.1 mm²` of bonded V-saddle contact per leg (`1,674.2 mm²` total)**—keeping both inner wheel-facing and outer pannier-facing leg sides `100%` smooth and flush.
-2. **Arch & Standard Feet Fit Standard `256 × 256 mm` Printer Beds (`0` Joint Overhangs):** Moving the split up to `u = -180 .. -224 mm` shrinks the Upper Arch to **`236.4 × 181.7 mm`** and balances Standard (`0 mm`) Lower Feet at **`238.9 × 34.9 mm`**—both fit straight on `256 × 256 mm` beds (Bambu Lab X1C/P1S/A1, Prusa Core One/MK4) with `~17–20 mm` margin for ASA brims! Upper Arch V-troughs face `+Z` upward and printable Lower Feet are flipped `180°` around `X` so their V-keels also face `+Z` upward (`0` supports on mating faces).
-3. **Deep-Root Counter-Opposed M5 Clamping:** Two opposing M5 bolts per leg (`M5 × 25 mm` from `+Z` forward crown and `M5 × 20 mm` from `-Z` rear crown, seated on low-profile `50°`-ramped tangent washer pads) thread into `M5 × 5.8 mm` brass heatset inserts buried inside **`17–21 mm` deep solid ASA roots** (`≥ 3.8 mm` solid wall on both sides of the `Ø6.4 mm` insert bore).
-4. **Independent OEM-Zone `95A TPU` Rub Bumper & Frame-Size Modularity (`0 / +20 mm` Feet):** Two universal `95A TPU` sleeves (`~12.0 g` each, `0` supports, full unbroken `2.8 mm` outer rub pad) slide up from the narrower `22.6 mm` dropout shoes and self-wedge at `u = -228 .. -288 mm` (`4.0 mm` below the Chevron joint, allowing joint bolt inspection/retorquing without removing the bumpers). Swapping between standard `700c` (`418 mm`) and `+20 mm` Tall `29er` (`438 mm`) frames only requires printing a `~74–81 g` pair of lower feet.
+By pairing a **`44.5 mm` Yane-Okkake Chevron V-Saddle Scarf** on the smooth continuous arch legs (`u = -180.0 .. -224.0 mm`), a **2-Piece Full-Depth `46.4°` Trapezoidal Keyed Twin-Rail Bridle Top Stay** (`+0 / +30 / +60 / +90 mm` modular spans with 3 bungee cross-beams and sleek `R3.2 / R4.2 mm` filleted undersides), and closed `360°` **OEM-style tapered slip-on `95A TPU` rub bumpers** cleanly below the arch joint (`u = -228.0 .. -288.0 mm`), this architecture delivers:
+1. **100% Standard `256 × 256 mm` Printer-Bed Compatibility (`0` Joint Overhangs):** Every structural ASA part—Upper Arch (`236.4 × 181.7 mm`), Standard Lower Feet (`238.9 × 34.9 mm`), Split Top Stay Rear (`221.8 × 90.0 mm`), and Split Top Stay Front (`188.3 / 218.3 / 248.3 mm` straight; `+90 mm` at `226.5 mm` diagonal)—prints flat on standard `256 × 256 mm` beds (Bambu Lab X1C/P1S/A1, Prusa Core One/MK4) with zero supports on any mating joint face.
+2. **Near-Isotropic Arch Splice (`837.1 mm²` Contact per Leg) & Full-Depth Mid-Span Top Stay Splice (`2,264 mm²` Contact):** On the arch, the oblique Chevron scarf retains `~74–76%` of leg height at both roots with `0.6|t|` V-saddle interlock. On the top stay, splitting in plan view retains **100% of the `16.0 mm` vertical depth** across both halves where mid-span cargo bending peaks, transferring load across `46.4°` trapezoidal keys clamped by `4×` flush lateral `M5 × 16 mm` bolts into `M5 × 5.8 mm` heatset inserts.
+3. **3 Cargo Cross-Beams & Frame-Geometry Modularity (Feet `0..+80 mm`, Stay `+0..+90 mm`):** Three top-stay cross-beams (front rung, middle joint beam, rear rung) provide 3 enclosed cargo windows plus the rear open-U for flexible bungee cord hooking on a completely flat, bolt-free cargo deck. Swapping bike sizes only requires printing a pair of lower feet (`0 / +20 / +40 / +60 / +80 mm`) or a longer front top-stay half (`+0 / +30 / +60 / +90 mm`)—reusing the exact same upper arch, rear stay piece, and `95A TPU` bumpers.
+4. **Independent OEM-Zone `95A TPU` Rub Bumpers:** Two universal `95A TPU` sleeves (`~12.0 g` each, `0` supports, unbroken `2.8 mm` outer rub pad) slide up from the narrower `22.6 mm` dropout shoes and self-wedge at `u = -228 .. -288 mm` (`4.0 mm` below the Chevron joint, allowing joint bolt inspection/retorquing without removing the bumpers).
 
 | With Pannier Mounts & OEM TPU Bumpers | Side-Quarter Profile With TPU Bumpers |
 | :---: | :---: |
 | ![Assembled Smooth Standard Rack — With Pannier Mounts & OEM TPU Bumpers](docs/images/optb_assy_with_tpu_preview.png) | ![Assembled Smooth Standard Rack — Side-Quarter Profile With TPU Bumpers](docs/images/optb_assy_with_tpu_side.png) |
 
-| No-Mounts Variant (Top-Deck / Trunk-Bag Setup) | Bare Flush ASA Arch Without TPU Sleeves |
+| No-Mounts Variant (Top-Deck / Trunk-Bag Setup) | Bare Clamped 5-Part ASA Frame Without TPU Sleeves |
 | :---: | :---: |
-| ![Assembled Smooth Standard Rack — No-Mounts Variant (Top-Deck / Trunk-Bag Setup)](docs/images/optb_assy_no_mounts_preview.png) | ![Assembled Smooth Standard Rack — Bare Flush ASA Arch Without TPU Sleeves](docs/images/optb_assy_side.png) |
+| ![Assembled Smooth Standard Rack — No-Mounts Variant (Top-Deck / Trunk-Bag Setup)](docs/images/optb_assy_no_mounts_preview.png) | ![Bare Clamped 5-Part ASA Frame Without TPU Sleeves](docs/images/optb_assy_side.png) |
 
 ### Active Printable Deliverables (`./3MF/`, `./STL/`, `./STEP/`, `./GLB/`)
 
-*(Note: Model filenames retain their `_optb` identifier to keep exact provenance with the CAD modules and CalculiX FEA files and prevent accidental part mixing with archived Option A `_modular_` files in slicers.)*
+*(Note: Arch/foot filenames retain their `_optb` identifier to keep exact provenance with the CAD modules and CalculiX FEA files and prevent accidental part mixing with archived Option A `_modular_` files in slicers.)*
 
 | Component | File Base Name | Material | Qty | Print Bounds (`X × Y × Z`) | Est. Solid Mass |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **1A. Smooth Upper Arch (With Mounts)** | `carbon_arch_asa_optb_upper` | **ASA** | `1×` | `236.4 × 181.7 × 80.0 mm` | `~302 g` solid (`256 × 256` bed!) |
+| **1A. Smooth Upper Arch (With Mounts)** | `carbon_arch_asa_optb_upper` | **ASA** | `1×` | `236.4 × 181.7 × 80.0 mm` | `~302 g` solid (`256 × 256` straight) |
 | **1B. Smooth Upper Arch (No Mounts)** | `carbon_arch_asa_optb_upper_no_mounts` | **ASA** | Alt `1×` | `236.4 × 181.7 × 37.8 mm` | `~267 g` solid (`-52.7%` Z-height) |
 | **2. Standard Left Foot (`0 mm`)** | `carbon_arch_asa_optb_foot_left` | **ASA** | `1×` | `238.9 × 34.9 × 31.0 mm` | `~74 g` solid (`418.0 mm` arch; V-keel up) |
 | **3. Standard Right Foot (`0 mm`)** | `carbon_arch_asa_optb_foot_right` | **ASA** | `1×` | `238.9 × 34.9 × 31.0 mm` | `~74 g` solid (`418.0 mm` arch; V-keel up) |
 | **4. Universal OEM-Style Rub Bumper** | `carbon_arch_tpu_bumper_optb` | **`95A TPU`** | `2×` | `18.7 × 33.4 × 60.0 mm` | `~12.0 g` each (`~24.0 g` pair) |
-| **5. A-Truss Top Wishbone Stay** | `carbon_top_stay_asa_strong` | **ASA** | `1×` | `372.5 × 90.0 × 16.0 mm` | `~124 g` solid |
+| **5. Split Top Stay — Rear (Shared)** | `carbon_top_stay_split_rear` | **ASA** | `1×` | `221.8 × 90.0 × 16.0 mm` | `~92 g` solid (deck down; `256 × 256` straight) |
+| **6A. Split Top Stay — Front (Default)** | `carbon_top_stay_split_front` | **ASA** | `1×` | `188.3 × 67.7 × 16.0 mm` | `~78 g` solid (`351 mm` span; `256 × 256` straight) |
+| *6B. Split Top Stay — Front (`+30 mm`)* | `carbon_top_stay_split_front_p30` | **ASA** | Opt. | `218.3 × 67.7 × 16.0 mm` | `~87 g` solid (`381 mm` span; `256 × 256` straight) |
+| *6C. Split Top Stay — Front (`+60 mm`)* | `carbon_top_stay_split_front_p60` | **ASA** | Opt. | `248.3 × 67.7 × 16.0 mm` | `~95 g` solid (`411 mm` span; `256 × 256` straight/diag) |
+| *6D. Split Top Stay — Front (`+90 mm`)* | `carbon_top_stay_split_front_p90` | **ASA** | Opt. | `278.4 × 67.7 × 16.0 mm` | `~103 g` solid (`441 mm` span; `226.5 mm` diag @ `44°`) |
+| *Legacy 1-Piece Top Stay* | `carbon_top_stay_asa_strong` | **ASA** | Opt. | `372.5 × 90.0 × 16.0 mm` | `~124 g` solid (`354 × 370 mm` large bed only) |
 | *Alt: Tall Feet (`+20 mm`)* | `carbon_arch_asa_optb_foot_{left,right}_tall_p20` | **ASA** | Opt. | `258.9 × 34.9 × 31.0 mm` | `~81 g` solid each (`438.0 mm`; `191.7 mm` diag @ `40°`) |
 | *Alt: Tall Feet (`+40 mm`)* | `carbon_arch_asa_optb_foot_{left,right}_tall_p40` | **ASA** | Opt. | `278.9 × 34.9 × 31.0 mm` | `~87 g` solid each (`458.0 mm`; `205.6 mm` diag @ `41°`) |
 | *Alt: Tall Feet (`+60 mm`)* | `carbon_arch_asa_optb_foot_{left,right}_tall_p60` | **ASA** | Opt. | `298.9 × 34.9 × 31.0 mm` | `~93 g` solid each (`478.0 mm`; `219.8 mm` diag @ `41°`) |
 | *Alt: Tall Feet (`+80 mm`)* | `carbon_arch_asa_optb_foot_{left,right}_tall_p80` | **ASA** | Opt. | `318.9 × 34.9 × 31.0 mm` | `~100 g` solid each (`498.0 mm`; `233.9 mm` diag @ `41°`) |
-| *Reference Assemblies* | `carbon_rack_assembly_asa_optb[_no_mounts]` | Multi | Ref | `402.1 × 210.8 × 426.0 mm` (`382.0 × 210.8 × 419.6`) | `~598 g` (`~563 g` no-mounts); do not slice directly |
+| *Reference Assemblies* | `carbon_rack_assembly_asa_optb[_no_mounts]` | Multi | Ref | `402.1 × 210.8 × 426.0 mm` (`382.0 × 210.8 × 419.6`) | `~644 g` (`~609 g` no-mounts); do not slice directly |
 
 ---
 
@@ -56,11 +61,20 @@ All mounting interfaces preserve `100%` drop-in compatibility with Highend Carbo
 - **Pannier Cross-Tube Datum (`PANNIER_U`):** `u = -61.0 mm` below the top wishbone pivot axis; `111.0 mm` lateral center-to-center spacing (`Y = ±55.50 mm`); `80.0 mm` fore-aft bar length (`w = ±40.0 mm`); `Ø16.0 mm` outer clamping stubs (`15.0 mm` long per end) stepping via `51.3°` self-supporting tapers (`R2.8 mm` concave root fillets) into a `Ø21.6 mm` reinforced central collar.
 - **Top Wishbone Stay Datum (`STAY_PIVOT_SPAN`):** `351.0 mm` center-to-center from front seatpost M5 clevis (`8.0 mm` tongue width) to rear arch pivot axis (`74.0 mm` inner / `90.0 mm` outer lug span; `RevoluteJoint` articulation range `-10°` to `+45°`).
 
-### Print-Bed Strategy (`256 × 256 mm` Arch & Feet; `354 × 370 mm` for Top Stay)
+### Print-Bed Strategy (`100%` Standard `256 × 256 mm` Print-Bed Compatible!)
 1. **Plate 1A (ASA — Upper Arch on `256 × 256 mm` Bed):** Place `carbon_arch_asa_optb_upper` (or `_no_mounts`, **`236.4 × 181.7 mm`**) flat on `Z = 0` with its **Chevron V-troughs facing `+Z` upward** (`0` supports on mating V-trough faces; build-plate-only support under the rounded underside).
-2. **Plate 1B (ASA — Lower Feet on `256 × 256 mm` Bed):** Place `carbon_arch_asa_optb_foot_left` and `carbon_arch_asa_optb_foot_right` (**`238.9 × 34.9 mm`** each, pre-flipped `180°` so their **Chevron V-keels face `+Z` upward**) side-by-side straight on a `256 × 256 mm` bed (on a `354 × 370 mm` bed, both feet fit right next to the Upper Arch on a single plate). Optional `+20 mm` Tall feet (`258.9 × 34.9 mm`) fit on a `256 × 256 mm` bed rotated `~15°` diagonally.
-3. **Plate 2 (ASA — Top Wishbone Stay):** Place `carbon_top_stay_asa_strong` (`372.5 × 90.0 × 16.0 mm`) flat on `Z = 0` **rotated `35°` diagonally** across a `354 × 370 mm` bed (`372.5 cos 35° + 90.0 sin 35° = 356.8 mm < 370 mm`; `372.5 sin 35° + 90.0 cos 35° = 287.4 mm < 354 mm`).
+2. **Plate 1B (ASA — Lower Feet on `256 × 256 mm` Bed):** Place `carbon_arch_asa_optb_foot_left` and `carbon_arch_asa_optb_foot_right` (**`238.9 × 34.9 mm`** each, pre-flipped `180°` so their **Chevron V-keels face `+Z` upward**) side-by-side straight on a `256 × 256 mm` bed. Optional Tall feet (`+20/+40/+60/+80 mm`) fit on a `256 × 256 mm` bed rotated `~40–41°` diagonally.
+3. **Plate 2 (ASA — Two-Piece Split Top Stay on `256 × 256 mm` Bed):** Place `carbon_top_stay_split_rear` (**`221.8 × 90.0 × 16.0 mm`**) and your chosen `carbon_top_stay_split_front` (**`188.3 / 218.3 / 248.3 × 67.7 mm`** straight; `+90 mm` **`278.4 × 67.7 mm`** rotated `44°` diagonally → `226.5 mm` square envelope) **flat deck-face-down on `Z = 0`** (`0` supports! Both fit side-by-side on a single `256 × 256` plate for Default and `+30 mm` sizes). *(Legacy 1-piece `carbon_top_stay_asa_strong` remains available for `354 × 370 mm` beds at `35°` diagonal.)*
 4. **Plate 3 (`95A TPU` — Universal OEM-Style Rub Bumpers):** Print `2×` `carbon_arch_tpu_bumper_optb` (`18.7 × 33.4 × 60.0 mm`) standing vertically on `Z = 0` with the **wider top end (`u = -228.0 mm`) down on the build plate** (`0 mm²` overhangs under `45°`, `0` supports).
+
+### Swappable Top Stay Length Table (`extension_mm`, `src/carbon_top_stay_asa_split.py`)
+
+| Variant | `extension_mm` | Front Piece Print Bounds | Pivot-to-Pivot Span | Total Assembled Length | `256 × 256` Bed Fit (with Shared `221.8 × 90.0 mm` Rear) |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Default (`+0 mm`)** | `0.0 mm` | `188.3 × 67.7 × 16.0 mm` | `351.0 mm` | `372.5 mm` | Straight (`68 mm` margin; pairs on 1 plate with rear!) |
+| **Extended (`+30 mm`)** | `+30.0 mm` | `218.3 × 67.7 × 16.0 mm` | `381.0 mm` | `402.5 mm` | Straight (`38 mm` margin; pairs on 1 plate with rear!) |
+| **Extended (`+60 mm`)** | `+60.0 mm` | `248.3 × 67.7 × 16.0 mm` | `411.0 mm` | `432.5 mm` | Straight (`8 mm` margin) or `~204 mm` diag @ `43°` |
+| **Extended (`+90 mm`)** | `+90.0 mm` | `278.4 × 67.7 × 16.0 mm` | `441.0 mm` | `462.5 mm` | Diagonal (`226.5 mm` @ `44°`, `29.5 mm` brim margin) |
 
 ### Swappable Lower Foot Sizing Table (`foot_length_offset_mm`)
 
@@ -108,16 +122,23 @@ All mounting interfaces preserve `100%` drop-in compatibility with Highend Carbo
 - **Top Wishbone Pivot Bosses (`u = 0, w = 0`):** `74.0 mm` span (`Y = ±37.0 mm`), `Ø16.0 mm` outer boss diameter (`4.8 mm` radial wall around `Ø6.4 × 16.5 mm` M5 heatset insert bore + `Ø5.0 × 3.5 mm` thread relief to `20.0 mm` total depth; `34.0 mm` solid core between left/right bores), flaring via `R2.5 mm` concave root fillets into a `Ø21.2 mm` central crown bar.
 - **Reinforced Pannier Cross-Tubes (`u = -61.0 mm, Y = ±55.5 mm`):** `80.0 mm` total fore-aft length (`w = -40.0 .. +40.0 mm`); `Ø16.0 mm` hook-clamping ends (`|w| = 25.0 .. 40.0 mm`) tapering at `51.3°` (`R2.8 mm` fillet) into a `Ø21.6 mm` central sleeve (`|w| ≤ 21.5 mm`) joined to the leg by a `39 → 48 mm` aerodynamic fairing; `4×` blind `Ø6.4 × 16.5 mm` M5 heatset insert bores (`+3.5 mm` `Ø5.0` relief to `20.0 mm`, leaving a solid `40.0 mm` central core so `M5 × 15 mm` inserts bridge past the `14.0 mm` Z-layer root fillet).
 
-### 3.2 A-Truss Top Wishbone Stay (`src/carbon_top_stay_asa_strong.py`)
+### 3.2 Two-Piece Split Top Wishbone Stay (`src/carbon_top_stay_asa_split.py`)
 
-![A-Truss Top Wishbone Stay Blueprint](docs/images/mod_blueprint_3_top_stay_atruss.png)
+| Assembled Two-Piece Split Top Stay (`351 mm` Default, 3 Cargo Cross-Beams) | Exploded `46.4°` Trapezoidal Keyed Twin-Rail Bridle Joint |
+| :---: | :---: |
+| ![Assembled Two-Piece Split Top Stay](docs/images/optb_split_stay_iso.png) | ![Exploded Keyed Bridle Split Top Stay](docs/images/optb_split_stay_exploded.png) |
 
-![Reinforced Top Wishbone Stay CAD View](docs/images/strong_stay_top.png)
+| Printable Rear Piece (`221.8 × 90.0 mm`, Deck Down, `R3.2/R4.2 mm` Underside Up) | Printable Front Piece (`188.3 × 67.7 mm`, Deck Down, `0` Supports) |
+| :---: | :---: |
+| ![Printable Rear Split Top Stay](docs/images/optb_split_stay_rear_print.png) | ![Printable Front Split Top Stay](docs/images/optb_split_stay_front_print.png) |
 
-- **Overall Envelope:** `372.5 mm` (`X = -9.5 .. +363.0 mm`) × `90.0 mm` (`Y = ±45.0 mm`) × `16.0 mm` (`Z = 0 .. 16.0 mm`), `0 mm²` overhangs under `45°` (`47.7°` nose/tail end bevels: `3.4 × 3.8 mm`).
-- **Front Seatpost Clevis Tongue:** `8.0 mm` wide (`Y = ±4.0 mm` from `X = -9.5` to `+13.5 mm`) with `Ø5.4 mm` M5 transverse bore at `(X = 0, Z = 8.0 mm)` (`9.5 mm` front tip ligament) + `38.5 mm` solid Y-crotch gusset (`X = 13.5 .. 52.0 mm`, `R18 / R28 mm` outer fillets, `R9.5 mm` inner window fillet).
-- **Twin Wishbone Blades & Mid-Span A-Truss Bridge:** `8.5 × 16.0 mm` rectangular blades (`2.24×` higher lateral `I_min` than `6.5 mm` carbon blades) tied together at `X = 178.0 .. 188.0 mm` by a `10.0 × 16.0 mm` crossbar (`R8.0 mm` fillets at all 4 window corners, `~9×` higher lateral buckling resistance).
-- **Rear Pivot Lugs (`X = 351.0 mm`):** `74.0 mm` inner span (`Y = ±37.0 mm`), `90.0 mm` outer span (`Y = ±45.0 mm`, `8.0 mm` lug width), `Ø5.4 mm` M5 bore with shallow `Ø9.4 × 1.8 mm` outer counterbore leaving a **`6.2 mm` solid clamped lug web** (`12.0 mm` rear tip margin to `X = 363.0 mm`).
+- **Three Cargo Cross-Beams (Multi-Position Bungee Tie-Downs):** Front cross-beam (`10.0 mm` wide), middle keyed-bridle splice beam (`54.0 mm` long), and rear cross-beam (`10.0 mm` wide, `99 mm` clear ahead of the arch pivot) create **3 enclosed cargo windows + the rear open-U** so bungee hooks can anchor at multiple fore-aft positions while leaving a completely flat, hardware-free cargo deck on top.
+- **Full-Depth `46.4°` Trapezoidal Keyed Twin-Rail Bridle Joint (`2,264 mm²` Seated Contact):**
+  - Splits in plan view at `|Y| = 20.5 mm` across a `38.0 mm` overlap (`x = span - 210 .. span - 172 mm`) so **both halves retain 100% of the full `16.0 mm` beam depth** right where mid-span cargo bending peaks.
+  - Both Front rails continue colinearly into thick outer cheeks (`11.2 → 13.4 × 16.0 mm`) with inward `46.4°` trapezoidal keys (`2.5 mm` deep, `4.0 mm` flat crest); the Rear piece's `40.7 × 16.0 mm` solid grooved tenon slides forward (`-X`) into the Front U-yoke with uniform `0.15 mm` print clearance (`0.0000 mm` seated FEA contact).
+  - Clamped laterally by **`4× M5 × 16 mm` SHCS** (`2` per rail, `19.0 mm` pitch, completely flush-recessed inside `Ø9.4 mm` side counterbores with `8.5 mm` clamped ASA flanges) threading into **`4× M5 × 5.8 mm` short brass heatset inserts** (`Ø6.4 × 6.4 mm` bore + `Ø7.5 × 0.6 mm` flat anti-mushroom landing pad + `Ø5.4 × 2.6 mm` bolt-tip relief) installed from the 100% open outer flanks of the Rear tenon.
+- **Sleek Underside Fillets & Zero-Support Deck-Down Printing:** Underside edges carry **`R3.2 mm` outer perimeter fillets** (keeping flat vertical walls below every `Ø9.4 mm` side counterbore) and **`R4.2 mm` interior window fillets** (`84–87%` rounded underside on rails and rungs); the flat cargo top keeps only a **`0.8 mm × 45°` perimeter chamfer**. Verified in `cad model dfm --build-volume 256x256x256` across all 5 printable pieces (`rear`, `front` `+0/+30/+60/+90 mm`): **`0` errors, `0` warnings, `0 mm²` overhangs under `45°`**, min walls `2.50–4.20 mm`.
+- **Mounting Interfaces (100% Unchanged Compatibility):** `8.0 mm` front seatpost clevis tongue (`Ø5.4 mm` M5 hole, `9.5 mm` tip ligament, `38.5 mm` solid Y-crotch gusset) and `74.0 mm` inner / `90.0 mm` outer rear pivot lugs (`6.2 mm` clamped web behind `Ø9.4 × 1.8 mm` counterbores). *(Legacy 1-piece `carbon_top_stay_asa_strong` remains available in `./3MF/` for large-bed printers.)*
 
 ### 3.3 Yane-Okkake Chevron V-Saddle Scarf Joint, Replaceable Feet & OEM-Style `95A TPU` Rub Bumper
 
@@ -149,38 +170,44 @@ All mounting interfaces preserve `100%` drop-in compatibility with Highend Carbo
 ## 4. CalculiX 2.23 FEA Structural Load Ratings & Joint Verification
 
 > [!IMPORTANT]
-> **Linear Static FEA Scope & FDM Knockdown Note:** Linear static finite-element analysis (`CalculiX 2.23`, quadratic 10-node `C3D10` tetrahedra) models bulk isotropic elastic behavior (`Asa_GENERIC`: `E = 2,250 MPa` [range `1,900–2,600 MPa`], `ν = 0.375`, density `1.07 g/cm³`, evaluated against the conservative low-end bulk yield limit of **`40.0 MPa`** [range `40–50 MPa`]) on the **bare 4-part clamped load-bearing ASA frame** (`0.0 mm` seated V-saddle bonded contact, `0.25 mm` open end-jaw relief, omitting the non-structural `95A TPU` sleeves). It is a comparative structural sizing check, **not** a physical certification: real FDM prints exhibit `~55–65%` Z-interlayer tensile bond strength (`~22–26 MPa` across layers), infill stiffness knockdown, road-shock fatigue, and sustained bolt-clamp creep. Real-world payload ratings below already apply those FDM knockdown factors.
+> **Linear Static FEA Scope & FDM Knockdown Note:** Linear static finite-element analysis (`CalculiX 2.23`, quadratic 10-node `C3D10` tetrahedra) models bulk isotropic elastic behavior (`Asa_GENERIC`: `E = 2,250 MPa` [range `1,900–2,600 MPa`], `ν = 0.375`, density `1.07 g/cm³`, evaluated against the conservative low-end bulk yield limit of **`40.0 MPa`** [range `40–50 MPa`]) on the **bare 5-part clamped load-bearing ASA frame** (`0.0 mm` seated bonded contact on the arch Chevron V-saddles and `2,264 mm²` top-stay keyed bridle splice, omitting the non-structural `95A TPU` sleeves) plus isolated part/stay studies. It is a comparative first-pass structural sizing check, **not** a physical certification: real FDM prints exhibit `~55–65%` Z-interlayer tensile bond strength (`~22–26 MPa` across layers), infill stiffness knockdown, road-shock fatigue, and sustained bolt-clamp creep. Real-world payload ratings below already apply those FDM knockdown factors.
 
-### Summary of All 5 CalculiX 2.23 Studies (`./FEA/optb_*/`)
+### Summary of All 7 CalculiX 2.23 Studies (`./FEA/optb_*/`)
 
 | Study Folder | Load Case & Boundary Conditions | Mesh (`C3D10` Tets / DOF) | Applied vs. Reaction Force (`N`) | Peak von Mises (Gauss) | Safety Factor (vs. `40 MPa`) | Max Deflection (Plot Scale) | Peak Stress Location |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`optb_vertical_20kg`** | **4-Part ASA Frame:** `20 kg` (`196.2 N`) symmetric panniers + `1g` self-weight; clevis & `4×` dropout M5 bores fixed | `43,973` tets / `243,342` DOF | `[0, 0, -201.83]` / `[0, 0, +201.83]` | **`13.47 MPa`** (`13.06 MPa`) | **`2.97`** (`PASS`) | **`0.245 mm`** | Sharp bonded-edge jaw corner (`s=0`); feet `8.39–8.79 MPa` (`SF 4.6+`), stay `1.47 MPa` |
-| **`optb_asymmetric_sway`** | **4-Part ASA Frame:** `10 kg` left bag + `0.3g` lateral sway + `0.5g` hard braking + `1g` gravity | `43,973` tets / `243,342` DOF | `[-51.87, 31.12, -103.73]` / `[+51.87, -31.12, +103.73]` | **`12.49 MPa`** (`12.06 MPa`) | **`3.20`** (`PASS`) | **`1.222 mm`** (`×28`) | Lower bonded-edge jaw corner on left leg; bulk joint `< 3–4 MPa`, right foot `5.92 MPa` (`SF 6.75`) |
-| **`optb_combined_25kg`** | **4-Part ASA Frame:** `16 kg` panniers (`157.0 N`) + `9 kg` top trunk bag (`88.3 N`) + `1g` gravity (`25 kg` total) | `43,973` tets / `243,342` DOF | `[0, 0, -250.88]` / `[0, 0, +250.88]` | **`16.65 MPa`** (`16.13 MPa`) | **`2.40`** (`PASS`) | **`1.255 mm`** (`×27`) | Sharp bonded-edge jaw corner (`s=0`); top stay clevis `13.52 MPa` (`SF 2.96`), feet `10.2–10.8 MPa` |
+| **`optb_vertical_20kg`** | **5-Part ASA Frame:** `20 kg` (`196.2 N`) symmetric panniers + `1g` self-weight; clevis & `4×` dropout M5 bores fixed | `64,952` tets / `358,410` DOF (`15.13 mm`) | `[0, 0, -202.29]` / `[0, 0, +202.29]` | **`13.55 MPa`** (`13.14 MPa`) | **`2.95`** (`PASS`) | **`0.247 mm`** | Sharp bonded-edge arch jaw corner (`s=0`); feet `8.45–8.85 MPa` (`SF 4.5+`), split stay `1.43–1.50 MPa` (`SF 26+`) |
+| **`optb_asymmetric_sway`** | **5-Part ASA Frame:** `10 kg` left bag + `0.3g` lateral sway + `0.5g` hard braking + `1g` gravity | `64,952` tets / `358,410` DOF (`15.13 mm`) | `[-52.09, 31.26, -104.19]` / `[+52.09, -31.26, +104.19]` | **`12.56 MPa`** (`12.12 MPa`) | **`3.19`** (`PASS`) | **`1.221 mm`** (`×28`) | Lower bonded-edge arch jaw corner on left leg; bulk joint `< 3–4 MPa`, split stay `0.80–2.92 MPa` (`SF 13–49`) |
+| **`optb_combined_25kg`** | **5-Part ASA Frame:** `16 kg` panniers (`157.0 N`) + `9 kg` top trunk bag (`88.3 N` across both split-stay deck halves) + `1g` gravity | `64,952` tets / `358,410` DOF (`15.13 mm`) | `[0, 0, -251.34]` / `[0, 0, +251.34]` | **`16.83 MPa`** (`16.31 MPa`) | **`2.38`** (`PASS`) | **`1.410 mm`** (`×24`) | Sharp bonded-edge arch jaw corner (`s=0`); split stay front clevis `14.30 MPa` (`SF 2.80`), rear stay `6.37 MPa` (`SF 6.28`) |
+| **`optb_split_stay_9kg`** | **Isolated Default Split Stay (`351 mm`):** front clevis & `2×` rear pivot M5 bores fixed; `9 kg` (`88.3 N`) top deck load + `1g` | `35,086` tets / `189,255` DOF (`5.30 mm` refined) | `[0, 0, -89.96]` / `[0, 0, +89.96]` | **`17.23 MPa`** (`14.15 MPa`) | **`2.32`** (`PASS`) | **`1.253 mm`** (`×15`) | Fixed rear M5 pivot bore edge (fixture singularity); front half `13.62 MPa` (`SF 2.94`), keyed bridle splice `< 4–5 MPa` |
+| **`optb_split_stay_p90_9kg`** | **Isolated Longest `+90 mm` Split Stay (`441 mm`):** front clevis & `2×` rear pivot M5 bores fixed; `9 kg` (`88.3 N`) top deck load + `1g` | `34,163` tets / `190,287` DOF (`5.50 mm` refined) | `[0, 0, -90.20]` / `[0, 0, +90.20]` | **`20.47 MPa`** (`18.33 MPa`) | **`1.95`** *(fixture edge)* | **`2.382 mm`** (`×9.9`) | Fixed rear M5 pivot bore edge (`peak_at_fixture`); front half `16.88 MPa` (`SF 2.37`), keyed bridle splice `< 5–6 MPa` |
 | **`optb_foot_lap_sway`** | **Isolated Left Foot (`238.9 mm` cantilever):** `2×` dropout M5 bores fixed; `-115 N` axial + `31 N` sway + `25 N` braking on V-keel & `2× M5` bores | `22,262` tets / `116,682` DOF (`4.43 mm` refined) | `[-115.69, -31.00, -24.78]` / `[+115.69, +31.00, +24.78]` | **`19.68 MPa`** (`17.23 MPa`) | **`2.03`** (`PASS`) | **`6.347 mm`** (`×1.9`, unbraced) | Fixed upper M5 frame dropout hole edge (`0` straightened tets; Chevron V-keel `< 6 MPa`) |
 | **`optb_upper_lap_20kg`** | **Isolated Upper Arch (Zero-Saddle Worst Case):** `20 kg` (`196.2 N`) hung *100% on the `4×` Chevron M5 bores* + top pivot roller | `28,261` tets / `143,370` DOF | `[-189.94, 0, -59.89]` / `[+189.94, 0, +59.89]` | **`8.36 MPa`** (`6.73 MPa`) | **`4.78`** (`PASS`) | **`0.062 mm`** | Pannier cross-tube root blend (`u = -70.5 mm`); Chevron M5 bores remain well below peak! |
 
 *(For a full side-by-side FEA comparison against archived Option A, see [`archive/v3_option_a_mortise_tenon/OPTION_A_VS_OPTION_B_COMPARISON.md`](./archive/v3_option_a_mortise_tenon/OPTION_A_VS_OPTION_B_COMPARISON.md).)*
 
-| `20 kg` Symmetric Panniers (`13.47 MPa` corner peak, `SF = 2.97`) | `10 kg` Asymmetric Left Bag + `0.3g` Sway + `0.5g` Braking (`12.49 MPa`, `SF = 3.20`, `×28` scale) |
+| `20 kg` Symmetric Panniers (`13.55 MPa`, `SF = 2.95`) | `10 kg` Asymmetric Left Bag + `0.3g` Sway + `0.5g` Braking (`12.56 MPa`, `SF = 3.19`, `×28` scale) |
 | :---: | :---: |
-| ![CalculiX FEA — 20 kg Symmetric Panniers (`13.47 MPa`, `SF = 2.97`)](docs/images/fea_optb_vertical_20kg_stress.png) | ![CalculiX FEA — 10 kg Asymmetric Left Bag + `0.3g` Sway + `0.5g` Braking (`12.49 MPa`, `SF = 3.20`, `×28` scale)](docs/images/fea_optb_asymmetric_sway_stress.png) |
+| ![CalculiX FEA — 20 kg Symmetric Panniers (`13.55 MPa`, `SF = 2.95`)](docs/images/fea_optb_vertical_20kg_stress.png) | ![CalculiX FEA — 10 kg Asymmetric Left Bag + `0.3g` Sway + `0.5g` Braking (`12.56 MPa`, `SF = 3.19`, `×28` scale)](docs/images/fea_optb_asymmetric_sway_stress.png) |
 
-| `25 kg` Combined Panniers + Top Bag (`16.65 MPa`, `SF = 2.40`, `×27` scale) | Isolated Foot V-Keel & Bolt Check (`19.68 MPa` at Dropout Hole; V-Keel `< 6 MPa`) |
+| `25 kg` Combined Panniers + Split-Stay Top Bag (`16.83 MPa`, `SF = 2.38`, `×24` scale) | Isolated Default `351 mm` Split Stay — `9 kg` Top Deck (`17.23 MPa` at Pivot Hole; Splice `< 5 MPa`, `1.25 mm` Deflection) |
 | :---: | :---: |
-| ![CalculiX FEA — 25 kg Combined Panniers + Top Bag (`16.65 MPa`, `SF = 2.40`, `×27` scale)](docs/images/fea_optb_combined_25kg_stress.png) | ![CalculiX FEA — Isolated Foot V-Keel & Bolt Check (`19.68 MPa` at Dropout Hole; V-Keel `< 6 MPa`)](docs/images/fea_optb_foot_lap_sway_stress.png) |
+| ![CalculiX FEA — 25 kg Combined Panniers + Top Bag (`16.83 MPa`, `SF = 2.38`, `×24` scale)](docs/images/fea_optb_combined_25kg_stress.png) | ![CalculiX FEA — Default 351 mm Split Top Stay 9 kg Deck Load](docs/images/fea_optb_split_stay_9kg_stress.png) |
+
+| Isolated Longest `+90 mm` (`441 mm`) Split Stay — `9 kg` Top Deck (`20.47 MPa` at Pivot Hole; Splice `< 6 MPa`, `2.38 mm` Deflection) | Isolated Foot V-Keel & Bolt Check (`19.68 MPa` at Dropout Hole; V-Keel `< 6 MPa`) |
+| :---: | :---: |
+| ![CalculiX FEA — Longest +90 mm Split Top Stay 9 kg Deck Load](docs/images/fea_optb_split_stay_p90_9kg_stress.png) | ![CalculiX FEA — Isolated Foot V-Keel & Bolt Check (`19.68 MPa` at Dropout Hole; V-Keel `< 6 MPa`)](docs/images/fea_optb_foot_lap_sway_stress.png) |
 
 **Isolated Upper Arch Chevron M5 Bolt-Bearing Check (`8.36 MPa` peak at pannier blend, `SF = 4.78`, `0.062 mm` deflection):**
 
 ![CalculiX FEA — Isolated Upper Arch Chevron M5 Bolt-Bearing Check (`8.36 MPa` peak, `SF = 4.78`)](docs/images/fea_optb_upper_lap_20kg_stress.png)
 
 ### Key Engineering Takeaways & Safe Real-World Payload Limits
-1. **Bulk Frame & Chevron Joint Stay Low-Stress (`< 4 MPa`):** Across all 3 full-frame load cases, bulk stress in the arch legs and `837.1 mm²` V-saddle stays deep blue (`< 3–4 MPa`), with single-node localized peaks (`12.5–16.7 MPa`) occurring only at the sharp `0.25 mm` open-jaw bonded edge discontinuity (`SF = 2.40–3.20` even at the singular corner). Overall stiffness matches or improves on the previous lower-split arch (`1.255 mm` under `25 kg` combined; `-44%` isolated upper-arch deflection down to `0.062 mm`).
-2. **Safe Real-World FDM ASA Working Payload Ratings** *(accounting for `3–3.5×` pothole impact spikes, FDM Z-layer anisotropy, `55%` gyroid core, `45–55 °C` sun-soaked ASA creep, and counter-opposed `M5 × 25` / `M5 × 20 mm` Chevron bolts secured with **Vibra-Tite VC-3**)*:
-   - **Paved Road / Commuting / Smooth Gravel:** **`12–15 kg` total** (`6–7.5 kg` per pannier; max **`5 kg`** on top stay deck).
+1. **Both Modular Joints Stay Deep Blue (`< 4–6 MPa`):** Across all 5-part frame and isolated split-stay load cases, the `837.1 mm²` arch Chevron V-saddles and the `2,264 mm²` top-stay keyed bridle splice stay deep blue (`< 4–6 MPa`). Even with the split joint and aggressive `R3.2 / R4.2 mm` underside fillets, the `25 kg` combined-load assembly stress (`16.83 MPa`, `SF = 2.38`) and deflection (`1.410 mm`) virtually match the legacy 1-piece rectangular stay (`16.65 MPa`, `1.255 mm`), and the `+90 mm` (`441 mm`) extended stay holds `9 kg` with only `2.38 mm` mid-span sag (`0.54%` of span).
+2. **Safe Real-World FDM ASA Working Payload Ratings** *(accounting for `3–3.5×` pothole impact spikes, FDM Z-layer anisotropy, `55%` gyroid core, `45–55 °C` sun-soaked ASA creep, and M5 joint bolts secured with **Vibra-Tite VC-3**)*:
+   - **Paved Road / Commuting / Smooth Gravel:** **`12–15 kg` total** (`6–7.5 kg` per pannier; max **`5 kg`** on default/`+30 mm` top stay deck, **`4 kg`** on `+60/+90 mm` extended stay).
    - **Light Gravel / Mixed Surface:** **`8–10 kg` total** (`4–5 kg` per pannier; max **`3 kg`** on top stay deck).
-   - **Inspect First:** After heavy impacts or long rough rides, inspect the **front seatpost M5 clevis tongue**, the **lower M5 frame dropout shoes**, and the **`M5 × 25` / `M5 × 20 mm` Chevron scarf bolt preload**.
+   - **Inspect First:** After heavy impacts or long rough rides, inspect the **front seatpost M5 clevis tongue**, the **lower M5 frame dropout shoes**, the **arch Chevron scarf bolt preload**, and the **`4× M5 × 16 mm` split-stay bridle bolts**.
 
 ---
 
@@ -204,7 +231,8 @@ All mounting interfaces preserve `100%` drop-in compatibility with Highend Carbo
 | Qty | Fastener / Insert Specification | Location on Rack |
 | :---: | :--- | :--- |
 | **`6×`** *(or `2×` for no-mounts)* | **`M5 × 15 mm` (`Ø7.0 mm` OD) Opposing-Helical Knurled Brass Heatset Inserts** | Upper Arch: `2×` top wishbone pivot bosses (`Ø6.4 × 16.5 mm` bores, `+3.5 mm` relief) + `4×` pannier cross-tube ends (`Ø6.4 × 16.5 mm` bores, omitted on `no_mounts`; bridges past the `14–15 mm` Z-layer root) |
-| **`4×`** | **`M5 × 5.8 mm` (Ruthex / CNC Kitchen, `Ø7.0 mm` OD) *Short* Knurled Brass Heatset Inserts** | Chevron V-Saddle Scarf Joints (`2×` per leg): `2×` in Upper Arch V-trough roots (`s = 12.0 mm`, `Ø6.4 mm` bore with `Ø7.5 mm` flat relief) + `2×` in Lower Foot V-keel roots (`s = 32.5 mm`, `Ø6.4 mm` bore with `Ø7.5 mm` flattened ridge relief) |
+| **`8×`** | **`M5 × 5.8 mm` (Ruthex / CNC Kitchen, `Ø7.0 mm` OD) *Short* Knurled Brass Heatset Inserts** | `4×` in Arch Chevron V-Saddle Scarfs (`2×` per leg: Upper Arch V-trough roots at `s = 12.0 mm` + Lower Foot V-keel roots at `s = 32.5 mm`) + **`4×` in Split Top Stay Rear Tenon** (`2×` per side in open `Ø6.4 mm` groove bores with `Ø7.5 × 0.6 mm` flat landing pads) |
+| **`4×`** | **`M5 × 16 mm` DIN 912 Stainless Socket-Head Cap Screws** *(flush-recessed)* | Split Top Stay Keyed Bridle Splice (`2×` per side): enter flush `Ø9.4 mm` outer counterbores on Front U-yoke cheeks (`8.5 mm` clamped flange), engaging 100% of the Rear tenon `M5 × 5.8 mm` inserts |
 | **`2×`** | **`M5 × 25 mm` DIN 912 Stainless Socket-Head Cap Screws** *(+ optional `M5` washers)* | Chevron Scarf Upper Clamping Bolt (`1×` per leg): enters `+Z` forward tangent crown pad on Lower Foot, threads into Upper Arch `M5 × 5.8 mm` insert |
 | **`2×`** | **`M5 × 20 mm` DIN 912 Stainless Socket-Head Cap Screws** *(+ optional `M5` washers)* | Chevron Scarf Lower Clamping Bolt (`1×` per leg): enters `-Z` rear tangent crown pad on Upper Arch, threads into Lower Foot `M5 × 5.8 mm` insert |
 | **`2×`** | **`M5 × 22 mm` (or `M5 × 25 mm`) DIN 912 Socket-Head Cap Screws + `M5` Washers** | Top Wishbone Rear Lugs → Upper Arch `Ø16 mm` Pivot Bosses (`6.2 mm` lug web + `~1.0 mm` washer → `14.8–17.8 mm` engagement into `15 mm` insert / `20.0 mm` total bore depth) |
@@ -213,21 +241,23 @@ All mounting interfaces preserve `100%` drop-in compatibility with Highend Carbo
 
 > [!CAUTION]
 > **NEVER Use Liquid Anaerobic Threadlocker (Loctite 242 / 243 / 262) on ASA!**
-> Liquid methacrylate ester threadlockers chemically attack amorphous styrenic plastics (`ASA` and `ABS`), causing rapid environmental stress cracking around bolt holes within days. Use **plastic-safe dry-film Vibra-Tite VC-3 ONLY** (allowed to dry before installation), **nylon-patch bolts**, or **DIN 985 Nyloc nuts** where applicable. On the Chevron V-Saddle Scarf joint, torque the `M5 × 25 mm` and `M5 × 20 mm` bolts evenly to **`2.2–2.5 N·m` max** (and `2.5–3.0 N·m` on the pivot and dropout fasteners)—snug without crush-yielding the ASA.
+> Liquid methacrylate ester threadlockers chemically attack amorphous styrenic plastics (`ASA` and `ABS`), causing rapid environmental stress cracking around bolt holes within days. Use **plastic-safe dry-film Vibra-Tite VC-3 ONLY** (allowed to dry before installation), **nylon-patch bolts**, or **DIN 985 Nyloc nuts** where applicable. Torque the `M5 × 25 / 20 mm` arch Chevron bolts and `4× M5 × 16 mm` split-stay bridle bolts evenly to **`2.2–2.5 N·m` max** (and `2.5–3.0 N·m` on the pivot and dropout fasteners)—snug without crush-yielding the ASA.
 
-### 5.3 Step-by-Step Assembly & Foot-Swapping Procedure
+### 5.3 Step-by-Step Assembly & Modular Swapping Procedure
 
 1. **Install the M5 Brass Heatset Inserts (`265–275 °C`, Vertical Heat-Set Press Recommended):**
    - Press `2×` (or `6×` with pannier mounts) **`M5 × 15 mm` (`Ø7.0 mm` OD)** inserts squarely and flush into the `Ø6.4 × 16.5 mm` top pivot bosses (and pannier cross-tube ends) on `carbon_arch_asa_optb_upper`.
-   - Press `2×` **`M5 × 5.8 mm`** short inserts into the `Ø6.4 mm` pockets at the bottom of the Upper Arch's **`+Z` V-troughs** (`s = 12.0 mm`), seated `0.2 mm` below the flat `Ø7.5 mm` relief shelf so no melted plastic protrudes into the V-trough.
-   - Press `2×` **`M5 × 5.8 mm`** short inserts into the `Ø6.4 mm` pockets on the flattened **`Ø7.5 mm` V-keel shelf** (`s = 32.5 mm`) of each Lower Foot (`1×` per foot), seated `0.2 mm` below the flat shelf. Let all inserts cool completely.
+   - Press `2×` **`M5 × 5.8 mm`** short inserts into the `Ø6.4 mm` pockets at the bottom of the Upper Arch's **`+Z` V-troughs** (`s = 12.0 mm`), seated `0.2 mm` below the flat `Ø7.5 mm` relief shelf, and `2×` into the flattened **`Ø7.5 mm` V-keel shelf** (`s = 32.5 mm`) of each Lower Foot (`1×` per foot).
+   - Press `4×` **`M5 × 5.8 mm`** short inserts (`2×` per side) straight into the open `Ø6.4 mm` bores on the left and right grooved flanks of `carbon_top_stay_split_rear`, seated flush with the `Ø7.5 × 0.6 mm` flat landing pads. Let all inserts cool completely.
 2. **Slide the Universal OEM-Style `95A TPU` Rub Bumpers onto the Lower Feet:**
    - Slide one `carbon_arch_tpu_bumper_optb` sleeve **up from the bottom `13.4 × 22.6 mm` dropout shoe** of each Lower Foot—**wider `33.4 mm` end facing UP**, thicker `2.8 mm` outer rub pad facing **OUTWARD** away from the wheel—until it self-wedges snugly at `u = -228 .. -288 mm` (`4.0 mm` cleanly below the Chevron scarf lower jaw).
 3. **Seat & Bolt the Yane-Okkake Chevron V-Saddle Scarfs:**
    - Seat `optb_foot_left` (`+Y`) and `optb_foot_right` (`-Y`) onto the upper arch's V-troughs so the continuous `0.6|t|` V-keels self-center flush across the `837.1 mm²` V-saddle faces.
    - Install `1× M5 × 25 mm` bolt (pre-coated with dried **Vibra-Tite VC-3**) from the `+Z` forward tangent crown pad through each foot into the Upper Arch insert, and `1× M5 × 20 mm` bolt from the `-Z` rear tangent crown pad through the Upper Arch into each foot insert. Torque evenly to **`2.2–2.5 N·m` max**.
-4. **Attach the Top Wishbone Stay & Mount to Bike:**
-   - Fasten `carbon_top_stay_asa_strong` to the upper arch pivot bosses using `2× M5 × 22 mm` (or `M5 × 25 mm`) socket-head cap screws + `M5` washers (leave slightly rotatable until mounted on the bike).
+4. **Assemble the Two-Piece Split Top Stay & Mount to Bike:**
+   - Slide the grooved tenon of `carbon_top_stay_split_rear` forward into the keyed U-yoke of your chosen `carbon_top_stay_split_front` (`+0 / +30 / +60 / +90 mm`) until seated flush (`0.15 mm` sliding fit), then install **`4× M5 × 16 mm` SHCS** (pre-coated with dried **Vibra-Tite VC-3**) into the flush side counterbores (`2.2–2.5 N·m` max).
+   - Fasten the rear stay pivot lugs to the upper arch pivot bosses using `2× M5 × 22 mm` (or `M5 × 25 mm`) socket-head cap screws + `M5` washers (leave slightly rotatable until mounted on the bike).
    - Bolt both lower dropout shoes to your frame's direct-mount M5 eyelets using **`Ø15 mm` DIN 9021 stainless fender washers** against the flat outer ASA shoe faces (`2.5–3.0 N·m`), connect the front wishbone tongue to your seatpost clamp, and torque the rear wishbone pivot bolts to **`2.5–3.0 N·m`**.
-5. **Swapping Feet for Another Bike (`< 3 Minutes`):**
-   - Back out the `2×` exposed fore/aft M5 scarf bolts per side (no need to slide off the TPU bumpers!), swap in Standard (`0 mm`) or Tall (`+20 mm`) ASA feet (transferring the slip-on TPU bumpers from the bottom), and retorque with VC-3.
+5. **Swapping Feet or Stay Lengths for Another Bike (`< 3 Minutes`):**
+   - **Arch Height (`0..+80 mm`):** Back out the `2×` exposed fore/aft M5 scarf bolts per side (no need to slide off the TPU bumpers!), swap in Standard (`0 mm`) or Tall (`+20/+40/+60/+80 mm`) ASA feet, and retorque with VC-3.
+   - **Top Stay Reach (`+0..+90 mm`):** Back out the `4× M5 × 16 mm` flush side bolts on the split stay, slide off the front half, install a `+30 / +60 / +90 mm` front half onto the shared rear stay piece, and retorque with VC-3.
