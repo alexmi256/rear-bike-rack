@@ -37,14 +37,19 @@ from carbon_rack_assembly_asa_optb import (
     carbon_rack_assembly_asa_optb_no_mounts,
     optb_asa_structural_frame,
 )
+import rack_spec as spec
 from carbon_top_stay_asa_split import (
     SPLIT_STAY_SIZES,
+    SPLIT_WAVE_N_FRONT,
+    SPLIT_WAVE_N_REAR,
+    _wave_valley_centers,
     build_split_top_stay_piece,
     carbon_top_stay_split_front,
     carbon_top_stay_split_front_p30,
     carbon_top_stay_split_front_p60,
     carbon_top_stay_split_front_p90,
     carbon_top_stay_split_rear,
+    split_stay_layout,
 )
 from carbon_top_stay_asa_strong import carbon_top_stay_asa_strong
 
@@ -198,6 +203,23 @@ def main():
         assert abs(total_len - expected_len) < 0.1, f"Unexpected length {total_len} vs {expected_len}"
         assert ov_p < 0.01 and 0.10 < gap_p < 0.20, f"Bad print fit for +{ext}: ov={ov_p}, gap={gap_p}"
         assert ov_0 < 0.01 and gap_0 < 0.02, f"Bad seated fit for +{ext}: ov={ov_0}, gap={gap_0}"
+        # Verify smooth 6 mm-deep wave valleys clear both Ø5.8 mm round & 10x5 mm oval hooks below Z = 16.0
+        lay = split_stay_layout(ext)
+        for piece_lbl, solid_p, x_r, n_val in [
+            ("front", sf_p, lay["x_fr"], SPLIT_WAVE_N_FRONT),
+            ("rear", sr_p, lay["x_rr"], SPLIT_WAVE_N_REAR),
+        ]:
+            for yc in _wave_valley_centers(n_val):
+                hook = (
+                    bd.Pos(x_r, yc, spec.STAY_HEIGHT - 3.0)
+                    * bd.Rot(0.0, 90.0, 0.0)
+                    * bd.Cylinder(2.9, 20.0)
+                )
+                assert overlap_volume(solid_p, hook) < 1e-6, f"Hook overlap on +{ext} {piece_lbl} Y={yc}"
+                assert closest_points(solid_p, hook).distance >= 0.09, f"Hook clearance < 0.09 mm on +{ext} {piece_lbl} Y={yc}"
+                pl = bd.Plane(origin=(x_r - 10.0, yc, spec.STAY_HEIGHT - 2.1), x_dir=(0.0, 1.0, 0.0), z_dir=(1.0, 0.0, 0.0))
+                oval = bd.extrude(bd.make_face(pl * bd.Ellipse(4.9, 2.0)), amount=20.0)
+                assert overlap_volume(solid_p, oval) < 1e-6, f"9.8x4.0 oval hook overlap on +{ext} {piece_lbl} Y={yc}"
 
     print("\n=== 5. Verifying Swappable Foot Length Offsets (0, +20, +40, +60, +80 mm) ===")
     up_frame = build_optb_upper_arch_in_frame(chevron_clearance_mm=0.0)
