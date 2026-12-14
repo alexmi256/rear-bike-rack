@@ -4,10 +4,18 @@ Replaces the single-piece 372.5 mm top stay with a modular 2-piece assembly (sha
 length-variable FRONT piece) sized to print flat on standard `256 x 256 mm` FDM beds across all
 four stay lengths (default `351.0 mm`, plus `+30`, `+60`, and `+90 mm`):
 
-1. **Three Cargo Cross-Beams (Bungee Tie-Down Rungs):**
-   - Front cross-beam (`10.0 mm` wide) splitting the front span into two cargo windows.
+1. **Three Cargo Cross-Beams with Smooth Downward-Arching Wave Hook Valleys:**
+   - Front cross-beam (`10.0 mm` wide) splitting the front span into two cargo windows, sculpted
+     into a smooth **2-valley downward wave** (`Y = +/-8.0 mm`, `16.0 mm` pitch).
    - Middle joint cross-beam (`54.0 mm` long) formed directly by the splice block.
-   - Rear cross-beam (`10.0 mm` wide) ahead of the `99 mm` rear open-U arch-pivot clearance.
+   - Rear cross-beam (`10.0 mm` wide) ahead of the `99 mm` rear open-U arch-pivot clearance,
+     sculpted into a smooth **3-valley downward wave** (`Y = -16.0, 0.0, +16.0 mm`, matching `16.0 mm` pitch).
+   - Both top and bottom surfaces use smooth G1-continuous bi-arc wave curves (zero sharp corners):
+     valleys dip **`6.0 mm`** below the flat `Z = 16.0 mm` cargo shelf (`Z = 10.0 mm`, `~R4.7 mm` smooth
+     valley radius / `~15.2 mm` wave opening clearing `10 mm`-wide × `5–6 mm`-thick bungee hooks
+     below the shelf) with soft rounded crests (`~R3.1 mm`, `0.8 mm` flat bed-contact lands at `Z = 16.0 mm`)
+     and a matching `R4.2/R3.2 mm` rounded downward wave belly (`Z = -3.0 mm` at valleys, `~13.0 mm`
+     continuous rung thickness). One unified `0.8 mm` chamfer sweeps continuously across deck and waves.
 2. **Full-Depth Trapezoidal `45 deg` Keyed Twin-Rail Bridle Joint (`4x M5 x 16 mm` SHCS + `4x M5 x 5.8 mm` inserts):**
    - Splits in plan view (`|Y| = 20.5 mm`) while retaining **100% of the full `16.0 mm` beam depth**
      on both halves (no half-lap height cliff where mid-span cargo bending `M_y` peaks!).
@@ -69,10 +77,24 @@ SPLIT_INSERT_RELIEF_DIA = 7.5      # flat landing & anti-mushroom relief diamete
 SPLIT_INSERT_RELIEF_H = 0.6        # anti-mushroom relief depth inward from groove floor
 SPLIT_TAIL_DEPTH = 2.6             # extra Ø5.4 thread-tip clearance beyond insert bore
 
-# --- Cargo cross-beams (bungee tie-down rungs) -------------------------------------------------
+# --- Cargo cross-beams (wavy bungee tie-down rungs) --------------------------------------------
 SPLIT_RUNG_W = 10.0                # front & rear rung width along X
+SPLIT_RUNG_CORNER_FILLET = 4.6     # 2D window corner fillet at rungs (> R4.2 bottom fillet!)
 SPLIT_REAR_RUNG_D = 104.0          # rear rung center ahead of arch pivot (`X = 247` default)
 SPLIT_FRONT_RUNG_FRAC = 0.52       # front rung position across front span (crotch -> joint)
+
+# Downward-arching smooth bi-arc wave cross-beams (2 valleys on front beam, 3 valleys on rear
+# beam) — 6.0 mm deep smooth curved hook cradles matching the flowing underside curvature,
+# keeping clipped bungee hooks recessed below the flat Z = 16.0 mm cargo shelf.
+SPLIT_WAVE_N_FRONT = 2             # 2 hook valleys on front rung (symmetric Y = +/-7.55 mm)
+SPLIT_WAVE_N_REAR = 3              # 3 hook valleys on rear rung (symmetric Y = -15.6, 0, +15.6 mm)
+SPLIT_WAVE_PITCH_FRONT = 15.1      # front valley pitch (exact inner/outer slope symmetry)
+SPLIT_WAVE_PITCH_REAR = 15.6       # rear valley pitch (exact inner/outer slope symmetry)
+SPLIT_WAVE_TOP_DROP = 6.0          # smooth valley depth below Z = 16.0 mm flat cargo shelf
+SPLIT_WAVE_CREST_FLAT = 0.5        # subtle flat crest land at Z = 16.0 (bed adhesion & zero pinch)
+SPLIT_WAVE_VALLEY_FRAC = 0.70      # broad smooth ~R5.4 mm cradle (>10 mm wide) into soft R2.3 crests
+SPLIT_WAVE_BOT_DROP = 3.0          # smooth downward wave belly below Z = 0 (~13.0 mm rung depth)
+SPLIT_WAVE_BOT_CREST_DROP = 0.8    # subtle underside dip at inner crests (continuous rolling wave)
 
 SPLIT_STAY_SIZES = (0.0, 30.0, 60.0, 90.0)
 
@@ -128,9 +150,149 @@ def _fillet_specs(pts_r: list[tuple[float, float, float]]) -> list[tuple[float, 
     return pts_r + [(x, -y, r) for x, y, r in pts_r]
 
 
+def _wave_valley_centers(n_valleys: int, pitch: float | None = None) -> list[float]:
+    """Symmetric Y centers for `n_valleys` bungee-hook wave pockets."""
+    if pitch is None:
+        pitch = SPLIT_WAVE_PITCH_FRONT if n_valleys == SPLIT_WAVE_N_FRONT else SPLIT_WAVE_PITCH_REAR
+    return [(i - (n_valleys - 1) / 2.0) * pitch for i in range(n_valleys)]
+
+
+def _wave_pocket_cutters(
+    x_center: float, n_valleys: int, y_end: float, h: float
+) -> list[bd.Part]:
+    """Return X-extruded smooth G1 bi-arc wave valley cutters across a cross-beam.
+
+    Uses the exact same smooth tangent-continuous bi-arc wave language as the underside belly:
+    each valley drops `SPLIT_WAVE_TOP_DROP` (6.0 mm) below `Z = h` with zero sharp corners,
+    leaving a crisp `SPLIT_WAVE_CREST_FLAT` (0.8 mm) flat landing at `Z = h` on inner crests
+    for clean deck-down print bed adhesion and zero OCCT tangent pinches.
+    """
+    centers = _wave_valley_centers(n_valleys)
+    z_val = h - SPLIT_WAVE_TOP_DROP
+    z_over = h + 2.5
+    half_flat = SPLIT_WAVE_CREST_FLAT / 2.0
+    vf = SPLIT_WAVE_VALLEY_FRAC
+
+    x0 = x_center - SPLIT_RUNG_W / 2.0 - 2.0
+    x_len = SPLIT_RUNG_W + 4.0
+    pl = bd.Plane(origin=(x0, 0.0, 0.0), x_dir=(0.0, 1.0, 0.0), z_dir=(1.0, 0.0, 0.0))
+
+    cutters = []
+    for i, yc in enumerate(centers):
+        y_left = -y_end if i == 0 else 0.5 * (centers[i - 1] + yc) + half_flat
+        y_right = y_end if i == len(centers) - 1 else 0.5 * (yc + centers[i + 1]) - half_flat
+
+        # Left crest (y_left, h) -> valley (yc, z_val): valley arc is second arc (1 - vf -> vf)
+        left_arcs = _biarc_edges(y_left, h, yc, z_val, frac0=1.0 - vf)
+        # Valley (yc, z_val) -> right crest (y_right, h): valley arc is first arc (vf)
+        right_arcs = _biarc_edges(yc, z_val, y_right, h, frac0=vf)
+
+        wire = bd.Wire(
+            left_arcs
+            + right_arcs
+            + [
+                bd.Edge.make_line(bd.Vector(y_right, h, 0.0), bd.Vector(y_right, z_over, 0.0)),
+                bd.Edge.make_line(bd.Vector(y_right, z_over, 0.0), bd.Vector(y_left, z_over, 0.0)),
+                bd.Edge.make_line(bd.Vector(y_left, z_over, 0.0), bd.Vector(y_left, h, 0.0)),
+            ]
+        )
+        cutters.append(bd.extrude(bd.make_face(pl * wire), amount=x_len))
+    return cutters
+
+
+def _biarc_edges(
+    y0: float, z0: float, y1: float, z1: float, frac0: float = 0.5
+) -> list[bd.Edge]:
+    """Two G1-tangent circular arcs connecting `(y0, z0)` to `(y1, z1)` with horizontal tangents."""
+    dy = y1 - y0
+    dz = z1 - z0
+    h = abs(dz)
+    sgn = 1.0 if dz > 0.0 else -1.0
+    r_sum = (dy * dy + h * h) / (2.0 * h)
+    r0 = frac0 * r_sum
+    r1 = (1.0 - frac0) * r_sum
+    phi = math.acos(max(-1.0, min(1.0, 1.0 - h / r_sum)))
+
+    p0 = bd.Vector(y0, z0, 0.0)
+    pm = bd.Vector(y0 + frac0 * dy, z0 + sgn * frac0 * h, 0.0)
+    p1 = bd.Vector(y1, z1, 0.0)
+    mid0 = bd.Vector(
+        y0 + r0 * math.sin(0.5 * phi),
+        z0 + sgn * r0 * (1.0 - math.cos(0.5 * phi)),
+        0.0,
+    )
+    mid1 = bd.Vector(
+        y1 - r1 * math.sin(0.5 * phi),
+        z1 - sgn * r1 * (1.0 - math.cos(0.5 * phi)),
+        0.0,
+    )
+    return [
+        bd.Edge.make_three_point_arc(p0, mid0, pm),
+        bd.Edge.make_three_point_arc(pm, mid1, p1),
+    ]
+
+
+def _wave_belly_solid(x_center: float, n_valleys: int, y_end: float) -> bd.Part:
+    """Analytical G1 bi-arc downward-arching wave underside belly (`Z <= 0`) for a cross-beam.
+
+    Every concave-up valley arc keeps radius >= 5.2 mm (> R4.2 inner bottom fillet) and meets
+    `Z = 0` horizontally at `|Y| = y_end` so underside fillets sweep cleanly across the wave.
+    """
+    centers = _wave_valley_centers(n_valleys)
+    d_bot = SPLIT_WAVE_BOT_DROP
+    d_crest = SPLIT_WAVE_BOT_CREST_DROP
+
+    # Sequence of horizontal-tangent extrema along Y from -y_end to +y_end
+    extrema: list[tuple[float, float]] = [(-y_end, 0.0)]
+    for i, yc in enumerate(centers):
+        extrema.append((yc, -d_bot))
+        if i + 1 < len(centers):
+            extrema.append((0.5 * (yc + centers[i + 1]), -d_crest))
+    extrema.append((y_end, 0.0))
+
+    bot_edges: list[bd.Edge] = []
+    for idx in range(len(extrema) - 1):
+        (y0, z0), (y1, z1) = extrema[idx], extrema[idx + 1]
+        is_outer = idx == 0 or idx == len(extrema) - 2
+        if is_outer:
+            # Give the concave-up valley arc 76% of R_sum (~5.2 mm > 4.2 mm fillet radius)
+            frac0 = 0.24 if z1 < z0 else 0.76
+        else:
+            frac0 = 0.50
+        bot_edges.extend(_biarc_edges(y0, z0, y1, z1, frac0))
+
+    z_top_overlap = 2.0
+    wire = bd.Wire(bot_edges + [
+        bd.Edge.make_line(bd.Vector(y_end, 0.0, 0.0), bd.Vector(y_end, z_top_overlap, 0.0)),
+        bd.Edge.make_line(bd.Vector(y_end, z_top_overlap, 0.0), bd.Vector(-y_end, z_top_overlap, 0.0)),
+        bd.Edge.make_line(bd.Vector(-y_end, z_top_overlap, 0.0), bd.Vector(-y_end, 0.0, 0.0)),
+    ])
+    x0 = x_center - SPLIT_RUNG_W / 2.0
+    pl = bd.Plane(origin=(x0, 0.0, 0.0), x_dir=(0.0, 1.0, 0.0), z_dir=(1.0, 0.0, 0.0))
+    return bd.extrude(bd.make_face(pl * wire), amount=SPLIT_RUNG_W)
+
+
+def _edge_face_map(shape: bd.Shape) -> list[tuple[bd.Edge, list[bd.Face]]]:
+    """Map every unique edge of `shape` to its adjacent faces."""
+    ef: dict[bd.Edge, list[bd.Face]] = {}
+    for face in shape.faces():
+        for edge in face.edges():
+            ef.setdefault(edge, []).append(face)
+    return list(ef.items())
+
+
+def _face_normal_at_edge(face: bd.Face, edge: bd.Edge) -> bd.Vector:
+    """Outward face normal evaluated on `face` at the midpoint of `edge`."""
+    pt = edge.position_at(0.5)
+    try:
+        return face.normal_at(pt)
+    except Exception:
+        return face.normal_at()
+
+
 @memo
 def build_split_stay_body(extension_mm: float = 0.0) -> bd.Part:
-    """One-piece filleted 3-beam stay body (Z = 0..16, flat deck up) prior to bridle split."""
+    """One-piece filleted 3-beam stay body (Z <= 16, flat deck up) with wavy hook cross-beams."""
     lay = split_stay_layout(extension_mm)
     span = lay["span"]
     h = spec.STAY_HEIGHT
@@ -143,6 +305,7 @@ def build_split_stay_body(extension_mm: float = 0.0) -> bd.Part:
     x_bl = lay["x_blend"]
     extended = extension_mm > 1e-6
     x_u = lay["x_rr"] + SPLIT_RUNG_W / 2.0
+    r_rung = SPLIT_RUNG_CORNER_FILLET
 
     # 1. Outer closed silhouette (+Y half walked front->rear outside, then rear->U inside)
     outer_half = [
@@ -169,7 +332,7 @@ def build_split_stay_body(extension_mm: float = 0.0) -> bd.Part:
         (x_lug_flat, y_lug_out, 20.0),
         (x_lug_flat, y_lug_in, 20.0),
         (x_jog, _y_inner(x_jog, lay), 24.0),
-        (x_u, _y_inner(x_u, lay), 8.0),
+        (x_u, _y_inner(x_u, lay), r_rung),
     ]
     if extended:
         outer_fillets.append((x_bl, _y_outer(x_bl, lay), 200.0))
@@ -190,7 +353,7 @@ def build_split_stay_body(extension_mm: float = 0.0) -> bd.Part:
         _fillet_specs([
             (X_CROTCH, 10.5, 9.5),
             (X_WIN_TIP_FILLET, _y_inner(X_WIN_TIP_FILLET, lay), 22.0),
-            (x_fr0, _y_inner(x_fr0, lay), 8.0),
+            (x_fr0, _y_inner(x_fr0, lay), r_rung),
         ]),
     )
     win_b_half = [
@@ -199,7 +362,10 @@ def build_split_stay_body(extension_mm: float = 0.0) -> bd.Part:
     ]
     win_b = _fillet_2d_vertices(
         bd.make_face(bd.Polyline(_mirror_pts(win_b_half), close=True)),
-        _fillet_specs([(x, y, 8.0) for x, y in win_b_half]),
+        _fillet_specs([
+            (x_fr1, _y_inner(x_fr1, lay), r_rung),
+            (lay["x_win_f_end"], _y_inner(lay["x_win_f_end"], lay), 8.0),
+        ]),
     )
     win_c_half = [
         (lay["x_win_r_start"], _y_inner(lay["x_win_r_start"], lay)),
@@ -207,22 +373,82 @@ def build_split_stay_body(extension_mm: float = 0.0) -> bd.Part:
     ]
     win_c = _fillet_2d_vertices(
         bd.make_face(bd.Polyline(_mirror_pts(win_c_half), close=True)),
-        _fillet_specs([(x, y, 8.0) for x, y in win_c_half]),
+        _fillet_specs([
+            (lay["x_win_r_start"], _y_inner(lay["x_win_r_start"], lay), 8.0),
+            (x_rr0, _y_inner(x_rr0, lay), r_rung),
+        ]),
     )
 
     plan = outer_face - win_a - win_b - win_c
     body = bd.extrude(plan, amount=h)
 
-    # 3. Aggressive underside fillets: R3.2 mm outer perimeter (keeps Ø9.4 side counterbores on flat
-    #    vertical walls) + R4.2 mm on all 3 interior window loops (rounds 84-87% of rail/rung bottoms!)
-    #    plus crisp 0.8 mm x 45-deg top deck chamfer (zero overhang when printed deck-face-down).
-    bot_face = min(body.faces().filter_by(bd.Axis.Z), key=lambda f: f.center().Z)
-    outer_bot_edges = list(bot_face.outer_wire().edges())
-    inner_bot_edges = [e for w in bot_face.inner_wires() for e in w.edges()]
-    body = bd.fillet(inner_bot_edges, radius=SPLIT_STAY_INNER_BOTTOM_FILLET)
-    bot_face2 = min(body.faces().filter_by(bd.Axis.Z), key=lambda f: f.center().Z)
-    body = bd.fillet(list(bot_face2.outer_wire().edges()), radius=SPLIT_STAY_OUTER_BOTTOM_FILLET)
-    body = bd.chamfer(body.edges().group_by(bd.Axis.Z)[-1], length=SPLIT_STAY_TOP_CHAMFER)
+    # 3. Fuse downward-arching bi-arc wave bellies beneath front (2-wave) & rear (3-wave) rungs
+    #    prior to underside filleting so R4.2 / R3.2 fillets sweep seamlessly across the waves.
+    def _rung_straight_half_y(x_face: float) -> float:
+        lines = [
+            e for e in body.edges()
+            if e.geom_type == bd.GeomType.LINE
+            and abs(e.position_at(0.5).X - x_face) < 0.05
+            and abs(e.position_at(0.5).Z) < 0.05
+        ]
+        assert len(lines) == 1, f"Expected 1 straight bottom rung edge at X={x_face}, got {len(lines)}"
+        return min(abs(lines[0].bounding_box().min.Y), abs(lines[0].bounding_box().max.Y))
+
+    y_end_fr = _rung_straight_half_y(x_fr0) - 0.5
+    y_end_rr = _rung_straight_half_y(x_rr0) - 0.5
+    body = body + _wave_belly_solid(lay["x_fr"], SPLIT_WAVE_N_FRONT, y_end_fr)
+    body = body + _wave_belly_solid(lay["x_rr"], SPLIT_WAVE_N_REAR, y_end_rr)
+
+    # 4. Aggressive underside fillets: R4.2 mm on all 3 interior window loops (including wavy beam
+    #    undersides) + R3.2 mm on outer perimeter (preserving flat vertical seats for Ø9.4 cbore).
+    #    Identify inner window loops cleanly via their X extents (x < x_u - 1 & strictly inside outer Y).
+    def _is_inner_window_edge(e: bd.Edge) -> bool:
+        c = e.position_at(0.5)
+        if c.X <= X_CROTCH - 1.0 or c.X >= x_u - 0.5:
+            return False
+        return abs(c.Y) < _y_inner(c.X, lay) + 1.5
+
+    def _collect_bottom_edges(solid: bd.Shape, inner: bool) -> list[bd.Edge]:
+        selected = []
+        for edge, faces in _edge_face_map(solid):
+            if len(faces) != 2:
+                continue
+            nz = [_face_normal_at_edge(f, edge).Z for f in faces]
+            has_bot = any(z < -0.25 for z in nz)
+            has_vert = any(abs(z) < 0.15 for z in nz)
+            if has_bot and has_vert and (_is_inner_window_edge(edge) == inner):
+                selected.append(edge)
+        return selected
+
+    body = bd.fillet(_collect_bottom_edges(body, inner=True), radius=SPLIT_STAY_INNER_BOTTOM_FILLET)
+    body = bd.fillet(_collect_bottom_edges(body, inner=False), radius=SPLIT_STAY_OUTER_BOTTOM_FILLET)
+
+    # 5. Cut smooth 6.0 mm-deep G1 bi-arc wave valleys into front (2) & rear (3) cross-beams, then
+    #    sweep one unified 0.8 mm x 45 deg top perimeter chamfer continuously across deck & waves.
+    for cutter in (
+        _wave_pocket_cutters(lay["x_fr"], SPLIT_WAVE_N_FRONT, y_end_fr, h)
+        + _wave_pocket_cutters(lay["x_rr"], SPLIT_WAVE_N_REAR, y_end_rr, h)
+    ):
+        body = body - cutter
+
+    rung_x_planes = (x_fr0, x_fr1, x_rr0, x_u)
+    top_edges = []
+    for edge, faces in _edge_face_map(body):
+        if len(faces) != 2:
+            continue
+        ns = [_face_normal_at_edge(f, edge) for f in faces]
+        if any(n.Z > 0.99 for n in ns) and any(abs(n.Z) < 0.05 for n in ns):
+            top_edges.append(edge)
+            continue
+        c = edge.position_at(0.5)
+        if (
+            c.Z > 5.0
+            and any(abs(c.X - rx) < 0.05 for rx in rung_x_planes)
+            and any(abs(n.X) > 0.99 for n in ns)
+            and any(abs(n.X) < 0.05 for n in ns)
+        ):
+            top_edges.append(edge)
+    body = bd.chamfer(top_edges, length=SPLIT_STAY_TOP_CHAMFER)
 
     # 4. Self-supporting 47.7-deg nose & rear lug end bevels (exact match to 1-piece strong stay)
     dx_bevel, dz_bevel, pad = 3.4, 3.8, 0.6
@@ -325,7 +551,7 @@ def build_split_top_stay_piece(
     body = build_split_stay_body(extension_mm)
     c = clearance_mm
     big = 80.0
-    z0, z1 = -5.0, spec.STAY_HEIGHT + 5.0
+    z0, z1 = -SPLIT_WAVE_BOT_DROP - 5.0, spec.STAY_HEIGHT + 5.0
 
     if piece == "rear":
         # Rear stay body from x_b backward + grooved central tenon extending forward to x_a + c
