@@ -12,8 +12,8 @@
   "loads": [
     {
       "faces": [
-        "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~b0c9a45d7699",
-        "top_stay_split_rear/f:build_split_top_stay_piece.part~2312e3ae4159"
+        "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~ca54f748e5ed",
+        "top_stay_split_rear/f:_cut_splice_bungee_hole.part_eaplng~72c7a0120f39"
       ],
       "type": "force",
       "vector_N": [

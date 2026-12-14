@@ -1,13 +1,13 @@
 {
  "ok": true,
- "path": "542972cc-3e34-58d0-8854-55326d64b307",
+ "path": "3924c27b-db04-5d36-b946-f853804fcc3a",
  "findings": [
   {
    "severity": "warning",
    "code": "low_margin",
-   "message": "'top_stay_split_rear' holds, but only 1.9\u00d7 the load: under the 2\u00d7 margin, but this peak kept rising on a finer mesh, so the real stress is likely lower",
-   "location": "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~a6048999c936",
-   "hint": "safety factor 1.9, margin 2",
+   "message": "'top_stay_split_rear' holds, but only 1.4\u00d7 the load: under the 2\u00d7 margin, but this peak kept rising on a finer mesh, so the real stress is likely lower",
+   "location": "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~961c0aa26c9a",
+   "hint": "safety factor 1.4, margin 2",
    "items": [],
    "rule": null,
    "value": null,
@@ -21,8 +21,8 @@
    "severity": "warning",
    "code": "peak_at_fixture",
    "message": "In 'top_stay_split_rear': check the stress a little away from the fixed face before redesigning: the model exaggerates peaks where a part is held",
-   "location": "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~a6048999c936",
-   "hint": "nodal peak 20.5 MPa, Gauss-point peak 18.3 MPa",
+   "location": "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~961c0aa26c9a",
+   "hint": "nodal peak 27.1 MPa, Gauss-point peak 23.7 MPa",
    "items": [],
    "rule": null,
    "value": null,
@@ -35,9 +35,9 @@
   {
    "severity": "warning",
    "code": "mesh_not_converged",
-   "message": "In 'top_stay_split_rear': the peak kept rising on a finer mesh (16.8 to 20.5 MPa), which usually means a sharp corner or the fixed edge: fillet it or judge the stress a little away from it",
-   "location": "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~a6048999c936",
-   "hint": "half the mesh size moved the nodal peak 21.9%",
+   "message": "In 'top_stay_split_rear': the peak kept rising on a finer mesh (17.4 to 27.1 MPa), which usually means a sharp corner or the fixed edge: fillet it or judge the stress a little away from it",
+   "location": "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~961c0aa26c9a",
+   "hint": "half the mesh size moved the nodal peak 55.8%",
    "items": [],
    "rule": null,
    "value": null,
@@ -50,7 +50,22 @@
   {
    "severity": "warning",
    "code": "solver_note",
-   "message": "the automatic finer check used 190287 degrees of freedom, so this study took longer",
+   "message": "162348 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "the automatic finer check used 200358 degrees of freedom, so this study took longer",
    "location": null,
    "hint": null,
    "items": [],
@@ -63,40 +78,40 @@
    "refs": []
   }
  ],
- "summary": "solved carbon_top_stay_split_p90_fea of 542972cc-3e34-58d0-8854-55326d64b307: weakest part 'top_stay_split_rear', peak 20.4714 MPa, safety factor 1.953",
+ "summary": "solved carbon_top_stay_split_p90_fea of 3924c27b-db04-5d36-b946-f853804fcc3a: weakest part 'top_stay_split_rear', peak 27.0675 MPa, safety factor 1.477",
  "measurements": {
-  "max_von_mises_MPa": 20.4714,
-  "max_von_mises_gauss_MPa": 18.3258,
+  "max_von_mises_MPa": 27.0675,
+  "max_von_mises_gauss_MPa": 23.7449,
   "max_von_mises_at_mm": [
-   442.768,
-   -41.2,
-   10.04
+   441.0,
+   41.2,
+   10.7
   ],
   "yield_MPa": 40.0,
-  "max_displacement_mm": 2.382207,
+  "max_displacement_mm": 2.357376,
   "max_displacement_at_mm": [
-   210.59,
-   -30.851,
-   7.799
+   210.454,
+   30.847,
+   7.952
   ],
   "applied_force_N": [
    0.0,
    0.0,
-   -90.2039
+   -90.1345
   ],
   "reaction_force_N": [
-   -0.0,
    0.0,
-   90.2039
+   0.0,
+   90.1345
   ],
-  "deformation_scale": 9.9,
-  "safety_factor": 1.953,
+  "deformation_scale": 10.0,
+  "safety_factor": 1.477,
   "weakest_part": "top_stay_split_rear",
-  "weakest_part_peak_MPa": 20.4714,
+  "weakest_part_peak_MPa": 27.0675,
   "weakest_part_peak_at_mm": [
-   442.768,
-   -41.2,
-   10.04
+   441.0,
+   41.2,
+   10.7
   ],
   "parts": [
    {
@@ -104,68 +119,68 @@
     "name": "top_stay_split_front",
     "material": "Asa_GENERIC",
     "yield_MPa": 40.0,
-    "peak_MPa": 16.8758,
-    "peak_gauss_MPa": 16.9883,
+    "peak_MPa": 16.8013,
+    "peak_gauss_MPa": 18.1648,
     "peak_at_mm": [
-     1.246,
-     -0.681,
-     5.605
+     1.874,
+     -2.116,
+     9.944
     ],
-    "safety_factor": 2.37,
-    "max_displacement_mm": 2.382207
+    "safety_factor": 2.38,
+    "max_displacement_mm": 2.357376
    },
    {
     "ref": "top_stay_split_rear",
     "name": "top_stay_split_rear",
     "material": "Asa_GENERIC",
     "yield_MPa": 40.0,
-    "peak_MPa": 20.4714,
-    "peak_gauss_MPa": 18.3258,
+    "peak_MPa": 27.0675,
+    "peak_gauss_MPa": 23.7449,
     "peak_at_mm": [
-     442.768,
-     -41.2,
-     10.04
+     441.0,
+     41.2,
+     10.7
     ],
-    "safety_factor": 1.953,
-    "max_displacement_mm": 2.330085
+    "safety_factor": 1.477,
+    "max_displacement_mm": 2.305312
    }
   ],
   "checks": [
    {
     "kind": "stress",
     "label": "Strength",
-    "value": 20.4714,
+    "value": 27.0675,
     "limit": 40.0,
     "unit": "MPa",
-    "ratio": 0.512033,
+    "ratio": 0.677048,
     "close_at": 0.5,
     "margin": 2.0,
     "status": "close",
     "where": {
-     "ref": "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~a6048999c936",
+     "ref": "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~961c0aa26c9a",
      "at": [
-      442.768,
-      -41.2,
-      10.04
+      441.0,
+      41.2,
+      10.7
      ]
     },
     "part": "top_stay_split_rear"
    }
   ],
   "mesh": {
-   "elements": 34163,
-   "straightened": 15,
-   "nodes": 63429,
-   "dofs": 190287,
-   "size_mm": 5.4967,
+   "elements": 35517,
+   "straightened": 36,
+   "nodes": 66786,
+   "dofs": 200358,
+   "size_mm": 5.83,
    "order": 2,
    "mesher": "netgen",
    "solver": "calculix 2.23 (C3D10)"
   },
   "timings": {
-   "mesh_s": 3.418,
-   "solve_s": 6.856,
-   "stress_s": 0.029
+   "mesh_s": 4.367,
+   "solve_s": 8.068,
+   "stress_s": 0.026
   },
   "study": {
    "fixtures": [
@@ -181,8 +196,8 @@
    "loads": [
     {
      "faces": [
-      "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~b0c9a45d7699",
-      "top_stay_split_rear/f:build_split_top_stay_piece.part~2312e3ae4159"
+      "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~ca54f748e5ed",
+      "top_stay_split_rear/f:_cut_splice_bungee_hole.part_eaplng~72c7a0120f39"
      ],
      "type": "force",
      "vector_N": [
@@ -215,9 +230,9 @@
     ],
     "type": "fixed",
     "reaction_N": [
-     -0.0,
      0.0,
-     90.2039
+     0.0,
+     90.1345
     ]
    }
   ],
@@ -237,15 +252,15 @@
     "interference_mm": 0.0,
     "faces": [
      "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~24a923daa97c",
-     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~9dcef6b51c01",
-     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~6c3a43bf255a",
-     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~6136a3b630e0",
-     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~ddf402cf8b23",
      "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~2df94d0fc6d9",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~6c3a43bf255a",
      "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~cf8960c1c098",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~ddf402cf8b23",
      "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl3~1db91ce64f80",
      "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl3~16b9e20c86de",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~9dcef6b51c01",
      "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl3~11c97af604df",
+     "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~6136a3b630e0",
      "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl4~bb170b4aa24d",
      "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl2~79ca058dc8ce",
      "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl4~5741c1588c19",
@@ -253,38 +268,38 @@
      "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl4~e405bde754c8",
      "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl3~1a89a45875f5",
      "top_stay_split_front/f:build_split_top_stay_piece.part_nhkmgl4~526430174ac7",
-     "top_stay_split_rear/f:build_split_top_stay_piece.part~9ca609cf6e6a",
-     "top_stay_split_rear/f:build_split_top_stay_piece.part~a19b853724ea",
-     "top_stay_split_rear/f:build_split_top_stay_piece.part~2b341ae6c9c4",
-     "top_stay_split_rear/f:build_split_top_stay_piece.part~67f2345b5dbf",
      "top_stay_split_rear/f:build_split_top_stay_piece.part~345ecab8bfd6",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part~67f2345b5dbf",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part~2b341ae6c9c4",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part~a19b853724ea",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part~9ca609cf6e6a",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part~7f0a18c242a3",
      "top_stay_split_rear/f:build_split_top_stay_piece.part~077d1e06210e",
-     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk4~9c86cc7bf35d",
-     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk4~caecdff1554c",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk3~54418f70c01d",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk3~ef945f34ad35",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk3~61962be04ba1",
      "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk4~7fbce23e27f9",
      "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk2~320bb6c05104",
-     "top_stay_split_rear/f:build_split_top_stay_piece.part~7f0a18c242a3",
-     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk3~ef945f34ad35",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk4~9c86cc7bf35d",
      "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk~d4582ed5f1af",
-     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk3~61962be04ba1",
-     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk3~54418f70c01d",
-     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk4~6d630566c06b",
-     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk3~5a97d8df3f25"
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk4~caecdff1554c",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk3~5a97d8df3f25",
+     "top_stay_split_rear/f:build_split_top_stay_piece.part_mbdehk4~6d630566c06b"
     ]
    }
   ],
   "overlaps": [],
   "refined": {
    "from_size_mm": 6.5,
-   "from_max_von_mises_MPa": 16.7905,
-   "size_mm": 5.4967,
-   "max_von_mises_MPa": 20.4714,
-   "part": "top_stay_split_rear"
+   "from_max_von_mises_MPa": 17.7477,
+   "size_mm": 5.83,
+   "max_von_mises_MPa": 16.8013,
+   "part": "top_stay_split_front"
   },
   "named_faces": {
    "top_stay_split_front/f:build_split_stay_body.body_gicghe5~5d6180ccbba9": {
     "ref": "top_stay_split_front/f:build_split_stay_body.body_gicghe5~5d6180ccbba9",
-    "ordinal": 7,
+    "ordinal": 147,
     "area": 135.71680263507906,
     "center": [
      0.0,
@@ -294,7 +309,7 @@
    },
    "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~961c0aa26c9a": {
     "ref": "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~961c0aa26c9a",
-    "ordinal": 96,
+    "ordinal": 194,
     "area": 71.25132138341752,
     "center": [
      441.0,
@@ -304,7 +319,7 @@
    },
    "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~a6048999c936": {
     "ref": "top_stay_split_rear/f:build_split_stay_body.body_gicghe6~a6048999c936",
-    "ordinal": 111,
+    "ordinal": 203,
     "area": 71.25132138341559,
     "center": [
      441.0,
@@ -312,23 +327,23 @@
      8.0
     ]
    },
-   "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~b0c9a45d7699": {
-    "ref": "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~b0c9a45d7699",
-    "ordinal": 17,
-    "area": 5490.571524751576,
+   "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~ca54f748e5ed": {
+    "ref": "top_stay_split_front/f:build_split_top_stay_piece.part_mihjoc~ca54f748e5ed",
+    "ordinal": 1,
+    "area": 5196.042080965402,
     "center": [
-     138.79329505430542,
-     -1.6840524179564244e-13,
+     138.67673364813595,
+     -1.5748185899374197e-13,
      16.0
     ]
    },
-   "top_stay_split_rear/f:build_split_top_stay_piece.part~2312e3ae4159": {
-    "ref": "top_stay_split_rear/f:build_split_top_stay_piece.part~2312e3ae4159",
-    "ordinal": 68,
-    "area": 5004.998997329061,
+   "top_stay_split_rear/f:_cut_splice_bungee_hole.part_eaplng~72c7a0120f39": {
+    "ref": "top_stay_split_rear/f:_cut_splice_bungee_hole.part_eaplng~72c7a0120f39",
+    "ordinal": 16,
+    "area": 4233.028599820448,
     "center": [
-     315.267480824806,
-     4.243748644661429e-14,
+     318.1679649081282,
+     8.405639159977315e-14,
      16.0
     ]
    }
@@ -338,11 +353,11 @@
  "reason": null,
  "occurrence": "carbon_top_stay_split_p90_fea",
  "written": [
-  "/home/alex/PycharmProjects/Pannier/FEA/optb_split_stay_p90_9kg/result.json",
-  "/home/alex/PycharmProjects/Pannier/FEA/optb_split_stay_p90_9kg/result.glb",
-  "/home/alex/PycharmProjects/Pannier/FEA/optb_split_stay_p90_9kg/result.vtu",
-  "/home/alex/PycharmProjects/Pannier/FEA/optb_split_stay_p90_9kg/stress.png",
-  "/home/alex/PycharmProjects/Pannier/FEA/optb_split_stay_p90_9kg/displacement.png"
+  "/home/alex/.gemini/antigravity/worktrees/Pannier/carbon_stay_bungee_hole/FEA/optb_split_stay_p90_9kg/result.json",
+  "/home/alex/.gemini/antigravity/worktrees/Pannier/carbon_stay_bungee_hole/FEA/optb_split_stay_p90_9kg/result.glb",
+  "/home/alex/.gemini/antigravity/worktrees/Pannier/carbon_stay_bungee_hole/FEA/optb_split_stay_p90_9kg/result.vtu",
+  "/home/alex/.gemini/antigravity/worktrees/Pannier/carbon_stay_bungee_hole/FEA/optb_split_stay_p90_9kg/stress.png",
+  "/home/alex/.gemini/antigravity/worktrees/Pannier/carbon_stay_bungee_hole/FEA/optb_split_stay_p90_9kg/displacement.png"
  ],
  "contact_tolerance_mm": null,
  "parts": [],

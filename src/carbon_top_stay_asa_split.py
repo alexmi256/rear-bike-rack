@@ -28,7 +28,11 @@ four stay lengths (default `351.0 mm`, plus `+30`, `+60`, and `+90 mm`):
      by `4x M5 x 16 mm` SHCS (`2` per rail, flush-recessed in `Ø9.4 mm` side counterbores with
      `8.5 mm` solid clamped flanges) threading into `4x M5 x 5.8 mm` short brass heatset inserts
      installed from the completely open, unobstructed left/right flanks of the Rear tenon.
-   - Top cargo deck (`Z = 16.0 mm`) stays 100% flat with zero exposed bolt heads or holes.
+   - Top cargo deck (`Z = 16.0 mm`) stays flat with zero exposed bolt heads, and the Rear tenon's
+     low-stress central core carries a sculpted **`22.0 × 12.0 mm` pill bungee/strap pass-through
+     slot** (`R6.0 mm` ends, `R4.2 mm` rounded underside fillet, and a support-free `1.6 mm × 45 deg`
+     deck chamfer blended via an `R2.0 mm` throat fillet), maintaining `>= 3.0 mm` solid wall to the
+     `Ø5.4 mm` bolt-tip pockets and `>= 5.5 mm` solid wall to the `Ø6.4 mm` heatset insert bores.
 3. **Aggressive Underside Fillets & Support-Free FDM Orientation:**
    - Underside carries `R3.2 mm` outer perimeter fillets (preserving flat vertical seats for the
      `Ø9.4 mm` side counterbores) and `R4.2 mm` interior window fillets (`84–87%` rounded aero
@@ -76,6 +80,13 @@ SPLIT_INSERT_DEPTH = 6.4           # depth inward from groove floor (5.8 mm inse
 SPLIT_INSERT_RELIEF_DIA = 7.5      # flat landing & anti-mushroom relief diameter
 SPLIT_INSERT_RELIEF_H = 0.6        # anti-mushroom relief depth inward from groove floor
 SPLIT_TAIL_DEPTH = 2.6             # extra Ø5.4 thread-tip clearance beyond insert bore
+
+# --- Central Splice Bungee Tie-Down Pill Slot (Rear Tenon Core) --------------------------------
+SPLIT_BUNGEE_HOLE_LEN = 22.0       # longitudinal pill length along X (16.0 mm margin to Win B & C)
+SPLIT_BUNGEE_HOLE_W = 12.0         # lateral pill width along Y (>= 3.0 mm wall to Ø5.4 tails, >= 5.5 mm to Ø6.4 inserts)
+SPLIT_BUNGEE_HOLE_R = 6.0          # end corner radius (W/2 -> pure pill; > R4.2 bottom fillet)
+SPLIT_BUNGEE_TOP_CHAMFER = 1.6     # 45-deg bed-side deck chamfer (zero overhang printed deck-down)
+SPLIT_BUNGEE_THROAT_FILLET = 2.0   # smooth 45->90 deg inner throat blend (all angles >= 45 deg)
 
 # --- Cargo cross-beams (wavy bungee tie-down rungs) --------------------------------------------
 SPLIT_RUNG_W = 10.0                # front & rear rung width along X
@@ -535,6 +546,60 @@ def _lateral_cyl(x: float, y0: float, y1: float, dia: float) -> bd.Part:
     )
 
 
+def _cut_splice_bungee_hole(part: bd.Part, lay: dict) -> bd.Part:
+    """Cut the filleted central bungee/strap pill pass-through in the Rear tenon core.
+
+    Centered at the exact splice midpoint `X = 0.5 * (x_a + x_b), Y = 0`:
+    - `22.0 x 12.0 mm` stadium/pill profile (`R6.0 mm` ends -> `>= 3.0 mm` solid wall to the
+      `Ø5.4 mm` bolt-tip pockets and `>= 5.5 mm` to the `Ø6.4 mm` heatset insert melt bores).
+    - `R4.2 mm` underside fillet matching `SPLIT_STAY_INNER_BOTTOM_FILLET` (prints upward, 0 overhang).
+    - `1.6 mm x 45 deg` deck chamfer + `R2.0 mm` inner throat fillet (every point `>= 45 deg` from
+      the print bed so it prints deck-down with zero sag and feels completely rounded to bungee cords).
+    """
+    h = spec.STAY_HEIGHT
+    xc = 0.5 * (lay["x_a"] + lay["x_b"])
+    hl = SPLIT_BUNGEE_HOLE_LEN / 2.0
+    hw = SPLIT_BUNGEE_HOLE_W / 2.0
+    r_c = SPLIT_BUNGEE_HOLE_R
+
+    # 2D pill / rounded-rectangle cutout prism
+    if abs(r_c - hw) < 1e-6:
+        hole_face = bd.make_face(bd.Pos(xc, 0.0, 0.0) * bd.SlotOverall(SPLIT_BUNGEE_HOLE_LEN, SPLIT_BUNGEE_HOLE_W))
+    else:
+        rect = bd.make_face(bd.Pos(xc, 0.0, 0.0) * bd.Rectangle(SPLIT_BUNGEE_HOLE_LEN, SPLIT_BUNGEE_HOLE_W))
+        hole_face = bd.fillet(rect.vertices(), radius=r_c)
+    part = part - bd.extrude(bd.Pos(0.0, 0.0, -2.0) * hole_face, amount=h + 4.0)
+
+    def _in_hole_xy(p: bd.Vector, pad: float = 0.5) -> bool:
+        return abs(p.X - xc) <= hl + pad and abs(p.Y) <= hw + pad
+
+    # 1. Underside R4.2 mm fillet (Z = 0.0, prints upward)
+    bot_loop = [
+        e for e in part.edges()
+        if abs(e.position_at(0.5).Z) < 0.05 and _in_hole_xy(e.position_at(0.5))
+    ]
+    assert bot_loop, "Failed to locate bottom perimeter edges of splice bungee hole"
+    part = bd.fillet(bot_loop, radius=SPLIT_STAY_INNER_BOTTOM_FILLET)
+
+    # 2. Deck-side 1.6 mm x 45 deg chamfer (Z = 16.0, prints flat on build plate with zero overhang)
+    top_loop = [
+        e for e in part.edges()
+        if abs(e.position_at(0.5).Z - h) < 0.05 and _in_hole_xy(e.position_at(0.5))
+    ]
+    assert top_loop, "Failed to locate top perimeter edges of splice bungee hole"
+    part = bd.chamfer(top_loop, length=SPLIT_BUNGEE_TOP_CHAMFER)
+
+    # 3. Smooth R2.0 mm throat fillet along the inner 45->90 deg chamfer crease (Z = h - chamfer)
+    z_crease = h - SPLIT_BUNGEE_TOP_CHAMFER
+    crease_loop = [
+        e for e in part.edges()
+        if abs(e.position_at(0.5).Z - z_crease) < 0.05 and _in_hole_xy(e.position_at(0.5))
+    ]
+    assert crease_loop, "Failed to locate inner chamfer crease edges of splice bungee hole"
+    part = bd.fillet(crease_loop, radius=SPLIT_BUNGEE_THROAT_FILLET)
+    return part
+
+
 @memo
 def build_split_top_stay_piece(
     piece: str = "rear",
@@ -574,6 +639,9 @@ def build_split_top_stay_piece(
                 part = part - _lateral_cyl(x_bolt, sign_y * (y_groove + 0.5), sign_y * y_ins_end, SPLIT_INSERT_DIA)
                 # Ø5.4 mm bolt-tip clearance pocket so M5 x 16 SHCS engages 100% of insert threads
                 part = part - _lateral_cyl(x_bolt, sign_y * (y_ins_end + 0.2), sign_y * y_tail_end, SPLIT_M5_CLEAR)
+
+        # Central filleted pill bungee/strap pass-through slot in the low-stress tenon core
+        part = _cut_splice_bungee_hole(part, lay)
     else:
         # Front stay body up to x_b - c, minus the grooved tenon slot from x_a to x_b + 1
         front_box = bd.Pos(lay["x_b"] - c, -big, z0) * bd.Box(
