@@ -15,11 +15,31 @@ Slip-On `95A TPU` Bumper Rack (100% `256 x 256 mm` print-bed compatible!):
 - `carbon_top_stay_asa_strong` (Legacy 1-piece ASA Reinforced A-Truss Top Wishbone Stay for `354 x 370 mm` beds)
 - `carbon_rack_assembly_asa_optb` (Complete 7-Piece Assembled Rack WITH Pannier Mounts)
 - `carbon_rack_assembly_asa_optb_no_mounts` (Complete 7-Piece Assembled Rack WITHOUT Pannier Mounts)
+
+EZ Easy-to-Print Variant (Support-Free Flat-Back Mountless Arch + Zero-Insert Through-Bolt/Nut Feet + EZ TPU):
+- `carbon_arch_asa_ez_upper` (ASA EZ Flat-Back Upper Arch, no mounts, `236.6 x 181.6 x 38.5 mm`, `0 mm^2` overhangs, `5,850 mm^2` flat bed contact)
+- `carbon_arch_asa_ez_foot_left` / `_right` (ASA EZ Standard `0 mm` -> `418 mm` Lower Feet, through-bolt/nut, matching flat-back profile)
+- `carbon_arch_asa_ez_foot_*_tall_p20/p40/p60/p80` (ASA EZ Tall `+20/+40/+60/+80 mm` Lower Feet)
+- `carbon_arch_tpu_bumper_ez_left` / `_right` (Exact-fit EZ `95A TPU` Rub-Bumper Sleeves, `0` supports)
+- `carbon_rack_assembly_asa_ez` (Complete 7-Piece EZ Assembled Rack Reference)
 """
 
 from pathlib import Path
 from cad import model
 
+from carbon_arch_asa_ez import carbon_arch_asa_ez_upper
+from carbon_arch_asa_ez_feet import (
+    carbon_arch_asa_ez_foot_left,
+    carbon_arch_asa_ez_foot_left_tall_p20,
+    carbon_arch_asa_ez_foot_left_tall_p40,
+    carbon_arch_asa_ez_foot_left_tall_p60,
+    carbon_arch_asa_ez_foot_left_tall_p80,
+    carbon_arch_asa_ez_foot_right,
+    carbon_arch_asa_ez_foot_right_tall_p20,
+    carbon_arch_asa_ez_foot_right_tall_p40,
+    carbon_arch_asa_ez_foot_right_tall_p60,
+    carbon_arch_asa_ez_foot_right_tall_p80,
+)
 from carbon_arch_asa_optb import (
     carbon_arch_asa_optb_upper,
     carbon_arch_asa_optb_upper_no_mounts,
@@ -36,7 +56,12 @@ from carbon_arch_asa_optb_feet import (
     carbon_arch_asa_optb_foot_right_tall_p60,
     carbon_arch_asa_optb_foot_right_tall_p80,
 )
+from carbon_arch_tpu_bumper_ez import (
+    carbon_arch_tpu_bumper_ez_left,
+    carbon_arch_tpu_bumper_ez_right,
+)
 from carbon_arch_tpu_bumper_optb import carbon_arch_tpu_bumper_optb
+from carbon_rack_assembly_asa_ez import carbon_rack_assembly_asa_ez
 from carbon_rack_assembly_asa_optb import (
     carbon_rack_assembly_asa_optb,
     carbon_rack_assembly_asa_optb_no_mounts,
@@ -76,6 +101,21 @@ ACTIVE_STANDARD_MODELS = [
     ("carbon_top_stay_asa_strong", carbon_top_stay_asa_strong),
     ("carbon_rack_assembly_asa_optb", carbon_rack_assembly_asa_optb),
     ("carbon_rack_assembly_asa_optb_no_mounts", carbon_rack_assembly_asa_optb_no_mounts),
+    # EZ Easy-to-Print Variant (support-free flat-back mountless arch + through-bolt/nut feet + EZ TPU)
+    ("carbon_arch_asa_ez_upper", carbon_arch_asa_ez_upper),
+    ("carbon_arch_asa_ez_foot_left", carbon_arch_asa_ez_foot_left),
+    ("carbon_arch_asa_ez_foot_right", carbon_arch_asa_ez_foot_right),
+    ("carbon_arch_asa_ez_foot_left_tall_p20", carbon_arch_asa_ez_foot_left_tall_p20),
+    ("carbon_arch_asa_ez_foot_right_tall_p20", carbon_arch_asa_ez_foot_right_tall_p20),
+    ("carbon_arch_asa_ez_foot_left_tall_p40", carbon_arch_asa_ez_foot_left_tall_p40),
+    ("carbon_arch_asa_ez_foot_right_tall_p40", carbon_arch_asa_ez_foot_right_tall_p40),
+    ("carbon_arch_asa_ez_foot_left_tall_p60", carbon_arch_asa_ez_foot_left_tall_p60),
+    ("carbon_arch_asa_ez_foot_right_tall_p60", carbon_arch_asa_ez_foot_right_tall_p60),
+    ("carbon_arch_asa_ez_foot_left_tall_p80", carbon_arch_asa_ez_foot_left_tall_p80),
+    ("carbon_arch_asa_ez_foot_right_tall_p80", carbon_arch_asa_ez_foot_right_tall_p80),
+    ("carbon_arch_tpu_bumper_ez_left", carbon_arch_tpu_bumper_ez_left),
+    ("carbon_arch_tpu_bumper_ez_right", carbon_arch_tpu_bumper_ez_right),
+    ("carbon_rack_assembly_asa_ez", carbon_rack_assembly_asa_ez),
 ]
 
 if __name__ == "__main__":
