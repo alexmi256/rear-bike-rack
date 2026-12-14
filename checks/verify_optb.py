@@ -39,6 +39,8 @@ from carbon_rack_assembly_asa_optb import (
 )
 import rack_spec as spec
 from carbon_top_stay_asa_split import (
+    SPLIT_BUNGEE_HOLE_LEN,
+    SPLIT_BUNGEE_HOLE_W,
     SPLIT_STAY_SIZES,
     SPLIT_WAVE_N_FRONT,
     SPLIT_WAVE_N_REAR,
@@ -220,6 +222,13 @@ def main():
                 pl = bd.Plane(origin=(x_r - 10.0, yc, spec.STAY_HEIGHT - 2.1), x_dir=(0.0, 1.0, 0.0), z_dir=(1.0, 0.0, 0.0))
                 oval = bd.extrude(bd.make_face(pl * bd.Ellipse(4.9, 2.0)), amount=20.0)
                 assert overlap_volume(solid_p, oval) < 1e-6, f"9.8x4.0 oval hook overlap on +{ext} {piece_lbl} Y={yc}"
+        # Verify central splice pill hole clears Ø8 mm bungee cord & 20x3 mm strap vertically
+        xc_hole = 0.5 * (lay["x_a"] + lay["x_b"])
+        cord = bd.Pos(xc_hole, 0.0, spec.STAY_HEIGHT / 2.0) * bd.Cylinder(4.0, 30.0)
+        strap = bd.Pos(xc_hole, 0.0, spec.STAY_HEIGHT / 2.0) * bd.Box(20.0, 3.0, 30.0)
+        assert overlap_volume(sr_p, cord) < 1e-6, f"Ø8 mm bungee cord overlap in splice hole (+{ext})"
+        assert overlap_volume(sr_p, strap) < 1e-6, f"20x3 mm strap overlap in splice hole (+{ext})"
+        assert closest_points(sr_p, cord).distance >= 1.9, f"Ø8 mm cord clearance < 1.9 mm (+{ext})"
 
     print("\n=== 5. Verifying Swappable Foot Length Offsets (0, +20, +40, +60, +80 mm) ===")
     up_frame = build_optb_upper_arch_in_frame(chevron_clearance_mm=0.0)
