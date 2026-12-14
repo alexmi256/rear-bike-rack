@@ -261,3 +261,69 @@ All mounting interfaces preserve `100%` drop-in compatibility with Highend Carbo
 5. **Swapping Feet or Stay Lengths for Another Bike (`< 3 Minutes`):**
    - **Arch Height (`0..+80 mm`):** Back out the `2×` exposed fore/aft M5 scarf bolts per side (no need to slide off the TPU bumpers!), swap in Standard (`0 mm`) or Tall (`+20/+40/+60/+80 mm`) ASA feet, and retorque with VC-3.
    - **Top Stay Reach (`+0..+90 mm`):** Back out the `4× M5 × 16 mm` flush side bolts on the split stay, slide off the front half, install a `+30 / +60 / +90 mm` front half onto the shared rear stay piece, and retorque with VC-3.
+
+---
+
+## 6. EZ Easy-to-Print Variant (`carbon_rack_assembly_asa_ez`)
+
+The **EZ Variant** (`src/carbon_arch_asa_ez.py`, `src/carbon_arch_asa_ez_feet.py`, `src/carbon_arch_tpu_bumper_ez.py`, `src/carbon_rack_assembly_asa_ez.py`) is engineered specifically for **reliable, low-warp ASA FDM printing** and **simpler end-user assembly** while preserving `100%` of the bike-frame mounting datums (`rack_spec.py`) and reusing the exact same support-free 2-piece Split Top Stay (`carbon_top_stay_split_rear` + `carbon_top_stay_split_front*`).
+
+> [!TIP]
+> **Mountless-Only Focus:** Because side pannier cross-tubes inherently require supports and increase Z-height from `38.5 mm` to `80.0 mm`, the EZ variant is offered **exclusively without pannier mounts** so every user can print the upper arch flat with **zero supports**.
+
+| EZ Upper Arch — Studio View (Aero Front & Sculpted `50°` Swept Pivot Corbel) | EZ Upper Arch — Crown End View (`~264°` Round Boss + Swept Aero Wings) |
+| :---: | :---: |
+| ![EZ Upper Arch Studio View](docs/images/ez_upper_arch_iso.png) | ![EZ Upper Arch Crown End View](docs/images/ez_upper_arch_crown.png) |
+
+| EZ Upper Arch — `5,850 mm²` Continuous Flat Build-Plate Face | EZ Standard Left Foot (Matching Hybrid Aero-Bevel, Through-Bolt/Nut) |
+| :---: | :---: |
+| ![EZ Upper Arch Flat Build-Plate Face](docs/images/ez_upper_arch_bottom.png) | ![EZ Standard Left Foot](docs/images/ez_foot_left_iso.png) |
+
+| Complete 7-Piece EZ Rack Assembly (With Split Top Stay & EZ TPU Bumpers) | Exact-Fit EZ `95A TPU` Rub Bumper (`0` Supports, `0 mm²` Overhangs) |
+| :---: | :---: |
+| ![Complete 7-Piece EZ Rack Assembly](docs/images/ez_assy_preview.png) | ![Exact-Fit EZ 95A TPU Rub Bumper](docs/images/ez_tpu_bumper_iso.png) |
+
+### 6.1 Key Engineering Changes vs. Standard Smooth `optb` (No-Mounts)
+
+| Feature / DFM Metric (`256 × 256 mm` Bed, `0.4 mm` Nozzle) | Standard `optb_upper_no_mounts` | **EZ `ez_upper`** | Engineering Benefit |
+| :--- | :---: | :---: | :--- |
+| **Flat Build-Plate Contact Area (`Z = 0`)** | `0 mm²` (`no_bed_contact`) | **`5,850 mm²`** (`58.5 cm²`) | Massive continuous planar ASA adhesion from crown & shoulders to both leg ends—strongly resists corner lifting & warping |
+| **Overhang Area `< 45°`** (`cad model dfm`) | `6,908.4 mm²` (`14.9%`) | **`0.0 mm²` (`0.0%`)** | **100% support-free upper arch** (`0` DFM errors, `0` DFM warnings, `3.93 mm` min wall) |
+| **Leg Build-Plate Edge Profile (`-Z` Rear)** | `R5.8–10.5 mm` aero fillet (`~2.4 mm` strip) | **Hybrid `R3.5–6.25 mm` C1-tangent aero arc → `48.5°` bevel** (`10.1–18.0 mm` flat) | Retains sleek rounded aero look while giving `> 4×` wider bed contact (`Ø10 mm` M5 washer fits flat inside!) with zero ASA edge curling |
+| **Crown Apex, Shoulder & Pivot Bosses** | Floating `Ø16 mm` bar `~12 mm` above bed | **Sculpted `≥ 50°` swept aero wing-corbel (`|Y| ≤ 36.45 mm`) + `49.8°` tip chamfers** | Keeps `~264°` of the round `Ø16 mm` boss exposed while blending smoothly into the curving arch shoulders (no boxy vertical drop; clears top-stay lugs across `-10° .. +45°`) |
+| **Top Pivot `Ø6.4 mm` Insert Bores** | Circular horizontal bore (can sag oval) | **`48°` Teardrop Roof Crest** (`+0.8 mm`) | Horizontal ASA bores stay crisp & round so `M5 × 15 mm` brass inserts press in straight |
+| **Arch-to-Foot Chevron Fasteners** | `4× M5 × 5.8 mm` heatset inserts + `M5 × 25/20` bolts | **`4×` Straight-Through `Ø5.4 mm` Bores** (`M5 × 40` bolt + `M5` Nyloc nut) | **Zero heatset inserts** in the arch-to-foot joint (`0.5 mm` elephant-foot chamfers on bed-side mouths); lower feet carry two coplanar `+Z` washer/bolt pads |
+| **Lower Foot Cross-Section & Print Leveling** | Symmetric aero (`8,072 mm³` support, `no_bed_contact`) | **Matching hybrid aero-bevel profile** (`-Z` arc+bevel, `+Z` aero; leveled onto coplanar `+Z` pads) | Seamless bit-for-bit profile match across the Chevron seam; foot support volume cut by **`~73%`** (`~2,178 mm³`) |
+
+### 6.2 EZ Printable Deliverables (`./3MF/`, `./STL/`, `./STEP/`, `./GLB/`)
+
+| Component | File Base Name | Material | Qty | Print Bounds (`X × Y × Z`) | Notes & Bed Fit (`256 × 256 mm`) |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **1. EZ Mountless Upper Arch** | `carbon_arch_asa_ez_upper` | **ASA** | `1×` | `236.6 × 181.6 × 38.5 mm` | `~283 g` solid (`+5.9%` vs standard no-mounts); **`0` supports**, **`0 mm²` overhangs**, `5,850 mm²` flat bed face; fits `256 × 256` straight |
+| **2. EZ Standard Left Foot (`0 mm`)** | `carbon_arch_asa_ez_foot_left` | **ASA** | `1×` | `239.1 × 35.3 × 30.3 mm` | `~77 g` solid (`418.0 mm` arch); V-keel up, leveled on `+Z` pads; fits `256 × 256` straight |
+| **3. EZ Standard Right Foot (`0 mm`)** | `carbon_arch_asa_ez_foot_right` | **ASA** | `1×` | `239.1 × 35.2 × 30.3 mm` | `~77 g` solid (`418.0 mm` arch); V-keel up, leveled on `+Z` pads; fits `256 × 256` straight |
+| *Alt: EZ Tall Feet (`+20 mm`)* | `carbon_arch_asa_ez_foot_{left,right}_tall_p20` | **ASA** | Opt. | `259.1 × 35.3 × 30.4 mm` | `438.0 mm` arch; `192.6 mm` diagonal @ `40°` |
+| *Alt: EZ Tall Feet (`+40 mm`)* | `carbon_arch_asa_ez_foot_{left,right}_tall_p40` | **ASA** | Opt. | `279.1 × 35.3 × 30.5 mm` | `458.0 mm` arch; `207.9 mm` diagonal @ `40°` |
+| *Alt: EZ Tall Feet (`+60 mm`)* | `carbon_arch_asa_ez_foot_{left,right}_tall_p60` | **ASA** | Opt. | `299.1 × 35.3 × 30.5 mm` | `478.0 mm` arch; `223.2 mm` diagonal @ `40°` |
+| *Alt: EZ Tall Feet (`+80 mm`)* | `carbon_arch_asa_ez_foot_{left,right}_tall_p80` | **ASA** | Opt. | `319.1 × 35.3 × 30.6 mm` | `498.0 mm` arch; `237.1 mm` diagonal @ `42°` |
+| **4A. EZ Left TPU Rub Bumper** | `carbon_arch_tpu_bumper_ez_left` | **`95A TPU`** | `1×` | `18.7 × 33.5 × 60.0 mm` | `~12.4 g` solid; **`0` supports**, **`0 mm²` overhangs**; print wider top end down |
+| **4B. EZ Right TPU Rub Bumper** | `carbon_arch_tpu_bumper_ez_right` | **`95A TPU`** | `1×` | `18.7 × 33.5 × 60.0 mm` | `~12.4 g` solid; **`0` supports**, **`0 mm²` overhangs**; print wider top end down |
+| **5–6. Split Top Stay (Shared)** | `carbon_top_stay_split_rear` + `_front[*]` | **ASA** | `1×` ea | `221.8 × 90.0` + `188.3–278.4 mm` | Unchanged from Standard build (`0` supports, deck down, `+0/+30/+60/+90 mm` spans) |
+| *Reference Assembly* | `carbon_rack_assembly_asa_ez` | Multi | Ref | `383.7 × 211.0 × 419.7 mm` | Complete 7-piece EZ reference assembly (`0.000 mm³` interference across `-10°..+45°`) |
+
+### 6.3 Simplified EZ Hardware BOM & Print Notes
+
+Compared to the Standard build, the EZ arch eliminates **`4×` arch-to-foot heatset inserts** (and omits the `4×` pannier-mount inserts), cutting total rack inserts down to just **`2× M5 × 15 mm`** (top pivot) + **`4× M5 × 5.8 mm`** (split top stay):
+
+| Qty | Fastener / Insert Specification | Location on EZ Rack |
+| :---: | :--- | :--- |
+| **`4×`** | **`M5 × 40 mm` DIN 912 Stainless Socket-Head Cap Screws** | Arch-to-Foot Chevron V-Saddle Scarfs (`2×` per leg, passing completely through the `~30.8–31.8 mm` clamped stack) |
+| **`4×`** | **`M5` DIN 985 Stainless Nyloc Nuts** *(+ `4–8× M5` DIN 125 Washers)* | Flat rear (`-Z`) bed face of `ez_upper` (or `+Z` flat pads on `ez_foot`); plastic-safe vibration lock without liquid threadlocker! |
+| **`2×`** | **`M5 × 15 mm` (`Ø7.0 mm` OD) Brass Heatset Inserts** | Top wishbone pivot bosses on `ez_upper` (`Ø6.4 × 16.5 mm` teardrop bores) |
+| **`4×`** | **`M5 × 5.8 mm` Short Brass Heatset Inserts** + **`4× M5 × 16 mm` SHCS** | Shared 2-piece Split Top Stay keyed bridle splice (same as Standard build) |
+| **`2×`** | **`M5 × 22–25 mm` SHCS + `M5` Washers** | Top stay rear pivot lugs → EZ upper arch pivot bosses |
+| **`4×`** | **`M5 × 16–20 mm` Bolts + `4× Ø15 mm` DIN 9021 Fender Washers** | EZ lower foot dropout shoes → Bike frame M5 eyelets |
+| **`1×`** | **`M5` Seatpost Clevis Bolt + `M5` DIN 985 Nyloc Nut** | Front wishbone tongue → Seatpost clamp |
+
+- **Slicer Orientation (Pre-Leveled!):** Import `carbon_arch_asa_ez_upper` directly as exported—the entire `5,850 mm²` rear face already sits dead flat on `Z = 0` with **supports turned OFF** (an optional `5–8 mm` outer brim is still helpful for ASA corners). Import `carbon_arch_asa_ez_foot_left` / `_right` directly as exported (V-keel UP, leveled on the `+Z` pads and shoe nose) with build-plate-only snug support along the narrow aero underside. Print both EZ TPU sleeves standing upright on `Z = 0` with **supports OFF**.
+- **Torque & ASA Chemical Safety:** Tighten the `4× M5 × 40 mm` scarf through-bolts + Nyloc nuts evenly to **`2.2–2.5 N·m` max** (never use liquid anaerobic threadlockers like Loctite 242/243/262 on ASA—rely on DIN 985 Nyloc nuts and dried **Vibra-Tite VC-3** only).
